@@ -1,6 +1,7 @@
 import { ChevronIcon, palette, Typography } from '@gdg/wowds'
 import { type MouseEventHandler, type RefObject, useEffect, useRef } from 'react'
 import { CountUp } from '../hooks/CountUp'
+import { useCommunityStatistics } from '../hooks/useCommunityStatistics'
 import { RecruitmentCTA } from './common/RecruitmentCTA'
 import { GoogleColorText } from './common/GoogleColorText'
 
@@ -136,12 +137,14 @@ export default function Hero({ isRecruiting, onRecruitmentClick, introductionRef
 }
 
 const STATS = [
-  { label: '누적 회원', count: 532 },
-  { label: '진행한 프로젝트 수', count: 38 },
-  { label: '진행한 세미나 수', count: 57 },
-]
+  { label: '누적 회원', key: 'totalMemberCount' },
+  { label: '진행한 프로젝트 수', key: 'totalProjectCount' },
+  { label: '진행한 세미나 수', key: 'totalSeminarCount' },
+] as const
 
 export function HeroIntroduction() {
+  const statisticsQuery = useCommunityStatistics()
+
   return (
     <section className="relative w-full flex items-center justify-center overflow-hidden px-4 s:px-5 m:px-6 flex-col mx-auto text-center pt-30 min-[1024px]:flex-1 min-[1024px]:justify-evenly min-[1024px]:gap-6 min-[1024px]:py-6">
       <section className="pb-11 min-[768px]:pb-15 min-[1024px]:pb-0">
@@ -166,9 +169,12 @@ export function HeroIntroduction() {
           성장을 함께 만들어가고 있어요.
         </Typography>
       </section>
-      <section className="w-full max-w-124.5 pt-[27px] min-[600px]:pt-[31px] min-[1024px]:pt-3 border-t border-[#4285f4]/30 pb-35 min-[1024px]:pb-0">
+      <section
+        aria-busy={statisticsQuery.isPending}
+        className="w-full max-w-124.5 pt-[27px] min-[600px]:pt-[31px] min-[1024px]:pt-3 border-t border-[#4285f4]/30 pb-35 min-[1024px]:pb-0"
+      >
         <ol className="flex flex-row justify-center w-full gap-0.5 min-[600px]:gap-18 text-gray-600">
-          {STATS.map(({ label, count }) => (
+          {STATS.map(({ label, key }) => (
             <li
               key={label}
               className="flex min-w-0 flex-1 flex-col items-center min-[600px]:w-29.5 min-[600px]:flex-none gap-3"
@@ -186,7 +192,14 @@ export function HeroIntroduction() {
                 isEn
                 className="text-blue-700 text-[36px]! leading-[50px]! min-[600px]:text-[44px]! min-[600px]:leading-[62px]! min-[1024px]:text-[52px]! min-[1024px]:leading-[73px]!"
               >
-                <CountUp end={count} />
+                {statisticsQuery.data ? (
+                  <CountUp end={statisticsQuery.data[key]} />
+                ) : (
+                  <>
+                    <span aria-hidden="true">-</span>
+                    <span className="sr-only">정보 없음</span>
+                  </>
+                )}
               </Typography>
             </li>
           ))}
