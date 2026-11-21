@@ -187,6 +187,18 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@types/node':
+      specifier: ^24.12.3
+      version: 24.13.2
+    eslint:
+      specifier: ^10.5.0
+      version: 10.5.0
+    typescript:
+      specifier: ~6.0.2
+      version: 6.0.3
+
 importers:
 
   .:
@@ -198,7 +210,7 @@ importers:
         specifier: 0.4.3
         version: 0.4.3
       eslint:
-        specifier: ^10.5.0
+        specifier: 'catalog:'
         version: 10.5.0(jiti@2.7.0)
       husky:
         specifier: ^9.1.7
@@ -213,7 +225,7 @@ importers:
         specifier: 7.8.5
         version: 7.8.5
       typescript:
-        specifier: ~6.0.2
+        specifier: 'catalog:'
         version: 6.0.3
       yaml:
         specifier: 2.9.0
@@ -244,7 +256,7 @@ importers:
         specifier: ^4.3.1
         version: 4.3.3(vite@8.0.16(@types/node@24.13.2)(jiti@2.7.0)(yaml@2.9.0))
       '@types/node':
-        specifier: ^24.12.3
+        specifier: 'catalog:'
         version: 24.13.2
       '@types/react':
         specifier: ^19.2.14
@@ -256,13 +268,13 @@ importers:
         specifier: ^6.0.1
         version: 6.0.2(vite@8.0.16(@types/node@24.13.2)(jiti@2.7.0)(yaml@2.9.0))
       eslint:
-        specifier: ^10.3.0
+        specifier: 'catalog:'
         version: 10.5.0(jiti@2.7.0)
       tailwindcss:
         specifier: ^4.3.1
         version: 4.3.1
       typescript:
-        specifier: ~6.0.2
+        specifier: 'catalog:'
         version: 6.0.3
       vite:
         specifier: ^8.0.12
@@ -274,7 +286,7 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.5.0(jiti@2.7.0))
       eslint:
-        specifier: ^10.3.0
+        specifier: 'catalog:'
         version: 10.5.0(jiti@2.7.0)
       eslint-config-prettier:
         specifier: ^10.1.8
@@ -298,13 +310,13 @@ importers:
         specifier: workspace:*
         version: link:../config
       '@types/node':
-        specifier: ^24.12.3
+        specifier: 'catalog:'
         version: 24.13.2
       eslint:
-        specifier: ^10.3.0
+        specifier: 'catalog:'
         version: 10.5.0(jiti@2.7.0)
       typescript:
-        specifier: ~6.0.2
+        specifier: 'catalog:'
         version: 6.0.3
 
   packages/wowds:
@@ -335,7 +347,7 @@ importers:
         specifier: ^10.5.2
         version: 10.5.2(postcss@8.5.16)
       eslint:
-        specifier: ^10.3.0
+        specifier: 'catalog:'
         version: 10.5.0(jiti@2.7.0)
       postcss:
         specifier: ^8.5.16
@@ -344,7 +356,7 @@ importers:
         specifier: ^4.3.1
         version: 4.3.1
       typescript:
-        specifier: ~6.0.2
+        specifier: 'catalog:'
         version: 6.0.3
 
 packages:

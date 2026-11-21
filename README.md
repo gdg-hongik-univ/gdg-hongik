@@ -19,6 +19,8 @@ GDG Hongik 동아리 서비스 모노레포입니다. 랜딩 앱과 공유 패�
 
 랜딩 앱은 `src/pages`, `components`, `hooks`, `api`, `types`, `utils`, `routes`, `layout`으로 구성됩니다.
 
+ESLint, TypeScript, `@types/node`의 버전 범위는 [pnpm workspace catalog](pnpm-workspace.yaml)에서 관리합니다.
+
 ## 설치와 실행
 
 - Node.js 24.x: [.nvmrc](.nvmrc)와 [engines](package.json) 기준
