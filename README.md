@@ -1,6 +1,6 @@
 # GDG Hongik
 
-GDG Hongik 동아리 서비스 모노레포입니다. 랜딩 앱과 공유 패키지를 pnpm workspace로 관리합니다.
+GDG Hongik 동아리 서비스 모노레포입니다. 랜딩과 WOWGLE 앱, 공유 패키지를 pnpm workspace로 관리합니다.
 
 ## 기술 스택
 
@@ -13,6 +13,7 @@ GDG Hongik 동아리 서비스 모노레포입니다. 랜딩 앱과 공유 패�
 | 경로              | 패키지         | 역할                            |
 | ----------------- | -------------- | ------------------------------- |
 | `apps/landing`    | `@gdg/landing` | React + Vite 랜딩 앱            |
+| `apps/wowgle`     | `@gdg/wowgle`  | React + Vite WOWGLE 앱          |
 | `packages/wowds`  | `@gdg/wowds`   | 공유 UI·아이콘·디자인 토큰·폰트 |
 | `packages/utils`  | `@gdg/utils`   | 공통 HTTP 요청 유틸리티         |
 | `packages/config` | `@gdg/config`  | 공유 ESLint·TypeScript 설정     |
@@ -44,7 +45,8 @@ pnpm changeset:check # changeset 검사
 pnpm test:release    # 릴리스 도구 회귀 검증
 ```
 
-특정 패키지는 `pnpm --filter @gdg/landing <script>`처럼 실행합니다.
+WOWGLE 개발 서버는 `pnpm --filter @gdg/wowgle dev`로 실행합니다.
+특정 패키지는 `pnpm --filter <패키지명> <script>`로 실행합니다.
 제품 UI 자동 테스트는 없으며, HTTP 요청 유틸리티 테스트는 `pnpm --filter @gdg/utils test`로 실행합니다.
 
 커밋 시 pre-commit 훅에서 lint-staged를 실행합니다. 스테이징된 파일에 Prettier를 적용하고,
