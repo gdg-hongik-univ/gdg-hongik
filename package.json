@@ -8,8 +8,9 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "dev": "pnpm --filter @gdg/landing dev",
+    "dev": "pnpm --parallel --filter @gdg/landing --filter @gdg/wowgle run dev",
     "dev:landing": "pnpm --filter @gdg/landing dev",
+    "dev:wowgle": "pnpm --filter @gdg/wowgle dev",
     "build": "pnpm -r run build",
     "lint": "pnpm -r run lint",
     "typecheck": "tsc -b --noEmit",
