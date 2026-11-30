@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronIcon, Tabs, Typography } from '@gdg/wowds'
 import ActivityInfo from '../components/ActivityInfo'
-import SemesterSelector from '../components/projectTrack/SemesterSelector'
+import SemesterSelector from '../components/common/SemesterSelector'
 import StudyList from '../components/study/StudyList'
 import { useStudyDetail } from '../hooks/useStudyDetail'
 
@@ -14,26 +14,13 @@ const ACTIVITY_PAGES = [
 
 export default function StudyPage() {
   const navigate = useNavigate()
-  const listRef = useRef<HTMLDivElement>(null)
   const [selectedSemester, setSelectedSemester] = useState('')
   const { state, retry } = useStudyDetail()
   const semesters = state.status === 'success' ? state.items : []
   const semester = semesters.find((item) => item.semester === selectedSemester) ?? semesters[0]
 
-  const focusStudyList = () => {
-    const list = listRef.current
-    if (!list) return
-    list.focus({ preventScroll: true })
-    list.scrollIntoView({
-      block: 'start',
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
-    })
-  }
-
   return (
-    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-12 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 l:px-7 xl:max-w-320 xl:px-0">
+    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-12 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 min-[1024px]:pt-20 l:px-7 xl:max-w-320 xl:px-0">
       <Link
         to="/"
         className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
@@ -65,12 +52,6 @@ export default function StudyPage() {
               </Tabs.Trigger>
             ))}
           </Tabs.List>
-          <Tabs.Detail
-            onClick={focusStudyList}
-            disabled={!semester}
-            endIcon={<ChevronIcon direction="right" size="lg" />}
-            className="hidden shrink-0 px-0 py-1 text-body1 text-gray-400 disabled:cursor-default disabled:opacity-50 xl:flex"
-          />
         </div>
 
         <Tabs.Content
@@ -106,32 +87,22 @@ export default function StudyPage() {
                 value={semester.semester}
                 onChange={setSelectedSemester}
               />
-              <div
-                ref={listRef}
-                tabIndex={-1}
-                className="min-w-0 flex-1 scroll-mt-24 outline-none"
-                role="region"
-                aria-labelledby="study-list-title"
-              >
+              <div className="min-w-0 flex-1" role="region" aria-labelledby="study-list-title">
                 <h2 id="study-list-title" className="sr-only">
                   {semester.semester}학기 정규 스터디 목록
                 </h2>
                 <p className="sr-only" role="status">
                   {semester.semester}학기 스터디 {semester.studies.length}개
                 </p>
-                <div className="rounded-xl bg-white px-4 py-6 ring-1 ring-gray-100 ring-inset m:px-6 m:py-7 l:px-8 l:py-9 xl:px-9 xl:py-10">
+                <div className="rounded-xl bg-white px-4 py-6 ring-1 ring-gray-100 ring-inset m:px-6 m:py-7 min-[1024px]:border min-[1024px]:border-gray-100 min-[1024px]:ring-0 l:px-8 l:py-9 xl:px-9 xl:py-10">
                   {semester.studies.length === 0 ? (
                     <Typography as="p" variant="body2.3" className="py-6 text-center text-gray-500">
                       등록된 스터디가 없어요.
                     </Typography>
                   ) : (
                     <ul className="flex flex-col gap-4.5 min-[600px]:gap-5">
-                      {semester.studies.map((study, index) => (
-                        <StudyList
-                          key={study.id}
-                          study={study}
-                          underline={index < semester.studies.length - 1}
-                        />
+                      {semester.studies.map((study) => (
+                        <StudyList key={study.id} study={study} />
                       ))}
                     </ul>
                   )}

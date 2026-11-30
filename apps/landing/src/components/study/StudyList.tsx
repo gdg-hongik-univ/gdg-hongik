@@ -1,4 +1,4 @@
-import { cn, LinkIcon, Typography } from '@gdg/wowds'
+import { LinkIcon, Typography } from '@gdg/wowds'
 import { Tag } from '../common/Tag'
 import type { StudyDetail } from '../../types/study'
 
@@ -10,10 +10,9 @@ const STUDY_FORMATS = {
 
 interface StudyListProps {
   study: StudyDetail
-  underline?: boolean
 }
 
-export default function StudyList({ study, underline = true }: StudyListProps) {
+export default function StudyList({ study }: StudyListProps) {
   const format = STUDY_FORMATS[study.format]
   const introduction = (
     <>
@@ -26,18 +25,13 @@ export default function StudyList({ study, underline = true }: StudyListProps) {
   )
 
   return (
-    <li
-      className={cn(
-        'grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 px-2 min-[600px]:flex min-[600px]:items-start min-[600px]:gap-4 min-[600px]:px-4 m:px-5 min-[1024px]:px-6',
-        underline && 'pb-4.5 shadow-[inset_0_-1px_var(--color-gray-100)] min-[600px]:pb-5',
-      )}
-    >
-      <div className="col-span-2 flex min-w-0 items-center gap-2 min-[600px]:flex-1">
+    <li className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 px-2 not-last:pb-4.5 not-last:shadow-[inset_0_-1px_var(--color-gray-100)] min-[600px]:flex min-[600px]:items-start min-[600px]:gap-4 min-[600px]:px-4 min-[600px]:not-last:pb-5 m:px-5 min-[1024px]:grid min-[1024px]:grid-cols-[minmax(0,54%)_minmax(0,1fr)_auto] min-[1024px]:px-6 min-[1024px]:not-last:border-b min-[1024px]:not-last:border-gray-100 min-[1024px]:not-last:shadow-none xl:grid-cols-[minmax(0,52%)_minmax(0,1fr)_auto]">
+      <div className="col-span-2 flex min-w-0 items-center gap-2 min-[600px]:flex-1 min-[1024px]:col-span-1">
         <Typography
           as="h3"
           variant="body1.2"
           title={study.name}
-          className="min-w-0 truncate text-gray-800 max-[600px]:max-w-[221px] max-[600px]:text-[14px]!"
+          className="min-w-0 truncate text-gray-800 max-[600px]:text-[14px]!"
         >
           {study.name}
         </Typography>
@@ -46,7 +40,7 @@ export default function StudyList({ study, underline = true }: StudyListProps) {
         </Tag>
       </div>
 
-      <dl className="flex min-w-0 items-center gap-1.5 min-[600px]:max-w-1/2 min-[600px]:shrink-0">
+      <dl className="flex min-w-0 items-center gap-1.5 min-[600px]:max-w-1/2 min-[600px]:shrink-0 min-[1024px]:max-w-none min-[1024px]:items-start">
         <Typography as="dt" variant="body2.3" className="flex shrink-0 items-center gap-1 text-sub">
           <span>멘토</span>
           <span className="text-gray-400" aria-hidden="true">
@@ -68,8 +62,7 @@ export default function StudyList({ study, underline = true }: StudyListProps) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${study.name} 소개 페이지 (새 탭)`}
-          className="flex w-fit shrink-0 items-center justify-self-end gap-2 self-start rounded-sm text-gray-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600
-          "
+          className="flex w-fit shrink-0 items-center justify-self-end gap-2 self-start rounded-sm text-gray-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
         >
           {introduction}
         </a>
