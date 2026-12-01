@@ -104,7 +104,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                 대표 박유빈 | 전화 010-5938-0188 | 사업자등록번호 <br className="hidden xs:block" />
                 311-82-77953
               </Typography>
-              <Typography variant="caption1.3">
+              <Typography as="div" variant="caption1.3">
                 <div className="flex flex-wrap items-center gap-1">
                   <a
                     href="https://docs.gdghongik.com/wowdevelopers/privacy-policy"
