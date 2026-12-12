@@ -1,1 +1,11 @@
-/* TODO: tailwindCSS 세팅 예정 */
+@import 'tailwindcss';
+@import '@gdg/wowds/fonts.css';
+@import '@gdg/wowds/theme.css';
+
+@source '../../../packages/wowds/ui';
+
+@layer base {
+  body {
+    font-family: var(--font-primary);
+  }
+}
