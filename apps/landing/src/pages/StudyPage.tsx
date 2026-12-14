@@ -18,6 +18,7 @@ export default function StudyPage() {
   const { state, retry } = useStudyDetail()
   const semesters = state.status === 'success' ? state.items : []
   const semester = semesters.find((item) => item.semester === selectedSemester) ?? semesters[0]
+  const isEmpty = state.status === 'success' && !semester
 
   return (
     <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-12 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 min-[1024px]:pt-20 l:px-7 xl:max-w-320 xl:px-0">
@@ -59,6 +60,14 @@ export default function StudyPage() {
           className="flex flex-col gap-7 pt-7 min-[600px]:gap-8 s:pt-8 min-[768px]:gap-13 min-[768px]:pt-9"
         >
           <ActivityInfo activityType="regularStudy" titleAs="p" />
+          <Typography
+            as="p"
+            variant="body2.3"
+            role="status"
+            className={isEmpty ? undefined : 'sr-only'}
+          >
+            {isEmpty ? '등록된 스터디가 없어요.' : null}
+          </Typography>
           {state.status === 'loading' ? (
             <Typography as="p" variant="body2.3" role="status" aria-busy="true">
               스터디 정보를 불러오는 중이에요.
@@ -76,11 +85,7 @@ export default function StudyPage() {
                 다시 시도
               </button>
             </div>
-          ) : !semester ? (
-            <Typography as="p" variant="body2.3">
-              등록된 스터디가 없어요.
-            </Typography>
-          ) : (
+          ) : semester ? (
             <div className="flex flex-col gap-4 s:gap-6 min-[768px]:flex-row min-[768px]:gap-10 min-[1024px]:gap-18">
               <SemesterSelector
                 semesters={semesters.map((item) => item.semester)}
@@ -109,7 +114,7 @@ export default function StudyPage() {
                 </div>
               </div>
             </div>
-          )}
+          ) : null}
         </Tabs.Content>
       </Tabs>
     </div>
