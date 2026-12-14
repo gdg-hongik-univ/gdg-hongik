@@ -8,7 +8,7 @@ type CarouselCardListProps =
   | { type: 'event'; events: eventItems }
 
 const GRADIENT_CLASS_NAME =
-  'pointer-events-none absolute top-0 bottom-4 w-9 from-white/0 to-white/50 s:w-10 m:w-11 l:w-12 xl:w-[calc((100%-1280px)/2+20px)]'
+  'pointer-events-none absolute top-0 bottom-4 w-9 from-white/0 to-white/50 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out s:w-10 m:w-11 l:w-12 xl:w-[calc((100%-1280px)/2+20px)]'
 
 export default function CarouselCardList(props: CarouselCardListProps) {
   const listRef = useRef<HTMLUListElement>(null)
@@ -168,12 +168,14 @@ export default function CarouselCardList(props: CarouselCardListProps) {
           </li>
         ))}
       </ul>
-      {showLeftGradient && (
-        <div aria-hidden="true" className={`${GRADIENT_CLASS_NAME} left-0 bg-linear-to-l`} />
-      )}
-      {showRightGradient && (
-        <div aria-hidden="true" className={`${GRADIENT_CLASS_NAME} right-0 bg-linear-to-r`} />
-      )}
+      <div
+        aria-hidden="true"
+        className={`${GRADIENT_CLASS_NAME} left-0 bg-linear-to-l ${showLeftGradient ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <div
+        aria-hidden="true"
+        className={`${GRADIENT_CLASS_NAME} right-0 bg-linear-to-r ${showRightGradient ? 'opacity-100' : 'opacity-0'}`}
+      />
     </div>
   )
 }
