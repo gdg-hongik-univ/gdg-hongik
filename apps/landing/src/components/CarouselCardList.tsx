@@ -136,7 +136,7 @@ export default function CarouselCardList(props: CarouselCardListProps) {
               className="absolute inset-x-0 bottom-0 -z-10 h-1/2"
               style={{
                 background:
-                  'linear-gradient(0deg, rgba(8, 8, 8, 0.60) 60%, rgba(8, 8, 8, 0.00) 100%)',
+                  'linear-gradient(0deg, color-mix(in srgb, var(--color-black) 60%, transparent) 60%, color-mix(in srgb, var(--color-black) 0%, transparent) 100%)',
               }}
             />
             <div className="w-full p-6 text-white">

@@ -51,7 +51,7 @@ const TopBannerContent = () => (
     <Typography
       variant="body2.3"
       as="p"
-      className="w-full break-keep [text-shadow:0_0_8px_rgba(8,8,8,0.12)] s:w-full s:max-w-full s:text-center s:whitespace-normal m:w-128 m:max-w-full m:text-center m:whitespace-normal l:w-115.5 l:shrink-0 l:whitespace-nowrap xl:w-150.75 xl:shrink-0 xl:whitespace-nowrap xl:text-(length:--text-body1)!"
+      className="w-full break-keep [text-shadow:0_0_8px_color-mix(in_srgb,var(--color-black)_12%,transparent)] s:w-full s:max-w-full s:text-center s:whitespace-normal m:w-128 m:max-w-full m:text-center m:whitespace-normal l:w-115.5 l:shrink-0 l:whitespace-nowrap xl:w-150.75 xl:shrink-0 xl:whitespace-nowrap xl:text-(length:--text-body1)!"
     >
       <span className="s:hidden m:hidden l:hidden xl:hidden">
         <DescriptionLines lines={DESCRIPTION_LINES.mobile} />
