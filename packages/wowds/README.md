@@ -255,6 +255,17 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 > 위 굵기 표는 한글 기준이다. 영문(`isEn`)은 `.1`이 600, `.2`가 500이며, 피그마의 Caption은 1만 정의되어 있다.
 > KO/EN의 크기·행간은 동일하게 통합하고, 폰트 family와 굵기로 구분한다.
 
+## 아이콘 색상
+
+`@gdg/wowds/icon`에서 가져온 `GithubIcon`과 `PortfolioIcon`은 `color`로 색상을 지정할 수 있다.
+기본값은 각각 `color.textBlack`과 `palette.gray[300]`이다.
+`PortfolioIcon`의 폴더 채움과 테두리에 같은 색상이 적용되며, 내부 선은 `color.textWhite`를 사용한다.
+
+```tsx
+<GithubIcon color={color.primary} />
+<PortfolioIcon color="currentColor" />
+```
+
 ## 구조
 
 ```
@@ -276,7 +287,7 @@ packages/wowds/
 │   ├── hooks/
 │   ├── utils/
 │   └── index.ts
-├── icon/                  # 아이콘 (예정)
+├── icon/                  # SVG 아이콘
 ├── docs/
 └── index.ts               # 전체 barrel
 ```
