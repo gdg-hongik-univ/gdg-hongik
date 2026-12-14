@@ -9,7 +9,14 @@ export type FooterProps = HTMLAttributes<HTMLElement>
 export const Footer = ({ className, ...props }: FooterProps) => {
   return (
     <footer
-      className={cn('w-full py-20 px-7 bg-gray-50', 's:px-5', 'm:px-6', 'xl:px-20', className)}
+      className={cn(
+        'w-full py-20 px-7 bg-gray-50',
+        's:px-(--grid-s-margin)',
+        'm:px-(--grid-m-margin)',
+        'l:px-(--grid-l-margin)',
+        'xl:px-20',
+        className,
+      )}
       {...props}
     >
       <div className="flex w-full flex-row items-start gap-30 xs:flex-col xs:gap-15 s:flex-col s:gap-14 m:gap-25">
