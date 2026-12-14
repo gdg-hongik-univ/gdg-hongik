@@ -40,8 +40,16 @@ $gdg-release-check 이번 main 릴리스의 태그·GitHub Release와 develop �
 
 ## PR 제목과 본문 작성
 
+Codex에서는 다음과 같이 요청합니다.
+
 ```text
 $gdg-pr-description 현재 브랜치의 PR 대상과 비교 기준을 확인하고 PR 제목과 본문을 작성해줘.
+```
+
+Claude Code와 Antigravity CLI(`agy`)에서는 저장소 디렉터리에서 다음 명령을 사용합니다.
+
+```text
+/gdg-pr-description 현재 브랜치의 PR 대상과 비교 기준을 확인하고 PR 제목과 본문을 작성해줘.
 ```
 
 기본 범위는 커밋된 변경입니다. 작업 중인 파일도 포함하려면 `미커밋 변경 포함`을 덧붙입니다.
@@ -51,7 +59,8 @@ $gdg-pr-description 현재 브랜치의 PR 대상과 비교 기준을 확인하�
 ## 스킬 관리와 호출
 
 공유 본문은 `.agents/skills/` 아래 세 공유 스킬 디렉터리에서 관리합니다.
-`.claude/skills/`에는 같은 이름의 공유 본문을 읽는 연결 파일을 둡니다.
+Codex와 Antigravity는 이 경로에서 공유 본문을 읽습니다.
+Claude Code는 `.claude/skills/`의 연결 파일을 통해 같은 본문을 읽습니다.
 이 세 스킬과 연결 파일, 참조하는 `AGENTS.md`·문서만 커밋합니다.
 공유 스킬의 동작을 바꾸면 관련 README와 연결 파일도 확인합니다.
 스킬 이름·설명을 바꾸면 Claude 연결 파일과 Codex용 `agents/openai.yaml`도 맞춥니다.
@@ -60,10 +69,10 @@ $gdg-pr-description 현재 브랜치의 PR 대상과 비교 기준을 확인하�
 저장소의 `.agents/skills/`, `.claude/skills/`에서는 세 공유 스킬 외의 디렉터리를
 `.gitignore`로 제외하며, 강제 추가하지 않습니다.
 
-| 도구        | 호출 방법                                                                          |
-| ----------- | ---------------------------------------------------------------------------------- |
-| Codex       | `$gdg-changeset`, `$gdg-release-check`, `$gdg-pr-description`                      |
-| Claude Code | `/gdg-changeset`, `/gdg-release-check`, `/gdg-pr-description`                      |
-| Antigravity | `gdg-release-check 스킬로 릴리스 준비 상태를 확인해줘`처럼 스킬 이름을 포함해 요청 |
+| 도구                    | 호출 방법                                                     |
+| ----------------------- | ------------------------------------------------------------- |
+| Codex                   | `$gdg-changeset`, `$gdg-release-check`, `$gdg-pr-description` |
+| Claude Code             | `/gdg-changeset`, `/gdg-release-check`, `/gdg-pr-description` |
+| Antigravity CLI (`agy`) | `/gdg-changeset`, `/gdg-release-check`, `/gdg-pr-description` |
 
 스킬 호출만으로 커밋·push·PR 게시·병합·태그 게시를 수행하지 않습니다.
