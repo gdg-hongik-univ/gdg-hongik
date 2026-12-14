@@ -115,7 +115,13 @@ export default function CarouselCardList(props: CarouselCardListProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
-        className={`flex w-full gap-4 overflow-x-auto overscroll-x-contain px-(--grid-xs-margin) scroll-px-(--grid-xs-margin) s:px-(--grid-s-margin) s:scroll-px-(--grid-s-margin) m:px-(--grid-m-margin) m:scroll-px-(--grid-m-margin) l:px-(--grid-l-margin) l:scroll-px-(--grid-l-margin) xl:px-[calc((100%-var(--grid-xl-container-width))/2)] xl:scroll-px-[calc((100%-var(--grid-xl-container-width))/2)] select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-4 focus-visible:outline-2 focus-visible:outline-blue-600 ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-proximity'}`}
+        className={`flex w-full gap-4 overflow-x-auto overscroll-x-contain
+          [--carousel-padding:var(--grid-xs-margin)] s:[--carousel-padding:var(--grid-s-margin)]
+          m:[--carousel-padding:var(--grid-m-margin)] l:[--carousel-padding:var(--grid-l-margin)]
+          xl:[--carousel-padding:calc((100%-var(--grid-xl-container-width))/2)]
+          px-(--carousel-padding) scroll-px-(--carousel-padding) pb-4
+          select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-blue-600
+          ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-proximity'}`}
       >
         {cards.map((card) => (
           <li

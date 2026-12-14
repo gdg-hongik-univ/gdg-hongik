@@ -16,15 +16,13 @@ import type { eventItems } from '../types/event'
 import BottomBanner from '../components/banner/BottomBanner'
 import { api } from '../api/client'
 import { RecruitmentNoticeModal } from '../components/modal/RecruitmentNoticeModal'
+import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 
 const ACTIVITY_TABS = [
   { value: 'regularStudy', label: '정규 스터디' },
   { value: 'projectTrack', label: '프로젝트 트랙' },
   { value: 'partStudy', label: '파트' },
 ] as const
-
-const CONTENT_LAYOUT_CLASS =
-  'mx-auto w-full px-(--grid-xs-margin) s:px-(--grid-s-margin) m:px-(--grid-m-margin) l:px-(--grid-l-margin) xl:max-w-(--grid-xl-container-width) xl:px-0'
 
 export default function LandingPage() {
   const introductionRef = useRef<HTMLElement>(null)
