@@ -21,7 +21,7 @@ export default function ProjectTrackPage() {
   const track = tracks.find((item) => item.semester === selectedSemester) ?? tracks[0]
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-13 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 l:px-7 xl:max-w-320 xl:px-0">
+    <div className="mx-auto flex w-full flex-col gap-8 px-(--grid-xs-margin) pt-22 pb-30 s:gap-13 s:px-(--grid-s-margin) s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-(--grid-m-margin) l:px-(--grid-l-margin) xl:max-w-(--grid-xl-container-width) xl:px-0">
       <Link
         to="/"
         className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"

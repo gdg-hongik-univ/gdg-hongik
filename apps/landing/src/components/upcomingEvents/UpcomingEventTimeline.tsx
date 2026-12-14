@@ -46,7 +46,7 @@ const UpcomingEventTimeline = ({
 
   return (
     <>
-      <div className="flex w-full flex-col items-center gap-10 px-4 s:gap-12 s:px-5 m:gap-12 m:px-6 l:w-[935px] l:items-start l:gap-12 l:px-0 xl:w-[1280px] xl:items-start xl:gap-12 xl:px-0">
+      <div className="flex w-full flex-col items-center gap-10 px-(--grid-xs-margin) s:gap-12 s:px-(--grid-s-margin) m:gap-12 m:px-(--grid-m-margin) l:w-[935px] l:items-start l:gap-12 l:px-0 xl:w-(--grid-xl-container-width) xl:items-start xl:gap-12 xl:px-0">
         <Typography
           as="h3"
           variant="body2.2"
@@ -75,7 +75,7 @@ const UpcomingEventTimeline = ({
               <div
                 aria-hidden="true"
                 className={cn(
-                  'h-0.5 w-[328px] origin-left bg-linear-to-r from-blue-500/10 via-blue-500 to-blue-500/10 s:w-[560px] m:w-[710.86px] l:w-[968px] xl:w-[1280px]',
+                  'h-0.5 w-[328px] origin-left bg-linear-to-r from-blue-500/10 via-blue-500 to-blue-500/10 s:w-[560px] m:w-[710.86px] l:w-[968px] xl:w-(--grid-xl-container-width)',
                   hasTimelineEnteredViewport
                     ? 'animate-[timelineLineDraw_1.2s_linear_forwards]'
                     : 'scale-x-0',
