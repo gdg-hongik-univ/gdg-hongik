@@ -1,11 +1,6 @@
 name: CI, Releases & Synchronization
 
 on:
-  pull_request:
-    branches:
-      - main
-      - develop
-
   push:
     branches:
       - main
@@ -26,14 +21,14 @@ on:
 permissions:
   contents: read
 
-# PR의 오래된 실행만 취소하고, push의 버전·릴리스·동기화 작업은 진행 중에 취소하지 않는다.
+# 진행 중인 버전 준비·릴리스·동기화 작업이 새 실행으로 취소되지 않게 한다.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   quality-assurance:
-    name: QA & Build Verification
+    name: Branch QA & Build Verification
     runs-on: ubuntu-latest
 
     steps:
@@ -42,37 +37,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'pnpm'
-
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Run Linter
-        run: pnpm lint
-
-      - name: Run Type Check
-        run: pnpm typecheck
-
-      - name: Test release tooling
-        run: pnpm test:release
-
-      - name: Validate changesets
-        env:
-          BASE_SHA: >-
-            ${{ github.event_name == 'pull_request' && github.base_ref == 'develop' &&
-                github.head_ref != 'main' && !startsWith(github.head_ref, 'changeset-release/') &&
-                github.event.pull_request.base.sha || '' }}
-        run: pnpm changeset:check "$BASE_SHA"
-
-      - name: Verify Production Build
-        run: pnpm build
+      - uses: ./.github/actions/verify-workspace
 
   sync:
     name: Sync forked repo

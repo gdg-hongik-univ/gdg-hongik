@@ -7,7 +7,7 @@ description: GDG Hongik의 develop에서 main으로 릴리스할 준비 상태�
 
 자동화의 기존 검사와 실제 diff·CI 결과를 연결해 완료 항목과 남은 TODO를 정리해요.
 절차·설정 원본은 `docs/release-workflow.md`, `.changeset/config.json`,
-`.github/workflows/ci.yml`, `.github/workflows/release-pr.yml`이에요.
+`.github/workflows/ci.yml`, `.github/workflows/pr-ci.yml`, `.github/workflows/release-pr.yml`이에요.
 검사를 위해 파일·버전·태그·브랜치·PR을 변경하지 않아요.
 
 ## 대상 확인
@@ -26,7 +26,7 @@ description: GDG Hongik의 develop에서 main으로 릴리스할 준비 상태�
 
 - 같은 저장소의 develop → main PR인지, 버전 PR이 최신 변경을 반영했는지 확인해요.
 - 최신 develop head SHA의 `push` 이벤트로 실행된 `CI, Releases & Synchronization`에서
-  `QA & Build Verification`이 통과했는지 확인해요. 같은 SHA의 PR·수동 실행과 구분하고,
+  `Branch QA & Build Verification`이 통과했는지 확인해요. 같은 SHA의 PR·수동 실행과 구분하고,
   미실행·진행 중·실패·접근 불가는 통과로 보지 않고 남은 TODO에 기록해요.
 - 대상 환경에서 `pnpm changeset:check`, `pnpm changeset status --verbose`,
   `pnpm release:check <main-sha> <develop-sha>`를 실행해요. 버전 계산을 별도로 구현하지 않아요.

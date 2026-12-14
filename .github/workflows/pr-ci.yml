@@ -1,0 +1,31 @@
+name: Pull Request CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  quality-assurance:
+    name: QA & Build Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/verify-workspace
+        with:
+          changeset-base-sha: >-
+            ${{ github.base_ref == 'develop' && github.head_ref != 'main' &&
+                !startsWith(github.head_ref, 'changeset-release/') && github.event.pull_request.base.sha || '' }}

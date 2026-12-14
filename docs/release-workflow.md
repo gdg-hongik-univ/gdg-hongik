@@ -114,7 +114,7 @@ flowchart TD
 - [ ] 패키지별 버전·CHANGELOG·lockfile, 반영한 changeset 삭제와 소비 앱 영향을 확인해요.
 - [ ] 버전 PR의 CI가 통과하면 develop에 병합해요.
 - [ ] 최신 develop head SHA의 `push` 이벤트로 실행된 `CI, Releases & Synchronization`에서
-      `QA & Build Verification`이 통과했고 미반영 changeset이 없는지 확인해요.
+      `Branch QA & Build Verification`이 통과했고 미반영 changeset이 없는지 확인해요.
       같은 SHA의 PR·수동 실행과 구분하고, 미실행·진행 중·실패·접근 불가는 통과로 보지 않아요.
 - [ ] develop → main PR을 만들고 자동으로 붙은 `deploy` 라벨, 갱신된 제목과 릴리스 범위를 확인해요.
 - [ ] `QA & Build Verification`, `Release PR Metadata`와 팀 리뷰가 최신 대상에 대해 통과했는지 확인해요.
@@ -144,6 +144,11 @@ pnpm release:check origin/main origin/develop
 코드를 되돌려야 해도 이미 발행한 버전보다 높은 새 버전으로 릴리스해요.
 
 ## 자동화와 수동 확인의 경계
+
+`main`·`develop` 대상 PR의 QA는 [Pull Request CI](../.github/workflows/pr-ci.yml)에서 실행해요.
+push와 수동 실행의 QA, 버전 준비, 태그 발행 및 동기화는
+[CI, Releases & Synchronization](../.github/workflows/ci.yml)에서 실행해요.
+두 워크플로는 [같은 QA 단계](../.github/actions/verify-workspace/action.yml)를 사용해요.
 
 | 실행 계기              | 자동 작업                                               | 사람이 확인할 것                            |
 | ---------------------- | ------------------------------------------------------- | ------------------------------------------- |

@@ -1,0 +1,46 @@
+name: Verify workspace
+description: Install dependencies and run the workspace QA and build checks.
+
+inputs:
+  changeset-base-sha:
+    description: Base commit for checking whether a feature PR adds a changeset.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Setup pnpm
+      uses: pnpm/action-setup@v6
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: '.nvmrc'
+        cache: 'pnpm'
+
+    - name: Install Dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    - name: Run Linter
+      shell: bash
+      run: pnpm lint
+
+    - name: Run Type Check
+      shell: bash
+      run: pnpm typecheck
+
+    - name: Test release tooling
+      shell: bash
+      run: pnpm test:release
+
+    - name: Validate changesets
+      shell: bash
+      env:
+        BASE_SHA: ${{ inputs.changeset-base-sha }}
+      run: pnpm changeset:check "$BASE_SHA"
+
+    - name: Verify Production Build
+      shell: bash
+      run: pnpm build
