@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   assign-author:
-    if: github.event.pull_request.user.type != 'Bot'
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      (github.event.action != 'edited' || (github.event.changes.body && github.event.pull_request.body))
     runs-on: ubuntu-latest
     steps:
       - name: Assign PR author
@@ -29,7 +31,7 @@ jobs:
               core.warning(`PR 작성자 ${author}를 담당자로 지정하지 못했습니다. GitHub에서 할당 가능 여부를 확인해주세요.`);
             }
       - name: Assign PR author to mentioned issues
-        if: github.event.pull_request.body && (github.event.action != 'edited' || github.event.changes.body)
+        if: github.event.pull_request.body
         uses: actions/github-script@v9
         with:
           script: |
