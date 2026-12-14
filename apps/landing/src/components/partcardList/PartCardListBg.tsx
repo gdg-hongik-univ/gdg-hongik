@@ -31,7 +31,7 @@ const BACKGROUNDS = {
     transform: 'translate(184.307 537.267) rotate(-117.372) scale(561.22 492.533)',
     stops: [
       [0, 'var(--color-core-red-500)'],
-      [0.923077, 'var(--color-status-danger-5, #fdefec)'],
+      [0.923077, 'var(--color-status-danger-5)'],
       [1, 'white'],
     ],
   },

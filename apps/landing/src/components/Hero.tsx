@@ -112,11 +112,7 @@ export default function Hero({ isRecruiting, onRecruitmentClick, introductionRef
         onClick={scrollToIntroduction}
         className="relative z-10 cursor-pointer text-center [&>p]:mb-3 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
       >
-        <Typography
-          as="p"
-          variant="caption1.3"
-          className="whitespace-nowrap text-[rgba(8,8,8,0.5)]"
-        >
+        <Typography as="p" variant="caption1.3" className="whitespace-nowrap text-text-black/50">
           스크롤해서 더 살펴보세요
         </Typography>
 
@@ -168,7 +164,7 @@ export function HeroIntroduction() {
       </section>
       <section
         aria-busy={statisticsQuery.isPending}
-        className="w-full max-w-124.5 pt-[27px] min-[600px]:pt-[31px] min-[1024px]:pt-3 border-t border-[#4285f4]/30 pb-35 min-[1024px]:pb-0"
+        className="w-full max-w-124.5 pt-[27px] min-[600px]:pt-[31px] min-[1024px]:pt-3 border-t border-primary/30 pb-35 min-[1024px]:pb-0"
       >
         <ol className="flex flex-row justify-center w-full gap-0.5 min-[600px]:gap-18 text-gray-600">
           {STATS.map(({ label, key }) => (

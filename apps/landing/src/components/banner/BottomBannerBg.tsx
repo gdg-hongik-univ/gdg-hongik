@@ -1,3 +1,5 @@
+import { color } from '@gdg/wowds'
+
 export const BottomBannerBg = () => {
   return (
     <>
@@ -25,7 +27,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(1 0 0 -1 258.128 21.7344)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -41,7 +43,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 379.656 99.0703)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -57,7 +59,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 300.253 85.8594)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -73,7 +75,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(0.707107 0.707107 0.707107 -0.707107 268.595 -54.7578)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -107,7 +109,7 @@ export const BottomBannerBg = () => {
             y2="213.76"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0.319995" stopColor="#4285F4" />
+            <stop offset="0.319995" stopColor={color.primary} />
             <stop offset="1" stopColor="#C6EBC8" />
           </linearGradient>
           <clipPath id="clip_xs">
@@ -140,7 +142,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(1 0 0 -1 499.126 21.4658)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -156,7 +158,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 620.654 98.8037)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -172,7 +174,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 541.251 85.5903)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -188,7 +190,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(0.707107 0.707107 0.707107 -0.707107 509.594 -55.0303)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -222,7 +224,7 @@ export const BottomBannerBg = () => {
             y2="199.735"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0.319995" stopColor="#4285F4" />
+            <stop offset="0.319995" stopColor={color.primary} />
             <stop offset="1" stopColor="#C6EBC8" />
           </linearGradient>
           <clipPath id="clip_s">
@@ -255,7 +257,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(1 0 0 -1 668.126 22.2072)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -271,7 +273,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 789.654 99.5454)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -287,7 +289,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 710.251 86.332)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -303,7 +305,7 @@ export const BottomBannerBg = () => {
                 height="44.7741"
                 rx="22.387"
                 transform="matrix(0.707107 0.707107 0.707107 -0.707107 678.594 -54.2889)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -337,7 +339,7 @@ export const BottomBannerBg = () => {
             y2="179.299"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0.319995" stopColor="#4285F4" />
+            <stop offset="0.319995" stopColor={color.primary} />
             <stop offset="1" stopColor="#C6EBC8" />
           </linearGradient>
           <clipPath id="clip_m">
@@ -370,7 +372,7 @@ export const BottomBannerBg = () => {
                 height="56.917"
                 rx="28.4585"
                 transform="matrix(1 0 0 -1 898.398 34.1543)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -386,7 +388,7 @@ export const BottomBannerBg = () => {
                 height="56.9169"
                 rx="28.4585"
                 transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1052.89 132.467)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -402,7 +404,7 @@ export const BottomBannerBg = () => {
                 height="56.917"
                 rx="28.4585"
                 transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 951.948 115.674)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -418,7 +420,7 @@ export const BottomBannerBg = () => {
                 height="56.917"
                 rx="28.4585"
                 transform="matrix(0.707107 0.707107 0.707107 -0.707107 911.704 -63.083)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -452,7 +454,7 @@ export const BottomBannerBg = () => {
             y2="188.477"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0.319995" stopColor="#4285F4" />
+            <stop offset="0.319995" stopColor={color.primary} />
             <stop offset="1" stopColor="#C6EBC8" />
           </linearGradient>
           <clipPath id="clip_l">
@@ -485,7 +487,7 @@ export const BottomBannerBg = () => {
                 height="71.1462"
                 rx="35.5731"
                 transform="matrix(1 0 0 -1 1298.01 20.1055)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -501,7 +503,7 @@ export const BottomBannerBg = () => {
                 height="71.1462"
                 rx="35.5731"
                 transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1491.12 143)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -517,7 +519,7 @@ export const BottomBannerBg = () => {
                 height="71.1462"
                 rx="35.5731"
                 transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 1364.95 122.006)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -533,7 +535,7 @@ export const BottomBannerBg = () => {
                 height="71.1462"
                 rx="35.5731"
                 transform="matrix(0.707107 0.707107 0.707107 -0.707107 1314.65 -101.441)"
-                fill="#4285F4"
+                fill={color.primary}
                 fillOpacity="0.12"
               />
               <rect
@@ -567,7 +569,7 @@ export const BottomBannerBg = () => {
             y2="110.306"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0.319995" stopColor="#4285F4" />
+            <stop offset="0.319995" stopColor={color.primary} />
             <stop offset="1" stopColor="#C6EBC8" />
           </linearGradient>
           <clipPath id="clip_xl">
