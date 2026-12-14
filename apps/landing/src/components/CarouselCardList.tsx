@@ -115,7 +115,7 @@ export default function CarouselCardList(props: CarouselCardListProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
-        className={`flex w-full gap-4 overflow-x-auto overscroll-x-contain px-4 scroll-px-4 s:px-5 s:scroll-px-5 m:px-6 m:scroll-px-6 l:px-7 l:scroll-px-7 xl:px-[calc((100%-1280px)/2)] xl:scroll-px-[calc((100%-1280px)/2)] select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-4 focus-visible:outline-2 focus-visible:outline-blue-600 ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-proximity'}`}
+        className={`flex w-full gap-4 overflow-x-auto overscroll-x-contain px-(--grid-xs-margin) scroll-px-(--grid-xs-margin) s:px-(--grid-s-margin) s:scroll-px-(--grid-s-margin) m:px-(--grid-m-margin) m:scroll-px-(--grid-m-margin) l:px-(--grid-l-margin) l:scroll-px-(--grid-l-margin) xl:px-[calc((100%-var(--grid-xl-container-width))/2)] xl:scroll-px-[calc((100%-var(--grid-xl-container-width))/2)] select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-4 focus-visible:outline-2 focus-visible:outline-blue-600 ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-proximity'}`}
       >
         {cards.map((card) => (
           <li

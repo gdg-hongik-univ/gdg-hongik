@@ -38,7 +38,7 @@ const DescriptionLines = ({ lines }: DescriptionLinesProps) =>
   ))
 
 const TopBannerContent = () => (
-  <div className="mx-auto flex w-full max-w-7xl flex-col xs:gap-4 xs:px-4 s:items-center s:gap-3 s:px-0 m:w-auto m:items-center m:justify-center m:gap-3 m:px-0 l:flex-row l:items-center l:justify-center l:gap-13 xl:w-auto xl:max-w-none xl:flex-row xl:items-center xl:justify-center xl:gap-32">
+  <div className="mx-auto flex w-full max-w-(--grid-xl-container-width) flex-col xs:gap-4 xs:px-(--grid-xs-margin) s:items-center s:gap-3 s:px-0 m:w-auto m:items-center m:justify-center m:gap-3 m:px-0 l:flex-row l:items-center l:justify-center l:gap-13 xl:w-auto xl:max-w-none xl:flex-row xl:items-center xl:justify-center xl:gap-32">
     <Typography
       variant="display3.2"
       as="h2"

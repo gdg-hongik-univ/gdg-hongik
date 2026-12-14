@@ -23,7 +23,8 @@ const ACTIVITY_TABS = [
   { value: 'partStudy', label: '파트' },
 ] as const
 
-const CONTENT_LAYOUT_CLASS = 'mx-auto w-full px-4 s:px-5 m:px-6 l:px-7 xl:max-w-320 xl:px-0'
+const CONTENT_LAYOUT_CLASS =
+  'mx-auto w-full px-(--grid-xs-margin) s:px-(--grid-s-margin) m:px-(--grid-m-margin) l:px-(--grid-l-margin) xl:max-w-(--grid-xl-container-width) xl:px-0'
 
 export default function LandingPage() {
   const introductionRef = useRef<HTMLElement>(null)
