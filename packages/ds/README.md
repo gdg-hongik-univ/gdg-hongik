@@ -32,7 +32,7 @@ GDG Hongik과 WOWGLE에서 쓰는 디자인 시스템이다. 공통 기능은 `c
 앱의 `customConditions`를 전달한다. TS 모듈은 conditional exports로, 테마 CSS는 Tailwind도 사용하는
 Vite 별칭으로 연결한다. [랜딩 Vite 설정](../../apps/landing/vite.config.ts)을 참고한다.
 
-앱의 ESLint 설정은 `@gdg/config/eslint/react`의 `designSystemAppConfig`를 사용한다.
+[루트 ESLint 설정](../../eslint.config.js)은 앱 소스에 `@gdg/config/eslint/react`의 `designSystemAppRules`를 적용한다.
 이 설정은 디자인 시스템 소스 경로를 직접 가리키는 정적 import와 동적 `import()`를 검사한다.
 Vite에서도 `packages/ds/brands/`나 `node_modules/@gdg/design-system/brands/`로 향하는
 상대 경로에 패키지의 `exports`를 적용해 내부 브랜드 파일의 직접 import를 차단한다.
@@ -297,6 +297,9 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 
 > 위 굵기 표는 한글 기준이다. 영문(`isEn`)은 `.1`이 600, `.2`가 500이며, 피그마의 Caption은 1만 정의되어 있다.
 > KO/EN의 크기·행간은 동일하게 통합하고, 폰트 family와 굵기로 구분한다.
+
+`cn`은 `text-body2` 같은 타이포그래피 토큰을 글자 크기로 분류한다.
+예를 들어 `cn('text-gray-300', 'text-body2')`는 글자색과 크기를 모두 유지한다.
 
 ## 아이콘 색상
 

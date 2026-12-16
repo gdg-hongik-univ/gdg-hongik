@@ -47,9 +47,8 @@ export default function ActivityInfo({ activityType, titleAs = 'h3' }: ActivityI
         as={titleAs}
         variant="body2.3"
         className={cn(
-          'text-blue-600 bg-blue-100 w-fit px-3 py-1.5 rounded-[8px]',
-          isProjectTrack && 'max-w-full xs:text-caption1!',
-          !isProjectTrack && 'xs:text-[12px]!',
+          'text-blue-600 bg-blue-100 w-fit px-3 py-1.5 rounded-[8px] xs:text-caption1!',
+          isProjectTrack && 'max-w-full',
         )}
       >
         {title}
@@ -59,9 +58,8 @@ export default function ActivityInfo({ activityType, titleAs = 'h3' }: ActivityI
         as="p"
         variant="body1.3"
         className={cn(
-          'whitespace-pre-line pl-4 border-l-2 border-blue-500 text-gray-950',
-          isProjectTrack && 'ml-1 min-w-0 break-keep xs:text-body2!',
-          !isProjectTrack && 'xs:text-[14px]!',
+          'whitespace-pre-line pl-4 border-l-2 border-primary text-gray-950 xs:text-body2!',
+          isProjectTrack && 'ml-1 min-w-0 break-keep',
         )}
       >
         {description}

@@ -11,6 +11,6 @@ for (const file of globSync('apps/*/package.json')) {
   try {
     getBrandCondition(config.compilerOptions?.customConditions)
   } catch (error) {
-    throw new Error(`${app.name} — ${error.message}`)
+    throw new Error(`${app.name} — ${error.message}`, { cause: error })
   }
 }

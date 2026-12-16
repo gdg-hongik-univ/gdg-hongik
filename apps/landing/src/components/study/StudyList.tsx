@@ -31,7 +31,7 @@ export default function StudyList({ study }: StudyListProps) {
           as="h3"
           variant="body1.2"
           title={study.name}
-          className="min-w-0 truncate text-gray-800 max-[600px]:text-[14px]!"
+          className="min-w-0 truncate text-gray-800 xs:text-body2!"
         >
           {study.name}
         </Typography>
