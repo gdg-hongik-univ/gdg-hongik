@@ -1,41 +1,64 @@
-# @gdg/wowds
+# @gdg/design-system
 
-WOW Design System — 모노레포 전역 공유 디자인 시스템. 도메인(랜딩/온보딩/스터디) 무관한 순수 UI·토큰을 둔다.
+GDG Hongik과 WOWGLE에서 쓰는 디자인 시스템이다. 공통 기능은 `core/`에 두고,
+기존 WOWDS의 GDG Hongik 전용 팔레트·테마·컴포넌트·아이콘은 `brands/gdg/`에서 관리한다.
 
 ## UI 변경 기준
 
-- 클래스 병합은 기존 `cn`, 아이콘·UI는 `@gdg/wowds`의 공개 export를 우선 사용한다.
-- Tailwind 테마는 `theme.css`, TS 토큰은 `tokens/`에서 관리한다.
-  전역 CSS의 폰트·테마 import와 공유 UI용 `@source` 설정을 보존한다.
+- 클래스 병합은 기존 `cn`, 아이콘·UI는 `@gdg/design-system`의 공개 export를 우선 사용한다.
+- 브랜드 테마와 팔레트는 `brands/`, 공통 CSS와 TS 토큰은 `core/`에서 관리한다.
 - `Typography`의 크기를 재정의하기 전에 반응형 variant와 기존 예외를 확인한다.
   시각적 크기와 HTML 의미를 구분하고, 제목에는 적절한 `as`를 사용한다.
 - 클릭 동작은 키보드로 사용할 수 있는 요소로 구현한다.
   모달은 포커스 이동·복귀와 닫기 동작을 갖춰야 한다.
 - 화면·키보드·반응형 검증은 [공통 UI 확인 기준](../../AGENTS.md#ui-변경-시-주의점)을 따른다.
 
-## 설치
+## 앱에서 브랜드 선택
 
-워크스페이스 패키지이므로 앱의 `package.json` 에 추가한다.
+`@gdg`는 워크스페이스의 패키지 스코프이며, 앱이 사용할 브랜드는 아래 조건에서 정한다.
 
-```jsonc
-{
-  "dependencies": {
-    "@gdg/wowds": "workspace:*",
-  },
-}
-```
+앱의 `package.json`에 `"@gdg/design-system": "workspace:*"`를 추가하고, `tsconfig.app.json`의
+`compilerOptions.customConditions`에 `brand-`로 시작하는 조건을 하나만 지정한다.
+`pnpm typecheck`와 Vite는 TS와 테마 양쪽에 등록된 브랜드인지 확인하고, 조건이 누락되거나 중복되면 오류를 낸다.
+다른 용도의 조건은 함께 지정할 수 있다.
+
+| 앱             | 조건        | 제공 범위                                              |
+| -------------- | ----------- | ------------------------------------------------------ |
+| `apps/landing` | `brand-gdg` | 공통 기능, GDG 팔레트와 의미 컬러, Tabs, 브랜드 아이콘 |
+| `apps/wowgle`  | `brand-wow` | 공통 기능과 기본 테마                                  |
+
+두 앱 모두 TS에서 `@gdg/design-system`, CSS에서 `@gdg/design-system/theme.css`와 `@gdg/design-system/fonts.css`를 사용한다.
+앱의 Vite 설정에서는 `@gdg/design-system/vite`의 `designSystemResolve`에 Vite 기본 조건과
+앱의 `customConditions`를 전달한다. TS 모듈은 conditional exports로, 테마 CSS는 Tailwind도 사용하는
+Vite 별칭으로 연결한다. [랜딩 Vite 설정](../../apps/landing/vite.config.ts)을 참고한다.
+
+앱의 ESLint 설정은 `@gdg/config/eslint/react`의 `designSystemAppConfig`를 사용한다.
+이 설정은 디자인 시스템 소스 경로를 직접 가리키는 정적 import와 동적 `import()`를 검사한다.
+Vite에서도 `packages/ds/brands/`나 `node_modules/@gdg/design-system/brands/`로 향하는
+상대 경로에 패키지의 `exports`를 적용해 내부 브랜드 파일의 직접 import를 차단한다.
+`core/`의 TS 파일은 브랜드 모듈에 의존할 수 없다.
+
+기존 `@gdg/wowds` 및 `/tokens`, `/ui`, `/icon` import는 `@gdg/design-system`으로 전환한다.
+WOW의 전용 팔레트와 의미 컬러 매핑을 추가할 때 `brands/wow/`의 TS 엔트리와 테마를 함께 갱신한다.
+현재 WOW 엔트리에서는 `Typography`, `cn`, `ChevronIcon`과 공통 레이아웃·타이포그래피·`status` 토큰을 쓸 수 있다.
+
+### 브랜드 제한 회귀 확인
+
+각 사례를 독립적으로 확인하고 다음 사례를 실행하기 전에 원래 설정과 코드를 복원한다.
+
+- `apps/wowgle/tsconfig.app.json`의 `customConditions`를 `[]` 또는 `["brand-wow", "brand-gdg"]`로 바꾸면 `pnpm typecheck`와 Vite 시작이 실패한다.
+- `apps/wowgle/src/main.tsx`에 `void import('../../../packages/ds/brands/gdg')`를 추가하면 `pnpm lint`와 `pnpm build`가 실패한다.
+- `apps/wowgle/src/index.css` 맨 위에 `@import '../../../packages/ds/brands/gdg/theme.css';`를 추가하면 `pnpm build`가 실패한다.
 
 ## 테마와 폰트 로드
 
-각 앱에서 Tailwind v4 빌드 설정을 활성화하고, 전역 스타일(`global.css`) 맨 위에서 테마와 폰트를 import 한다. (Vite 가 woff2 를 번들에 포함)
+각 앱에서 Tailwind v4 빌드 설정을 활성화하고, 전역 스타일(`index.css`) 맨 위에서 테마와 폰트를 import 한다. (Vite 가 woff2 를 번들에 포함)
 
 ```css
-/* apps/*/src/global.css */
+/* 앱의 src/index.css */
 @import 'tailwindcss';
-@import '@gdg/wowds/fonts.css';
-@import '@gdg/wowds/theme.css';
-
-@source '../../../packages/wowds/ui';
+@import '@gdg/design-system/fonts.css';
+@import '@gdg/design-system/theme.css';
 
 @layer base {
   body {
@@ -46,7 +69,7 @@ WOW Design System — 모노레포 전역 공유 디자인 시스템. 도메인(
 
 > `@font-face` 는 한 번만 등록되면 되므로, 컴포넌트가 아니라 전역 CSS 에서 로드한다.
 > `body` 기본 폰트도 여기서 함께 깔아 두면 Typography 로 감싸지 않은 텍스트(input 등)도 커버된다.
-> `@source` 경로는 전역 CSS 파일 기준으로 지정한다. wowds 컴포넌트의 Tailwind 클래스를 수집하는 데 사용한다.
+> 각 브랜드 테마가 공유 UI와 브랜드 UI의 Tailwind 클래스 소스를 등록한다.
 
 번들된 폰트 (모두 가변폰트 / SIL Open Font License):
 
@@ -57,9 +80,11 @@ WOW Design System — 모노레포 전역 공유 디자인 시스템. 도메인(
 | `fontFamily.code`    | `'Google Sans Code Variable'` | 코드        |
 
 > 한글은 SUIT 가 커버한다. Google Sans Flex/Code 는 영문용.
-> 라이선스 원문: [`fonts/licenses/`](./fonts/licenses)
+> 라이선스 원문: [`core/fonts/licenses/`](./core/fonts/licenses)
 
 ## 토큰
+
+GDG 앱에서는 공통 토큰과 브랜드 컬러 토큰을 함께 사용할 수 있다.
 
 ```ts
 import {
@@ -71,13 +96,12 @@ import {
   fontFamily,
   fontWeight,
   space,
-} from '@gdg/wowds/tokens'
-// 또는: import { color, ... } from '@gdg/wowds'
+} from '@gdg/design-system'
 ```
 
-### color — 2계층
+### GDG 컬러 토큰
 
-- 실제 색상 값과 의미 토큰의 연결은 **`theme.css`에서만 관리한다.** 컬러의 `@theme static` 선언은 TS·SVG에서만 참조하는 변수도 최종 CSS에 포함한다.
+- GDG 팔레트 값과 의미 토큰의 연결은 **`brands/gdg/theme.css`에서 관리한다.** 컬러의 `@theme static` 선언은 TS·SVG에서만 참조하는 변수도 최종 CSS에 포함한다.
 - `palette` : 원시 색상의 CSS 변수 참조. `palette.core.green[500]`, `palette.blue[500]`, `palette.gray[200]`, `palette.status.danger` …
 - `color` : 용도별(의미) 토큰. **컴포넌트에서는 가급적 이쪽을 사용.**
 
@@ -100,9 +124,10 @@ color.status.danger // 'var(--color-status-danger)'
 <span style={{ color: color.primary }}>텍스트</span>
 ```
 
-기존 `palette`·`color`의 키와 import 경로는 유지하지만, 반환값은 HEX 대신 CSS 변수 참조다.
+GDG의 `palette`와 `color`는 기존 키를 유지하며 CSS 변수 참조를 반환한다.
 앱에서 `theme.css`를 반드시 로드해야 하며, HEX가 필요한 색상 계산이나 외부 API에 그대로 전달할 수는 없다.
-색상 변경은 `theme.css`만 수정한다. 새 토큰을 TS에서도 사용하려면 `tokens/color.ts`에 변수 참조를 추가한다.
+GDG 색상 값은 브랜드 테마에서, 공통 상태 색상 값은 `core/base.css`에서 변경한다.
+TS 변수 참조는 브랜드의 `palette.ts`와 공통 `core/tokens/color.ts`에 둔다.
 
 Status 색상은 [Figma 컬러 가이드](https://www.figma.com/design/TCjm78i5DE0mf8lAVdFRVN/5.0-Renewal?node-id=168-1001)의 실제 도형 채움 색상과 변수 값을 따른다.
 가이드의 HEX 텍스트는 단계마다 같은 값이 적혀 있지만, 실제 값은 아래처럼 다르며 모두 불투명한 색상이다. 단계 번호는 투명도 비율이 아니다.
@@ -166,11 +191,11 @@ XL은 1920px을 초과해도 같은 규칙을 유지한다.
 XL Admin은 사이드바 250px, 콘텐츠 12컬럼, 콘텐츠 좌우 패딩 48px, Gutter 24px이다.
 콘텐츠 너비는 화면 너비에서 사이드바를 뺀 나머지로, 고정값 토큰을 두지 않는다.
 
-값은 `theme.css`의 `--grid-*` 변수가 원본이며, TS `grid`는 CSS 변수 참조를 제공한다.
+값은 `core/base.css`의 `--grid-*` 변수가 원본이며, TS `grid`는 CSS 변수 참조를 제공한다.
 `columns`는 단위 없는 컬럼 수이고 나머지 길이는 px 단위다. 토큰 자체가 레이아웃을 자동 적용하지는 않는다.
 
 ```tsx
-import { grid } from '@gdg/wowds/tokens'
+import { grid } from '@gdg/design-system'
 
 // M 그리드의 스타일을 직접 적용하는 예시
 <div
@@ -208,7 +233,7 @@ Tailwind에서는 같은 CSS 변수와 구간 variant를 조합한다. 예를 �
 
 ```css
 @import 'tailwindcss';
-@import '@gdg/wowds/theme.css';
+@import '@gdg/design-system/theme.css';
 ```
 
 | 타이포                 | Large (L·XL, 1024px 이상) | Medium (S·M, 600–1023px) | Small (XS, 599px 이하) |
@@ -257,7 +282,7 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 
 ## 아이콘 색상
 
-`@gdg/wowds/icon`에서 가져온 `GithubIcon`과 `PortfolioIcon`은 `color`로 색상을 지정할 수 있다.
+`@gdg/design-system`에서 가져온 `GithubIcon`과 `PortfolioIcon`은 `color`로 색상을 지정할 수 있다.
 기본값은 각각 `color.textBlack`과 `palette.gray[300]`이다.
 `PortfolioIcon`의 폴더 채움과 테두리에 같은 색상이 적용되며, 내부 선은 `color.textWhite`를 사용한다.
 
@@ -269,27 +294,23 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 ## 구조
 
 ```
-packages/wowds/
-├── theme.css              # 컬러·그리드 값과 Tailwind 테마
-├── fonts.css              # @font-face (앱 전역 import)
-├── fonts/                 # 벤들된 woff2 + OFL 라이선스
-│   ├── *.woff2
-│   └── licenses/
-├── tokens/                # 디자인 토큰
-│   ├── color.ts
-│   ├── breakpoint.ts
-│   ├── grid.ts
-│   ├── typography.ts
-│   ├── space.ts
+packages/ds/
+├── core/
+│   ├── base.css            # 반응형 구간·그리드·타이포그래피·상태 색상
+│   ├── fonts.css           # 공통 @font-face
+│   ├── fonts/
+│   ├── tokens/
+│   ├── ui/                 # Typography, cn
+│   ├── icon/               # ChevronIcon
 │   └── index.ts
-├── ui/                    # 컴포넌트
-│   ├── components/        # Typography …
-│   ├── hooks/
-│   ├── utils/
-│   └── index.ts
-├── icon/                  # SVG 아이콘
-├── docs/
-└── index.ts               # 전체 barrel
+└── brands/
+    ├── gdg/
+    │   ├── theme.css       # 공통 테마 + GDG 팔레트와 의미 컬러 매핑
+    │   ├── palette.ts
+    │   ├── ui/             # GDG 팔레트에 의존하는 Tabs
+    │   ├── icon/
+    │   └── index.ts
+    └── wow/
+        ├── theme.css       # 공통 테마
+        └── index.ts
 ```
-
-import 경로: `@gdg/wowds`(전체) · `@gdg/wowds/tokens` · `@gdg/wowds/ui` · `@gdg/wowds/icon` · `@gdg/wowds/theme.css` · `@gdg/wowds/fonts.css`

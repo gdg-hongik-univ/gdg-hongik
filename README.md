@@ -10,13 +10,13 @@ GDG Hongik 동아리 서비스 모노레포입니다. 랜딩과 WOWGLE 앱, 공�
 
 ## 프로젝트 구조
 
-| 경로              | 패키지         | 역할                            |
-| ----------------- | -------------- | ------------------------------- |
-| `apps/landing`    | `@gdg/landing` | React + Vite 랜딩 앱            |
-| `apps/wowgle`     | `@gdg/wowgle`  | React + Vite WOWGLE 앱          |
-| `packages/wowds`  | `@gdg/wowds`   | 공유 UI·아이콘·디자인 토큰·폰트 |
-| `packages/utils`  | `@gdg/utils`   | 공통 HTTP 요청 유틸리티         |
-| `packages/config` | `@gdg/config`  | 공유 ESLint·TypeScript 설정     |
+| 경로              | 패키지               | 역할                            |
+| ----------------- | -------------------- | ------------------------------- |
+| `apps/landing`    | `@gdg/landing`       | React + Vite 랜딩 앱            |
+| `apps/wowgle`     | `@gdg/wowgle`        | React + Vite WOWGLE 앱          |
+| `packages/ds`     | `@gdg/design-system` | 공유 UI·아이콘·디자인 토큰·폰트 |
+| `packages/utils`  | `@gdg/utils`         | 공통 HTTP 요청 유틸리티         |
+| `packages/config` | `@gdg/config`        | 공유 ESLint·TypeScript 설정     |
 
 랜딩 앱은 `src/pages`, `components`, `hooks`, `api`, `types`, `utils`, `routes`, `layout`으로 구성됩니다.
 
@@ -39,7 +39,7 @@ pnpm dev
 ```bash
 pnpm build           # 전체 앱·패키지 빌드
 pnpm lint            # 전체 린트 검사
-pnpm typecheck       # 전체 TypeScript 타입 검사
+pnpm typecheck       # 앱별 디자인 시스템 브랜드 설정과 전체 TypeScript 타입 검사
 pnpm format          # Prettier 포맷 적용
 pnpm format:check    # Prettier 포맷 검사
 pnpm changeset       # 패키지별 릴리스 변경 기록 작성
@@ -70,7 +70,7 @@ TypeScript·TSX 파일에는 ESLint도 실행합니다.
 - [AI 작업 안내](AGENTS.md): 공통 작업·검증 규칙과 작업별 문서 안내
 - [PR 준비와 리뷰](docs/pr-workflow.md): 작성자·리뷰어 절차와 검증 결과 기록 기준
 - [팀 공용 AI 스킬](docs/ai-skills.md): changeset 작성·릴리스 점검·PR 제목과 본문 작성 스킬
-- [디자인 시스템](packages/wowds/README.md): 토큰·Typography·반응형 구간과 사용법
+- [디자인 시스템](packages/ds/README.md): 토큰·Typography·반응형 구간과 사용법
 - [릴리스 워크플로](docs/release-workflow.md): changeset 작성, 버전 PR·릴리스 절차와 GitHub 설정
 
 저장소에는 `gdg-changeset`, `gdg-release-check`, `gdg-pr-description` 세 스킬만 공유합니다.
