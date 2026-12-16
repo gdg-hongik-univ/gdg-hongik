@@ -25,7 +25,7 @@ GDG Hongik과 WOWGLE에서 쓰는 디자인 시스템이다. 공통 기능은 `c
 | 앱             | 조건        | 제공 범위                                              |
 | -------------- | ----------- | ------------------------------------------------------ |
 | `apps/landing` | `brand-gdg` | 공통 기능, GDG 팔레트와 의미 컬러, Tabs, 브랜드 아이콘 |
-| `apps/wowgle`  | `brand-wow` | 공통 기능과 기본 테마                                  |
+| `apps/wowgle`  | `brand-wow` | 공통 기능, WOW 팔레트와 의미 컬러                      |
 
 두 앱 모두 TS에서 `@gdg/design-system`, CSS에서 `@gdg/design-system/theme.css`와 `@gdg/design-system/fonts.css`를 사용한다.
 앱의 Vite 설정에서는 `@gdg/design-system/vite`의 `designSystemResolve`에 Vite 기본 조건과
@@ -39,8 +39,6 @@ Vite에서도 `packages/ds/brands/`나 `node_modules/@gdg/design-system/brands/`
 `core/`의 TS 파일은 브랜드 모듈에 의존할 수 없다.
 
 기존 `@gdg/wowds` 및 `/tokens`, `/ui`, `/icon` import는 `@gdg/design-system`으로 전환한다.
-WOW의 전용 팔레트와 의미 컬러 매핑을 추가할 때 `brands/wow/`의 TS 엔트리와 테마를 함께 갱신한다.
-현재 WOW 엔트리에서는 `Typography`, `cn`, `ChevronIcon`과 공통 레이아웃·타이포그래피·`status` 토큰을 쓸 수 있다.
 
 ### 브랜드 제한 회귀 확인
 
@@ -84,7 +82,7 @@ WOW의 전용 팔레트와 의미 컬러 매핑을 추가할 때 `brands/wow/`�
 
 ## 토큰
 
-GDG 앱에서는 공통 토큰과 브랜드 컬러 토큰을 함께 사용할 수 있다.
+각 앱은 공통 토큰과 앱 설정에서 선택한 브랜드의 컬러 토큰을 함께 사용할 수 있다.
 
 ```ts
 import {
@@ -129,7 +127,27 @@ GDG의 `palette`와 `color`는 기존 키를 유지하며 CSS 변수 참조를 �
 GDG 색상 값은 브랜드 테마에서, 공통 상태 색상 값은 `core/base.css`에서 변경한다.
 TS 변수 참조는 브랜드의 `palette.ts`와 공통 `core/tokens/color.ts`에 둔다.
 
-Status 색상은 [Figma 컬러 가이드](https://www.figma.com/design/TCjm78i5DE0mf8lAVdFRVN/5.0-Renewal?node-id=168-1001)의 실제 도형 채움 색상과 변수 값을 따른다.
+### WOW 컬러 토큰
+
+[Figma WOW 컬러 가이드](https://www.figma.com/design/SfMObu78y4DwtLwBM7MfvN/5.1-Wow-Platform?node-id=504-5629)의
+스와치와 용도별 매핑을 `brands/wow/theme.css`에서 관리한다. `palette.core`는 `lime`, `blue`, `skyBlue`를 제공하며
+Main Blue 500은 Core Blue 500에 연결한다. `color`의 키는 GDG와 공유하고 값은 WOW 테마의 팔레트에서 해석한다.
+
+```ts
+import { color, palette } from '@gdg/design-system'
+
+palette.core.lime[500] // WOW Core Lime 500
+palette.core.skyBlue[100] // WOW Core Sky Blue 100
+palette.blue[800] // WOW Main Blue 800
+color.primary // WOW Main Blue 500
+color.disabled.textBlue // WOW Main Blue 200
+```
+
+### 공통 상태 색상
+
+Status 색상은 [GDG Figma 컬러 가이드](https://www.figma.com/design/TCjm78i5DE0mf8lAVdFRVN/5.0-Renewal?node-id=168-1001)와
+[WOW Figma 컬러 가이드](https://www.figma.com/design/SfMObu78y4DwtLwBM7MfvN/5.1-Wow-Platform?node-id=504-5629)의
+실제 도형 채움 색상을 따른다. 두 브랜드는 `core/base.css`의 같은 값을 사용한다.
 가이드의 HEX 텍스트는 단계마다 같은 값이 적혀 있지만, 실제 값은 아래처럼 다르며 모두 불투명한 색상이다. 단계 번호는 투명도 비율이 아니다.
 
 | 계열        | 밝은 단계    | 중간 단계     | 기본 단계     |
@@ -311,6 +329,7 @@ packages/ds/
     │   ├── icon/
     │   └── index.ts
     └── wow/
-        ├── theme.css       # 공통 테마
+        ├── theme.css       # 공통 테마 + WOW 팔레트와 의미 컬러 매핑
+        ├── palette.ts
         └── index.ts
 ```

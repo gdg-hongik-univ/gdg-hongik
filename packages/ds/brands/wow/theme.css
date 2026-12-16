@@ -1,3 +1,65 @@
 @import '../../core/base.css';
 
 @source '../../core/ui';
+
+/* TS와 SVG에서 직접 참조하는 팔레트도 최종 CSS에 포함한다. */
+@theme static {
+  --color-core-lime-25: #fafeec;
+  --color-core-lime-50: #f2fbd0;
+  --color-core-lime-100: #e5f8a0;
+  --color-core-lime-500: #d1f254;
+  --color-core-blue-25: #e0ecff;
+  --color-core-blue-50: #a8c9ff;
+  --color-core-blue-100: #4c90ff;
+  --color-core-blue-500: #005efa;
+  --color-core-sky-blue-25: #ebf3ff;
+  --color-core-sky-blue-50: #cce0ff;
+  --color-core-sky-blue-100: #99c2ff;
+  --color-core-sky-blue-500: #4d94ff;
+
+  --color-blue-25: #ecf4ff;
+  --color-blue-50: #d1e3ff;
+  --color-blue-100: #a8c9ff;
+  --color-blue-200: #79acff;
+  --color-blue-300: #5293ff;
+  --color-blue-400: #1e72fa;
+  --color-blue-500: var(--color-core-blue-500);
+  --color-blue-600: #0053db;
+  --color-blue-700: #003ea4;
+  --color-blue-800: #002f7d;
+
+  --color-gray-50: #f4f5f6;
+  --color-gray-100: #e6e8ea;
+  --color-gray-200: #cdd1d5;
+  --color-gray-300: #b1b8be;
+  --color-gray-400: #8a949e;
+  --color-gray-500: #6d7882;
+  --color-gray-600: #58616a;
+  --color-gray-700: #464c53;
+  --color-gray-800: #33363d;
+  --color-gray-900: #1e2124;
+  --color-gray-950: #131416;
+
+  --color-white: #ffffff;
+  --color-black: #080808;
+
+  --color-background: var(--color-white);
+  --color-primary: var(--color-blue-500);
+  --color-sub: var(--color-gray-600);
+  --color-outline: var(--color-gray-200);
+  --color-text-black: var(--color-black);
+  --color-text-white: var(--color-white);
+
+  --color-disabled-dark: var(--color-gray-200);
+  --color-disabled-light: var(--color-gray-50);
+  --color-disabled-text-blue: var(--color-blue-200);
+  --color-disabled-blue: var(--color-blue-50);
+
+  --color-hover-blue: var(--color-blue-600);
+  --color-hover-mono: var(--color-gray-800);
+  --color-hover-elevated: var(--color-gray-100);
+
+  --color-pressed-blue: var(--color-blue-400);
+  --color-pressed-blue-background: var(--color-blue-50);
+  --color-pressed-mono-background: var(--color-gray-50);
+}
