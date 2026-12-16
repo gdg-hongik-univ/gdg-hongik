@@ -13,7 +13,7 @@
     "dev:wowgle": "pnpm --filter @gdg/wowgle dev",
     "build": "pnpm -r run build",
     "lint": "eslint .",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "node scripts/check-design-system.mjs && tsc -b --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "changeset": "changeset",
