@@ -87,6 +87,10 @@ pnpm changeset status --verbose
 반영하며, 같은 패키지의 여러 changeset은 가장 큰 증가 종류로 합쳐져요.
 증가 종류는 소스 코드 diff와 사용처를 검토해 결정하며, CI 통과만으로 적절성이 보장되지 않아요.
 
+버전 PR을 만들 때 `@changesets/changelog-github`가 원본 PR과 커밋을 조회해 CHANGELOG에 링크를 붙여요.
+Actions에서는 버전 PR 단계의 `GITHUB_TOKEN`을 사용해요. 로컬에서 `pnpm version-packages`를 실행할 때는
+이 저장소의 커밋과 PR을 읽을 수 있는 토큰을 `GITHUB_TOKEN` 환경 변수로 제공해요.
+
 ## 릴리스 담당자: develop → main
 
 ```mermaid
@@ -106,13 +110,13 @@ flowchart TD
 
 - [ ] 릴리스에 포함할 기능과 알려진 문제를 확인해요.
 - [ ] 미반영 changeset이 있으면 `changeset-release/develop` → `develop`의
-      **[CHORE] version packages** PR이 최신 develop을 반영했는지 확인해요.
+      **[CHORE] version packages** PR이 최신 develop을 반영했고 자동으로 `chore` 라벨이 붙었는지 확인해요.
 - [ ] 패키지별 버전·CHANGELOG·lockfile, 반영한 changeset 삭제와 소비 앱 영향을 확인해요.
 - [ ] 버전 PR의 CI가 통과하면 develop에 병합해요.
 - [ ] 최신 develop head SHA의 `push` 이벤트로 실행된 `CI, Releases & Synchronization`에서
-      `QA & Build Verification`이 통과했고 미반영 changeset이 없는지 확인해요.
+      `Branch QA & Build Verification`이 통과했고 미반영 changeset이 없는지 확인해요.
       같은 SHA의 PR·수동 실행과 구분하고, 미실행·진행 중·실패·접근 불가는 통과로 보지 않아요.
-- [ ] develop → main PR을 만들고 자동 갱신된 제목과 릴리스 범위를 확인해요.
+- [ ] develop → main PR을 만들고 자동으로 붙은 `deploy` 라벨, 갱신된 제목과 릴리스 범위를 확인해요.
 - [ ] `QA & Build Verification`, `Release PR Metadata`와 팀 리뷰가 최신 대상에 대해 통과했는지 확인해요.
       팀 리뷰는 최신 PR head의 승인·변경 요청·대기 상태를 확인하고, 미확인·대기는 남은 TODO로 남겨요.
       새 changeset이 추가되면 버전 PR 반영부터 다시 확인해요.
@@ -141,6 +145,11 @@ pnpm release:check origin/main origin/develop
 
 ## 자동화와 수동 확인의 경계
 
+`main`·`develop` 대상 PR의 QA는 [Pull Request CI](../.github/workflows/pr-ci.yml)에서 실행해요.
+push와 수동 실행의 QA, 버전 준비, 태그 발행 및 동기화는
+[CI, Releases & Synchronization](../.github/workflows/ci.yml)에서 실행해요.
+두 워크플로는 [같은 QA 단계](../.github/actions/verify-workspace/action.yml)를 사용해요.
+
 | 실행 계기              | 자동 작업                                               | 사람이 확인할 것                            |
 | ---------------------- | ------------------------------------------------------- | ------------------------------------------- |
 | 기능 PR → develop      | QA, changeset 형식 검사, 새 changeset 누락 경고         | 증가 종류·설명 또는 생략 사유, 팀 리뷰·병합 |
@@ -148,6 +157,7 @@ pnpm release:check origin/main origin/develop
 | develop → main PR      | 출발 브랜치·미반영 changeset·CHANGELOG 검사, 제목 갱신  | 최종 범위·검사·리뷰, merge commit 병합      |
 | main push + QA 성공    | 릴리스 준비 검사, 패키지별 annotated tag·GitHub Release | 태그 대상·설명·실패 여부, 역병합            |
 
+CI는 changeset 형식 검사와 기능 PR의 누락 경고를 한 단계에서 처리해요.
 changeset 누락은 경고이며 병합 차단이 아니에요. 잘못된 형식·패키지 이름·증가 종류·빈 릴리스 설명은
 실패해요. 버전 PR·릴리스 PR·역병합 PR에는 기능 changeset 누락 경고를 적용하지 않아요.
 누적 changeset의 존재만으로 이번 기능 PR의 작성 완료를 판단하지 않아요.
@@ -162,6 +172,7 @@ changeset 누락은 경고이며 병합 차단이 아니에요. 잘못된 형식
 
 - [ ] Actions → General의 **Allow GitHub Actions to create and approve pull requests**를 켜요.
       자동화는 PR을 생성하며 승인·병합은 수행하지 않아요. 별도 PAT를 추가하지 않고 `GITHUB_TOKEN`을 사용해요.
+- [ ] 저장소에 `deploy` 라벨이 없으면 **Issues → Labels**에서 만들어요.
 - [ ] 저장소에서 merge commit 병합을 허용해요.
 - [ ] 검사가 한 번 실행된 뒤 main에 `QA & Build Verification`, `Release PR Metadata`를 필수 검사로 설정해요.
       [main ruleset 정의](../.github/main-release-ruleset.json)를 가져와 사용할 수 있어요.

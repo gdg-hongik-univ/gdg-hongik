@@ -1,6 +1,6 @@
 ---
 name: gdg-changeset
-description: GDG Hongik의 실제 변경을 읽고 패키지별 changeset을 작성하거나 갱신해요. 'changeset 작성', '릴리스 변경 기록', '버전 증가 종류 확인' 요청에 사용해요. 버전 PR 생성이나 원격 게시에는 사용하지 않아요.
+description: GDG Hongik의 변경을 보고 릴리스 대상과 버전 증가 종류를 판단해요. changeset 작성·갱신을 요청하면 파일에 반영해요.
 ---
 
 # GDG Changeset 작성 연결

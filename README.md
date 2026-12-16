@@ -20,6 +20,8 @@ GDG Hongik 동아리 서비스 모노레포입니다. 랜딩과 WOWGLE 앱, 공�
 
 랜딩 앱은 `src/pages`, `components`, `hooks`, `api`, `types`, `utils`, `routes`, `layout`으로 구성됩니다.
 
+ESLint, TypeScript, `@types/node`의 버전 범위는 [pnpm workspace catalog](pnpm-workspace.yaml)에서 관리합니다.
+
 ## 설치와 실행
 
 - Node.js 24.x: [.nvmrc](.nvmrc)와 [engines](package.json) 기준
@@ -48,6 +50,9 @@ pnpm test:release    # 릴리스 도구 회귀 검증
 WOWGLE 개발 서버는 `pnpm --filter @gdg/wowgle dev`로 실행합니다.
 특정 패키지는 `pnpm --filter <패키지명> <script>`로 실행합니다.
 제품 UI 자동 테스트는 없으며, HTTP 요청 유틸리티 테스트는 `pnpm --filter @gdg/utils test`로 실행합니다.
+
+[루트 ESLint 설정](eslint.config.js)은 전체 JavaScript·TypeScript 파일에 기본 규칙을 적용하고,
+랜딩과 WOWDS의 TypeScript 파일에만 React 규칙을 추가합니다.
 
 커밋 시 pre-commit 훅에서 lint-staged를 실행합니다. 스테이징된 파일에 Prettier를 적용하고,
 TypeScript·TSX 파일에는 ESLint도 실행합니다.
