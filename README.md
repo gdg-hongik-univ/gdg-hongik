@@ -1,6 +1,6 @@
 # GDG Hongik
 
-GDG Hongik 동아리 서비스 모노레포입니다. 랜딩 앱과 공유 패키지를 pnpm workspace로 관리합니다.
+GDG Hongik 동아리 서비스 모노레포입니다. 랜딩과 WOWGLE 앱, 공유 패키지를 pnpm workspace로 관리합니다.
 
 ## 기술 스택
 
@@ -13,6 +13,7 @@ GDG Hongik 동아리 서비스 모노레포입니다. 랜딩 앱과 공유 패�
 | 경로              | 패키지         | 역할                            |
 | ----------------- | -------------- | ------------------------------- |
 | `apps/landing`    | `@gdg/landing` | React + Vite 랜딩 앱            |
+| `apps/wowgle`     | `@gdg/wowgle`  | React + Vite WOWGLE 앱          |
 | `packages/wowds`  | `@gdg/wowds`   | 공유 UI·아이콘·디자인 토큰·폰트 |
 | `packages/utils`  | `@gdg/utils`   | 공통 HTTP 요청 유틸리티         |
 | `packages/config` | `@gdg/config`  | 공유 ESLint·TypeScript 설정     |
@@ -46,7 +47,8 @@ pnpm changeset:check # changeset 검사
 pnpm test:release    # 릴리스 도구 회귀 검증
 ```
 
-특정 패키지는 `pnpm --filter @gdg/landing <script>`처럼 실행합니다.
+WOWGLE 개발 서버는 `pnpm --filter @gdg/wowgle dev`로 실행합니다.
+특정 패키지는 `pnpm --filter <패키지명> <script>`로 실행합니다.
 제품 UI 자동 테스트는 없으며, HTTP 요청 유틸리티 테스트는 `pnpm --filter @gdg/utils test`로 실행합니다.
 
 [루트 ESLint 설정](eslint.config.js)은 전체 JavaScript·TypeScript 파일에 기본 규칙을 적용하고,
@@ -54,6 +56,14 @@ pnpm test:release    # 릴리스 도구 회귀 검증
 
 커밋 시 pre-commit 훅에서 lint-staged를 실행합니다. 스테이징된 파일에 Prettier를 적용하고,
 TypeScript·TSX 파일에는 ESLint도 실행합니다.
+
+## 프로젝트 트랙 데이터
+
+프로젝트 트랙 상세 페이지(`/project-track`)는 [목 데이터](apps/landing/public/project-tracks.json)를 읽습니다.
+대표 이미지와 저장소 링크가 준비되지 않았으면 각각 `imageUrl`, `repositories[].url`에 `null`을 넣습니다.
+이미지에는 절대 URL이나 JSON 파일 기준 상대 경로를, 저장소 링크에는 절대 URL을 사용합니다.
+각 코스 활동은 `id`, `type`(`MISSION`·`PLANNING`·`DEVELOPMENT`), 같은 유형 내의 `displayOrder`, 온라인 여부와 설명을 가집니다.
+[조회 함수](apps/landing/src/api/projectTrack.ts)에서 학기를 최신순으로 정렬하고, 활동을 코스 유형과 표시 순서에 맞게 묶습니다.
 
 ## 작업 문서
 

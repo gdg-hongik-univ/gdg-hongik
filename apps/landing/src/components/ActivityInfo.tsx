@@ -4,6 +4,7 @@ type ActivityType = 'regularStudy' | 'projectTrack' | 'partStudy' | 'meetNConnec
 
 interface ActivityInfoProps {
   activityType: ActivityType
+  titleAs?: 'h3' | 'p'
 }
 
 const ACTIVITY_CONTENT: Record<ActivityType, { title: string; description: string }> = {
@@ -29,19 +30,18 @@ const ACTIVITY_CONTENT: Record<ActivityType, { title: string; description: strin
   },
 }
 
-export default function ActivityInfo({ activityType }: ActivityInfoProps) {
+export default function ActivityInfo({ activityType, titleAs = 'h3' }: ActivityInfoProps) {
   const { title, description } = ACTIVITY_CONTENT[activityType]
   const isProjectTrack = activityType === 'projectTrack'
 
   return (
     <div className={cn('flex flex-col gap-4', isProjectTrack && 'gap-3 min-[600px]:gap-4')}>
       <Typography
-        as="h3"
+        as={titleAs}
         variant="body2.3"
         className={cn(
           'text-blue-600 bg-blue-100 w-fit px-3 py-1.5 rounded-[8px]',
-          isProjectTrack &&
-            'max-w-full px-3 text-[12px]! tracking-[-0.015em]! min-[600px]:text-[14px]! min-[1024px]:text-[16px]!',
+          isProjectTrack && 'max-w-full xs:text-caption1!',
         )}
       >
         {title}
@@ -52,8 +52,7 @@ export default function ActivityInfo({ activityType }: ActivityInfoProps) {
         variant="body1.3"
         className={cn(
           'whitespace-pre-line pl-4 border-l-2 border-blue-500 text-gray-950',
-          isProjectTrack &&
-            'ml-1 min-w-0 break-keep text-[14px]! tracking-[-0.015em]! min-[600px]:text-[16px]! min-[1024px]:text-[18px]!',
+          isProjectTrack && 'ml-1 min-w-0 break-keep xs:text-body2!',
         )}
       >
         {description}
