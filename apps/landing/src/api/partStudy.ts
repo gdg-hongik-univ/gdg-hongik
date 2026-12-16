@@ -2,34 +2,48 @@ import type { PartStudyData } from '../types/partStudy'
 import { api } from './client'
 
 const PART_STUDY_URL = 'part-study.json'
+const PART_TYPES: readonly unknown[] = [
+  'BACKEND',
+  'FRONTEND',
+  'AI',
+  '백엔드',
+  '프론트엔드',
+  '인공지능',
+]
+const SEMESTER_TYPES: readonly unknown[] = ['FIRST', 'SECOND']
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
-const isPartStudyData = (data: unknown): data is PartStudyData => {
-  if (
-    !isRecord(data) ||
-    !Array.isArray(data.semesters) ||
-    !data.semesters.every((semester) => typeof semester === 'string') ||
-    !Array.isArray(data.curriculum)
-  ) {
-    return false
-  }
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string')
 
-  return data.curriculum.every(
-    (week) =>
-      isRecord(week) &&
-      typeof week.week === 'string' &&
-      Array.isArray(week.items) &&
-      week.items.every(
-        (item) =>
-          isRecord(item) &&
-          typeof item.title === 'string' &&
-          typeof item.description === 'string' &&
-          (item.featured === undefined || typeof item.featured === 'boolean'),
+const isPartStudyData = (data: unknown): data is PartStudyData =>
+  Array.isArray(data) &&
+  data.every(
+    (part) =>
+      isRecord(part) &&
+      Number.isInteger(part.partId) &&
+      PART_TYPES.includes(part.partType) &&
+      isRecord(part.semester) &&
+      Number.isInteger(part.semester.academicYear) &&
+      SEMESTER_TYPES.includes(part.semester.semesterType) &&
+      typeof part.thumbnailUrl === 'string' &&
+      typeof part.leadName === 'string' &&
+      isStringArray(part.introductions) &&
+      isStringArray(part.recommendations) &&
+      Array.isArray(part.partSessions) &&
+      part.partSessions.every(
+        (session) =>
+          isRecord(session) &&
+          Number.isInteger(session.partSessionId) &&
+          Number.isInteger(session.position) &&
+          typeof session.title === 'string' &&
+          typeof session.description === 'string' &&
+          typeof session.isHighlighted === 'boolean' &&
+          Number.isInteger(session.partId),
       ),
   )
-}
 
 export async function getPartStudy(signal?: AbortSignal): Promise<PartStudyData> {
   const data = await api.get<unknown>(PART_STUDY_URL, { signal })

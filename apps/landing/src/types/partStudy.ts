@@ -1,15 +1,28 @@
-export interface PartStudyItem {
+export type PartType = 'BACKEND' | 'FRONTEND' | 'AI' | '백엔드' | '프론트엔드' | '인공지능'
+
+export type SemesterType = 'FIRST' | 'SECOND'
+
+export interface PartStudySession {
+  partSessionId: number
+  position: number
   title: string
   description: string
-  featured?: boolean
+  isHighlighted: boolean
+  partId: number
 }
 
-export interface PartStudyWeek {
-  week: string
-  items: PartStudyItem[]
+export interface PartStudy {
+  partId: number
+  partType: PartType
+  semester: {
+    academicYear: number
+    semesterType: SemesterType
+  }
+  thumbnailUrl: string
+  leadName: string
+  introductions: string[]
+  recommendations: string[]
+  partSessions: PartStudySession[]
 }
 
-export interface PartStudyData {
-  semesters: string[]
-  curriculum: PartStudyWeek[]
-}
+export type PartStudyData = PartStudy[]

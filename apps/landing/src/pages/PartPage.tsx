@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronIcon, Tabs, Typography } from '@gdg/wowds'
 import ActivityInfo from '../components/ActivityInfo'
-import SemesterSelector from '../components/projectTrack/SemesterSelector'
-import FrontendCard from '../components/partCardDetail/FrontendCard'
-import BackendCard from '../components/partCardDetail/BackendCard'
-import AiCard from '../components/partCardDetail/AiCard'
-import type { PartName } from '../components/partCardDetail/PartCardContent'
+import SemesterSelector from '../components/common/SemesterSelector'
+import PartCardContent from '../components/partCardDetail/PartCardContent'
+import { getPartName, type PartName } from '../components/partCardDetail/partType'
 import { getPartStudy } from '../api/partStudy'
-import type { PartStudyData } from '../types/partStudy'
+import type { PartStudy, PartStudyData } from '../types/partStudy'
 
 const ACTIVITY_PAGES = [
   { value: 'study', label: '정규 스터디' },
@@ -20,6 +18,11 @@ type PartStudyState =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'success'; data: PartStudyData }
+
+function getSemesterLabel(part: PartStudy) {
+  const semesterNumber = part.semester.semesterType === 'FIRST' ? 1 : 2
+  return `${part.semester.academicYear}-${semesterNumber}`
+}
 
 export default function PartPage() {
   const navigate = useNavigate()
@@ -58,10 +61,35 @@ export default function PartPage() {
   }, [])
 
   const data = partStudyState.status === 'success' ? partStudyState.data : null
-  const semesters = data?.semesters ?? []
+  const semesters = data
+    ? [
+        ...new Set(
+          data
+            .slice()
+            .sort(
+              (a, b) =>
+                b.semester.academicYear - a.semester.academicYear ||
+                (b.semester.semesterType === 'SECOND' ? 2 : 1) -
+                  (a.semester.semesterType === 'SECOND' ? 2 : 1),
+            )
+            .map(getSemesterLabel),
+        ),
+      ]
+    : []
   const activeSemester = semesters.includes(selectedSemester)
     ? selectedSemester
     : (semesters[0] ?? '')
+  const semesterParts = data?.filter((part) => getSemesterLabel(part) === activeSemester) ?? []
+  const availableParts = semesterParts.filter(
+    (part, index, parts) =>
+      parts.findIndex(
+        (candidate) => getPartName(candidate.partType) === getPartName(part.partType),
+      ) === index,
+  )
+  const activePart =
+    availableParts.find((part) => getPartName(part.partType) === selectedPart) ??
+    availableParts[0] ??
+    null
 
   return (
     <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-13 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 l:px-7 xl:max-w-7xl xl:px-0">
@@ -122,7 +150,7 @@ export default function PartPage() {
                 다시 시도
               </button>
             </div>
-          ) : !data || semesters.length === 0 || data.curriculum.length === 0 ? (
+          ) : !data || semesters.length === 0 ? (
             <Typography as="p" variant="body2.3" role="status">
               등록된 파트 스터디 활동이 없어요.
             </Typography>
@@ -134,27 +162,16 @@ export default function PartPage() {
                 onChange={setSelectedSemester}
               />
 
-              {selectedPart === 'FRONTEND' ? (
-                <FrontendCard
-                  selectedPart={selectedPart}
+              {activePart ? (
+                <PartCardContent
+                  part={activePart}
+                  availableParts={availableParts}
                   onSelectPart={setSelectedPart}
-                  semester={activeSemester}
-                  activities={data.curriculum}
-                />
-              ) : selectedPart === 'BACKEND' ? (
-                <BackendCard
-                  selectedPart={selectedPart}
-                  onSelectPart={setSelectedPart}
-                  semester={activeSemester}
-                  activities={data.curriculum}
                 />
               ) : (
-                <AiCard
-                  selectedPart={selectedPart}
-                  onSelectPart={setSelectedPart}
-                  semester={activeSemester}
-                  activities={data.curriculum}
-                />
+                <Typography as="p" variant="body2.3" role="status">
+                  선택한 학기에 등록된 파트가 없어요.
+                </Typography>
               )}
             </div>
           )}

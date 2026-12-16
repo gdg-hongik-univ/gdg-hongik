@@ -1,76 +1,232 @@
-{
-  "semesters": [
-    "2025-2",
-    "2025-1",
-    "2024-2",
-    "2024-1",
-    "2023-2"
-  ],
-  "curriculum": [
-    {
-      "week": "1주차",
-      "items": [
-        {
-          "title": "OT",
-          "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요."
-        }
-      ]
+[
+  {
+    "partId": 1,
+    "partType": "FRONTEND",
+    "semester": {
+      "academicYear": 2025,
+      "semesterType": "SECOND"
     },
-    {
-      "week": "2주차",
-      "items": [
-        {
-          "title": "어셈블 세미나",
-          "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
-          "featured": true
-        }
-      ]
+    "thumbnailUrl": "img/frontend.jpg",
+    "leadName": "김지디",
+    "introductions": [
+      "시험 기간을 제외한 매주 화요일 18시 1회 2시간 분량의 오프라인 모임",
+      "자바스크립트 DeepDive, 우아한 타입스크립트 With 리액트, 자바스크립트 + 리액트 디자인패턴 책 스터디 진행",
+      "분량이 많은 책, 문서를 스터디하는 공간"
+    ],
+    "recommendations": [
+      "기술 부채를 해소하고, 스터디·세미나를 통해 성장하고 싶으신 분"
+    ],
+    "partSessions": [
+      {
+        "partSessionId": 1,
+        "position": 1,
+        "title": "OT",
+        "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
+        "isHighlighted": false,
+        "partId": 1
+      },
+      {
+        "partSessionId": 2,
+        "position": 2,
+        "title": "어셈블 세미나",
+        "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
+        "isHighlighted": true,
+        "partId": 1
+      },
+      {
+        "partSessionId": 3,
+        "position": 3,
+        "title": "Segment Anything 스터디",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 1
+      },
+      {
+        "partSessionId": 4,
+        "position": 4,
+        "title": "LLaVA",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 1
+      },
+      {
+        "partSessionId": 5,
+        "position": 5,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": true,
+        "partId": 1
+      },
+      {
+        "partSessionId": 6,
+        "position": 6,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 1
+      },
+      {
+        "partSessionId": 7,
+        "position": 7,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 1
+      }
+    ]
+  },
+  {
+    "partId": 2,
+    "partType": "BACKEND",
+    "semester": {
+      "academicYear": 2025,
+      "semesterType": "SECOND"
     },
-    {
-      "week": "3주차",
-      "items": [
-        {
-          "title": "Segment Anything 스터디",
-          "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요."
-        }
-      ]
+    "thumbnailUrl": "img/spring.jpg",
+    "leadName": "김지디",
+    "introductions": [
+      "시험기간을 제외한 매주 화요일 18시 1회 2시간 분량의 오프라인 모임",
+      "Spring 공식 문서 스터디와 대규모 시스템 설계 책 스터디 진행"
+    ],
+    "recommendations": [
+      "Spring의 기본적인 내부 동작 원리를 함께 이해하고 싶으신 분",
+      "문제점과 해결책을 탐구하는 것을 즐기시는 분",
+      "본인의 경험을 나누며 성장하고 싶으신 분"
+    ],
+    "partSessions": [
+      {
+        "partSessionId": 8,
+        "position": 1,
+        "title": "OT",
+        "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
+        "isHighlighted": false,
+        "partId": 2
+      },
+      {
+        "partSessionId": 9,
+        "position": 2,
+        "title": "어셈블 세미나",
+        "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
+        "isHighlighted": true,
+        "partId": 2
+      },
+      {
+        "partSessionId": 10,
+        "position": 3,
+        "title": "Segment Anything 스터디",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 2
+      },
+      {
+        "partSessionId": 11,
+        "position": 4,
+        "title": "LLaVA",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 2
+      },
+      {
+        "partSessionId": 12,
+        "position": 5,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": true,
+        "partId": 2
+      },
+      {
+        "partSessionId": 13,
+        "position": 6,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 2
+      },
+      {
+        "partSessionId": 14,
+        "position": 7,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 2
+      }
+    ]
+  },
+  {
+    "partId": 3,
+    "partType": "AI",
+    "semester": {
+      "academicYear": 2025,
+      "semesterType": "SECOND"
     },
-    {
-      "week": "4주차",
-      "items": [
-        {
-          "title": "LLaVA",
-          "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요."
-        }
-      ]
-    },
-    {
-      "week": "5주차",
-      "items": [
-        {
-          "title": "알럼나이 커피챗",
-          "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
-          "featured": true
-        }
-      ]
-    },
-    {
-      "week": "6주차",
-      "items": [
-        {
-          "title": "알럼나이 커피챗",
-          "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요."
-        }
-      ]
-    },
-    {
-      "week": "7주차",
-      "items": [
-        {
-          "title": "알럼나이 커피챗",
-          "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요."
-        }
-      ]
-    }
-  ]
-}
+    "thumbnailUrl": "img/ai.jpg",
+    "leadName": "김지디",
+    "introductions": [
+      "시험기간을 제외한 매주 수요일 18시 1회 2시간 분량의 오프라인 모임",
+      "매주 AI 최신 연구 논문 1편 읽고 발표와 논문 리뷰를 통해 내용을 정리하는 방식으로 스터디 진행"
+    ],
+    "recommendations": [
+      "머신러닝, 딥러닝 개념을 학습한 경험이 있으신 분",
+      "LLM, 멀티모달, RAG Agent 등 최근 AI연구 흐름을 따라가고 싶은 분",
+      "논문을 깊이 이해하고 싶은 분"
+    ],
+    "partSessions": [
+      {
+        "partSessionId": 15,
+        "position": 1,
+        "title": "OT",
+        "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
+        "isHighlighted": false,
+        "partId": 3
+      },
+      {
+        "partSessionId": 16,
+        "position": 2,
+        "title": "어셈블 세미나",
+        "description": "프론트엔드 파트장과 파트원들과 함께 어쩌구 저쩌구 첫 만남을 진행했어요.",
+        "isHighlighted": true,
+        "partId": 3
+      },
+      {
+        "partSessionId": 17,
+        "position": 3,
+        "title": "Segment Anything 스터디",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 3
+      },
+      {
+        "partSessionId": 18,
+        "position": 4,
+        "title": "LLaVA",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 3
+      },
+      {
+        "partSessionId": 19,
+        "position": 5,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": true,
+        "partId": 3
+      },
+      {
+        "partSessionId": 20,
+        "position": 6,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 3
+      },
+      {
+        "partSessionId": 21,
+        "position": 7,
+        "title": "알럼나이 커피챗",
+        "description": "한 주간 파트별로 간단한 미션들을 수행하며 스스로 공부하고, 팀원들과 공유하며 서로 피드백하는 과정에서 실력을 키우는 기간을 가져요.",
+        "isHighlighted": false,
+        "partId": 3
+      }
+    ]
+  }
+]
