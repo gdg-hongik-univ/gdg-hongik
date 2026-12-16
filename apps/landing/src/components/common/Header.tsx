@@ -1,4 +1,4 @@
-import { fontWeight, LogoIcon, Typography } from '@gdg/wowds'
+import { fontWeight, LogoIcon, Typography } from '@gdg/design-system'
 import { Link } from 'react-router-dom'
 
 const Header = () => {

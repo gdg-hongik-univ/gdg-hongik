@@ -1,4 +1,4 @@
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 import { useUpcomingEvents } from '../../hooks/useUpcomingEvents'
 import UpcomingEventTimeline from './UpcomingEventTimeline'
 

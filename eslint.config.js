@@ -5,7 +5,7 @@ import { defineConfig } from 'eslint/config'
 export default defineConfig([
   ...baseConfig,
   {
-    files: ['apps/landing/**/*.{ts,tsx}', 'packages/wowds/**/*.{ts,tsx}'],
+    files: ['apps/landing/**/*.{ts,tsx}', 'packages/ds/**/*.{ts,tsx}'],
     ...reactRules,
   },
 ])

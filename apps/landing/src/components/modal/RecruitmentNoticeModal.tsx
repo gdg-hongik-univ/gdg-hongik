@@ -1,5 +1,4 @@
-import { KakaotalkIcon, InstagramIcon, YoutubeIcon } from '@gdg/wowds/icon'
-import { palette, Typography } from '@gdg/wowds'
+import { KakaotalkIcon, InstagramIcon, YoutubeIcon, palette, Typography } from '@gdg/design-system'
 import { type RefObject, useId, useRef } from 'react'
 import { CalendarGraphic } from './CalendarGraphic'
 import { CalendarGraphicMobile } from './CalendarGraphicMobile'

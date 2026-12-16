@@ -1,4 +1,4 @@
-import { LinkIcon, Typography } from '@gdg/wowds'
+import { LinkIcon, Typography } from '@gdg/design-system'
 import { Tag } from '../common/Tag'
 import type { StudyDetail } from '../../types/study'
 

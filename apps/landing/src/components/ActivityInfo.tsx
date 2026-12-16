@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 
 type ActivityType = 'regularStudy' | 'projectTrack' | 'partStudy' | 'meetNConnect'
 

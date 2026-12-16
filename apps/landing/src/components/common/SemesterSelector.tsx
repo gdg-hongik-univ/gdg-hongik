@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronIcon, RadioIcon, Typography, cn } from '@gdg/wowds'
+import { ChevronIcon, RadioIcon, Typography, cn } from '@gdg/design-system'
 
 interface SemesterSelectorProps {
   semesters: string[]

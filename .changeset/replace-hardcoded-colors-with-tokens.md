@@ -1,5 +1,5 @@
 ---
-'@gdg/wowds': minor
+'@gdg/design-system': minor
 '@gdg/landing': patch
 ---
 

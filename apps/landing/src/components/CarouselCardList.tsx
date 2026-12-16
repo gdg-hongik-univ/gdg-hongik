@@ -1,4 +1,4 @@
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { regularStudyType } from '../types/study'
 import type { eventItems } from '../types/event'

@@ -1,0 +1,45 @@
+{
+  "name": "@gdg/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "brand-gdg": "./brands/gdg/index.ts",
+      "brand-wow": "./brands/wow/index.ts"
+    },
+    "./theme.css": {
+      "brand-gdg": "./brands/gdg/theme.css",
+      "brand-wow": "./brands/wow/theme.css"
+    },
+    "./fonts.css": "./core/fonts.css",
+    "./vite": "./vite.ts"
+  },
+  "files": [
+    "core",
+    "brands",
+    "vite.ts"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "build": "tsc -b"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@gdg/config": "workspace:*",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.5.2",
+    "eslint": "catalog:",
+    "postcss": "^8.5.16",
+    "tailwindcss": "^4.3.1",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.6.0"
+  }
+}

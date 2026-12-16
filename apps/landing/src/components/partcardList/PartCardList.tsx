@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Typography } from '@gdg/wowds'
+import { Typography, ChevronIcon } from '@gdg/design-system'
 import { Tag, type TagVariant } from '../common/Tag'
 import PartCardBg from './PartCardListBg'
-import { ChevronIcon } from '@gdg/wowds'
 import { Link } from 'react-router-dom'
 
 type Breakpoint = 'xs' | 's' | 'm' | 'l' | 'xl'
@@ -203,7 +202,10 @@ export default function PartCardList() {
         )
       })}
       <div className="hidden xs:block mt-2 w-full">
-        <Link to="/part" className="flex w-full h-10.5 justify-center items-center border border-gray-200 rounded-sm cursor-pointer">
+        <Link
+          to="/part"
+          className="flex w-full h-10.5 justify-center items-center border border-gray-200 rounded-sm cursor-pointer"
+        >
           <Typography variant="caption1.3">파트 더보기</Typography>
           <ChevronIcon size="sm" className="p-0.75" />
         </Link>

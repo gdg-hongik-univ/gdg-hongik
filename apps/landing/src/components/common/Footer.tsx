@@ -1,8 +1,14 @@
 import type { HTMLAttributes } from 'react'
-import { cn } from '@gdg/wowds/ui'
-import { GithubIcon, InstagramIcon, LogoIcon, YoutubeIcon } from '@gdg/wowds/icon'
-import { Typography } from '@gdg/wowds/ui'
-import { fontWeight, palette } from '@gdg/wowds/tokens'
+import {
+  cn,
+  GithubIcon,
+  InstagramIcon,
+  LogoIcon,
+  YoutubeIcon,
+  Typography,
+  fontWeight,
+  palette,
+} from '@gdg/design-system'
 
 export type FooterProps = HTMLAttributes<HTMLElement>
 

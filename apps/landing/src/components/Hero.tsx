@@ -1,4 +1,4 @@
-import { ChevronIcon, palette, Typography } from '@gdg/wowds'
+import { ChevronIcon, palette, Typography } from '@gdg/design-system'
 import { type MouseEventHandler, type RefObject, useEffect, useRef } from 'react'
 import { CountUp } from '../hooks/CountUp'
 import { useCommunityStatistics } from '../hooks/useCommunityStatistics'

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronIcon, Tabs, Typography } from '@gdg/wowds'
+import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
 import SemesterSelector from '../components/common/SemesterSelector'
 import CourseTimeline from '../components/projectTrack/CourseTimeline'

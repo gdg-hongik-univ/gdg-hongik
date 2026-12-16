@@ -1,4 +1,4 @@
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 import type { CSSProperties } from 'react'
 import { useUpcomingEventTimeline } from '../../hooks/useUpcomingEventTimeline'
 import type { EventItem, UpcomingEventCardState } from '../../types/upcomingEvents'

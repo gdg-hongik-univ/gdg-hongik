@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { GithubIcon, Typography } from '@gdg/wowds'
+import { GithubIcon, Typography } from '@gdg/design-system'
 import placeholder from '../../assets/project-track/project-placeholder.svg'
 import type { ProjectTrackProject } from '../../types/projectTrack'
 

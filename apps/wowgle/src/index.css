@@ -1,8 +1,6 @@
 @import 'tailwindcss';
-@import '@gdg/wowds/fonts.css';
-@import '@gdg/wowds/theme.css';
-
-@source '../../../packages/wowds/ui';
+@import '@gdg/design-system/fonts.css';
+@import '@gdg/design-system/theme.css';
 
 @layer base {
   body {

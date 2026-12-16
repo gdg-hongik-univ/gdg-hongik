@@ -1,6 +1,7 @@
 {
   "extends": "@gdg/config/tsconfig/app.json",
   "compilerOptions": {
+    "customConditions": ["brand-gdg"],
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
   },
   "include": ["src"]

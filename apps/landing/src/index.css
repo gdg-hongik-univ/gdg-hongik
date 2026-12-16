@@ -1,8 +1,6 @@
 @import 'tailwindcss';
-@import '@gdg/wowds/fonts.css';
-@import '@gdg/wowds/theme.css';
-
-@source '../../../packages/wowds/ui';
+@import '@gdg/design-system/fonts.css';
+@import '@gdg/design-system/theme.css';
 
 /* 뷰포트가 본문의 최소 너비보다 좁아도 XS 레이아웃을 유지한다. */
 @custom-variant xs (@media (width < 600px));

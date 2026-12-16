@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 
 const DESCRIPTION_LINES = {
   mobile: [

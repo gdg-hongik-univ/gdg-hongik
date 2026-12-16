@@ -1,5 +1,5 @@
 import Hero, { HeroIntroduction } from '../components/Hero'
-import { Tabs, Typography } from '@gdg/wowds'
+import { Tabs, Typography } from '@gdg/design-system'
 import { type MouseEventHandler, useEffect, useRef, useState } from 'react'
 import ActivityInfo from '../components/ActivityInfo'
 import UpcomingEvents from '../components/upcomingEvents/UpcomingEvents'

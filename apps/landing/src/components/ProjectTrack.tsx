@@ -1,4 +1,4 @@
-import { cn, TrackIndicator, Typography } from '@gdg/wowds'
+import { cn, TrackIndicator, Typography } from '@gdg/design-system'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import projectTrackPhoto from '../assets/ProjectTrack.png'
 

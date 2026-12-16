@@ -1,4 +1,4 @@
-import { color } from '@gdg/wowds'
+import { color } from '@gdg/design-system'
 
 export const BottomBannerBg = () => {
   return (

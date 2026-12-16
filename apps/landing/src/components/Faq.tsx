@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Typography } from '@gdg/wowds/ui'
-import { ChevronIcon, KakaotalkBarIcon } from '@gdg/wowds/icon'
+import { Typography, ChevronIcon, KakaotalkBarIcon } from '@gdg/design-system'
 import { FAQ_DATA } from '../constants/faqData'
 
 export const Faq = () => {

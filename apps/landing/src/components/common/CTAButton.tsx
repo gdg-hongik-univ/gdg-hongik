@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react'
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 
 export type CTAButtonProperty = 'main' | 'sub'
 export type CTAButtonSize = 'auto' | 'sm' | 'md' | 'lg'
