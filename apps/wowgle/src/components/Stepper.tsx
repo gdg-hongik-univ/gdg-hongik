@@ -1,32 +1,36 @@
-import { cn } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/wowds'
 import checkIcon from '../assets/stepper/check.svg'
 import currentIcon from '../assets/stepper/current.svg'
 // import pendingIcon from '../assets/stepper/pending.svg'
-import styles from './Stepper.module.css'
+import styles from '../styles/Stepper.module.css'
 
 const states = {
-  done: { label: '완료', className: 'bg-[#005efa]' },
-  current: { label: '현재 단계', className: '' },
-  upcoming: { label: '예정', className: 'border-[1.3px] border-outline bg-background' },
-  pending: { label: '대기 중', className: 'bg-[#99c2ff]' },
-  skipped: { label: '건너뜀', className: 'bg-gray-100' },
+  done: { label: '완료', icon: 'bg-[#005efa]', text: 'text-sub' },
+  current: { label: '현재 단계', icon: '', text: 'text-sub' },
+  upcoming: {
+    label: '예정',
+    icon: 'border-[1.3px] border-outline bg-background',
+    text: 'text-gray-400',
+  },
+  pending: { label: '대기 중', icon: 'bg-[#99c2ff]', text: 'text-[#005efa]' },
+  skipped: { label: '건너뜀', icon: 'bg-gray-100', text: 'text-gray-400' },
 }
 
 export type StepperState = keyof typeof states
 
-interface StepperProps {
+interface StepIndicatorProps {
   state: StepperState
   className?: string
 }
 
-export function Stepper({ state, className }: StepperProps) {
+export function StepIndicator({ state, className }: StepIndicatorProps) {
   return (
     <span
       role="img"
       aria-label={states[state].label}
       className={cn(
         'inline-flex size-6 shrink-0 items-center justify-center rounded-full',
-        states[state].className,
+        states[state].icon,
         className,
       )}
     >
@@ -42,5 +46,38 @@ export function Stepper({ state, className }: StepperProps) {
       )}
       {state === 'skipped' && <span className="h-0.5 w-2.5 rounded-full bg-gray-400" />}
     </span>
+  )
+}
+
+interface StepperProps {
+  steps: readonly { label: string; state: StepperState }[]
+  className?: string
+}
+
+export function Stepper({ steps, className }: StepperProps) {
+  return (
+    <ol aria-label="진행 단계" className={cn('flex w-full max-w-[520px]', className)}>
+      {steps.map(({ label, state }) => (
+        <li
+          key={label}
+          aria-current={state === 'current' ? 'step' : undefined}
+          className={cn(
+            styles.step,
+            'relative flex min-w-0 flex-1 flex-col items-start gap-2 last:w-14 last:flex-none',
+          )}
+        >
+          <StepIndicator state={state} className="ml-4" />
+          <Typography
+            variant={state === 'current' ? 'caption1.2' : 'caption1.3'}
+            className={cn(
+              'relative left-7 max-w-full -translate-x-1/2 text-center break-keep wrap-anywhere',
+              states[state].text,
+            )}
+          >
+            {label}
+          </Typography>
+        </li>
+      ))}
+    </ol>
   )
 }
