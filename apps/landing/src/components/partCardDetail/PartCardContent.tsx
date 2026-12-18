@@ -34,8 +34,8 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
   const thumbnailUrl = new URL(part.thumbnailUrl, imageBaseUrl).toString()
 
   return (
-    <section className="flex flex-col gap-5">
-      <div className="flex w-full xl:w-full items-center justify-between xs:gap-3 xs:flex-col">
+    <section className="flex flex-col gap-5 xl:max-w-262">
+      <div className="flex items-center justify-between xs:flex-col xs:gap-3">
         <Typography as="h2" variant="title2.2" isEn className={`${colors.title} xs:text-[20px]!`}>
           {partName}
         </Typography>
@@ -51,17 +51,9 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
                 type="button"
                 onClick={() => onSelectPart(availablePartName)}
                 aria-pressed={isSelected}
-                className={`rounded-full px-3 py-1.5 border-gray-200 cursor-pointer ${
-                  isSelected ? 'bg-primary text-white' : 'text-grayscale-500'
-                }`}
+                className="cursor-pointer rounded-full px-3 py-1.5 text-gray-500 aria-pressed:bg-primary aria-pressed:text-white"
               >
-                <Typography
-                  as="span"
-                  variant="body2.3"
-                  className={isSelected ? 'text-white' : 'text-grayscale-500'}
-                >
-                  {availablePartName}
-                </Typography>
+                <Typography variant="body2.3">{availablePartName}</Typography>
               </button>
             )
           })}
@@ -70,11 +62,11 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
 
       <div
         className={`flex flex-col gap-8 rounded-xl p-8 w-full
-          xl:flex-row xl:h-94
-          l:px-9 l:pb-10 l:pt-9 l:h-210
-          m:px-7 m:pb-8 m:pt-7 m:h-173 m:gap-6
-          s:px-5 s:pb-6 s:pt-5 s:h-165 s:gap-6
-          xs:px-4 xs:pb-5 xs:pt-4 xs:h-134 xs:gap-5.5
+          xl:flex-row xl:min-h-94
+          l:px-9 l:pb-10 l:pt-9 l:min-h-210
+          m:px-7 m:pb-8 m:pt-7 m:min-h-173 m:gap-6
+          s:px-5 s:pb-6 s:pt-5 s:min-h-165 s:gap-6
+          xs:px-4 xs:pb-5 xs:pt-4 xs:min-h-134 xs:gap-5.5
           ${colors.background}`}
       >
         <div className="w-full xl:h-78 xl:w-95 l:h-110 m:h-86 s:h-83 xs:h-49.5 shrink-0 overflow-hidden rounded-lg">
@@ -85,42 +77,29 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
           />
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-7 m:gap-6 xl:py-2.5 l:px-2.5 m:px-2">
-          <div className="flex flex-col gap-3">
-            <Typography as="h3" variant="body1.2" className={`${colors.title} xs:text-[14px]!`}>
-              파트 소개
-            </Typography>
-
-            <div className="flex flex-col gap-2">
-              {part.introductions.map((text, index) => (
-                <div key={`${index}-${text}`} className="flex items-start gap-2">
-                  <Typography as="span" variant="caption1.2" className={`py-0.5 ${colors.number}`}>
-                    {String(index + 1).padStart(2, '0')}
-                  </Typography>
-                  <Typography as="p" variant="body1.3" className="xs:text-[14px]!">
-                    {text}
-                  </Typography>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <Typography as="h3" variant="body1.2" className={`${colors.title} xs:text-[14px]!`}>
-              이런 사람에게 추천해요
-            </Typography>
-
-            {part.recommendations.map((text, index) => (
-              <div key={`${index}-${text}`} className="flex items-start gap-2">
-                <Typography as="span" variant="caption1.2" className={`py-0.5 ${colors.number}`}>
-                  {String(index + 1).padStart(2, '0')}
-                </Typography>
-                <Typography as="p" variant="body1.3" className="xs:text-[14px]!">
-                  {text}
-                </Typography>
+        <div className="flex min-w-0 flex-1 flex-col gap-7 xs:gap-5 s:gap-5 m:gap-6 xl:py-2.5 l:px-2.5 m:px-2">
+          {[
+            { title: '파트 소개', items: part.introductions },
+            { title: '이런 사람에게 추천해요', items: part.recommendations },
+          ].map(({ title, items }) => (
+            <div key={title} className="flex flex-col gap-3">
+              <Typography as="h3" variant="body1.2" className={`${colors.title} xs:text-[14px]!`}>
+                {title}
+              </Typography>
+              <div className="flex flex-col gap-2">
+                {items.map((text, index) => (
+                  <div key={`${index}-${text}`} className="flex items-start gap-2">
+                    <Typography variant="caption1.2" className={`shrink-0 py-0.5 ${colors.number}`}>
+                      {String(index + 1).padStart(2, '0')}
+                    </Typography>
+                    <Typography as="p" variant="body1.3" className="wrap-anywhere xs:text-[14px]!">
+                      {text}
+                    </Typography>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -139,7 +118,7 @@ function SemesterActivityCard({ part }: { part: PartStudy }) {
       className="
         w-full rounded-xl border border-gray-100 bg-white
         xs:px-3 xs:py-5
-        s:px-5 s:pt-8 s:pb-40
+        s:px-5 s:pt-8 s:pb-10
         m:px-5 m:pt-8 m:pb-10
         l:px-7 l:pt-10 l:pb-11
         xl:px-8 xl:pt-10 xl:pb-13
@@ -160,15 +139,15 @@ function SemesterActivityCard({ part }: { part: PartStudy }) {
           variant="body1.3"
           className="
             flex items-center gap-1
-            xs:pl-2
+            xs:pl-2 xs:text-[14px]!
             s:pl-2.5
             m:px-2.5
             l:pl-3 l:pr-2
             xl:px-3
           "
         >
-          <span className="text-sub">{semester} 파트장</span>
-          <span className="text-grayscale-400">|</span>
+          <span className="text-sub">{semester}학기 파트장</span>
+          <span className="text-gray-400">|</span>
           <span className="text-black xs:pl-0.5">{part.leadName}</span>
         </Typography>
 
@@ -196,7 +175,7 @@ function SemesterActivityCard({ part }: { part: PartStudy }) {
 
                   <div className="flex flex-col">
                     <div className="flex items-center gap-1">
-                      {session.isHighlighted && <StarIcon className="shrink-0 size-4 s:size-5" />}
+                      {session.isHighlighted && <StarIcon className="size-6 shrink-0 xs:size-5" />}
                       <Typography as="h4" variant="body1.2" className="text-black xs:text-[14px]!">
                         {session.title}
                       </Typography>
@@ -230,7 +209,7 @@ function SemesterActivityCard({ part }: { part: PartStudy }) {
 
 export default function PartCardContent(props: PartCardContentProps) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-7">
+    <div className="flex min-w-0 flex-1 flex-col gap-6 xs:gap-3 s:gap-4 xl:gap-7">
       <PartIntroductionCard {...props} />
       <SemesterActivityCard part={props.part} />
     </div>

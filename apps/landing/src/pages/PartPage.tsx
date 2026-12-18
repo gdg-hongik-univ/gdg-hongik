@@ -92,7 +92,7 @@ export default function PartPage() {
     null
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-13 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 l:px-7 xl:max-w-7xl xl:px-0">
+    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 min-[600px]:pt-38 min-[600px]:pb-80 s:gap-15 s:px-5 min-[768px]:gap-13 m:px-6 l:px-7 xl:max-w-7xl xl:px-0">
       <Link
         to="/"
         className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
