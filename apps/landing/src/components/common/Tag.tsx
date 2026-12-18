@@ -1,5 +1,5 @@
 import { type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 
 export type TagSize = 'sm' | 'md' | 'lg'
 export type TagVariant = 'blue' | 'green' | 'red' | 'yellow' | 'brand100' | 'brand500'

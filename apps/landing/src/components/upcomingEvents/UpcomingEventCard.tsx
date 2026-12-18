@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react'
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 import type { UpcomingEventCardEmphasis, UpcomingEventCardState } from '../../types/upcomingEvents'
 import UpcomingEventDetails from './UpcomingEventDetails'
 import UpcomingEventMarker from './UpcomingEventMarker'

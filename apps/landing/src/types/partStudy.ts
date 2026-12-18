@@ -1,4 +1,5 @@
-export type PartType = 'BACKEND' | 'FRONTEND' | 'AI' | '백엔드' | '프론트엔드' | '인공지능'
+export type PartName = 'BACKEND' | 'FRONTEND' | 'AI'
+export type PartType = PartName | '백엔드' | '프론트엔드' | '인공지능'
 
 export type SemesterType = 'FIRST' | 'SECOND'
 

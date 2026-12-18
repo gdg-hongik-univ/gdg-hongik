@@ -1,0 +1,147 @@
+@custom-variant xs (@media (360px <= width < 600px));
+@custom-variant s (@media (600px <= width < 768px));
+@custom-variant m (@media (768px <= width < 1024px));
+@custom-variant l (@media (1024px <= width < 1440px));
+@custom-variant xl (@media (width >= 1440px));
+
+@theme {
+  --breakpoint-*: initial;
+}
+
+/* 그리드 값은 TS와 Tailwind의 임의 값 유틸리티에서 함께 참조한다. */
+@theme static {
+  --grid-xs-columns: 4;
+  --grid-xs-margin: 16px;
+  --grid-xs-gutter: 16px;
+
+  --grid-s-columns: 8;
+  --grid-s-margin: 20px;
+  --grid-s-gutter: 16px;
+
+  --grid-m-columns: 8;
+  --grid-m-margin: 24px;
+  --grid-m-gutter: 20px;
+
+  --grid-l-columns: 12;
+  --grid-l-margin: 28px;
+  --grid-l-gutter: 20px;
+
+  --grid-xl-columns: 12;
+  --grid-xl-container-width: 1280px;
+  --grid-xl-gutter: 24px;
+
+  --grid-xl-admin-sidebar-width: 250px;
+  --grid-xl-admin-columns: 12;
+  --grid-xl-admin-content-padding: 48px;
+  --grid-xl-admin-gutter: var(--grid-xl-gutter);
+}
+
+/* 상태 색상은 TS와 Tailwind에서 공통으로 참조한다. */
+@theme static {
+  --color-status-danger-5: #fdefec;
+  --color-status-danger-10: #fcdfd9;
+  --color-status-danger-50: #de3412;
+  --color-status-warning-5: #fff3db;
+  --color-status-warning-10: #ffe0a3;
+  --color-status-warning-30: #ffb114;
+  --color-status-success-5: #eaf6ec;
+  --color-status-success-20: #a9dab4;
+  --color-status-success-50: #228738;
+  --color-status-information-5: #e7f4fe;
+  --color-status-information-20: #9ed2fa;
+  --color-status-information-60: #096ab3;
+
+  /* 기존 이름은 각 계열의 기본 단계를 참조한다. */
+  --color-status-danger: var(--color-status-danger-50);
+  --color-status-warning: var(--color-status-warning-30);
+  --color-status-success: var(--color-status-success-50);
+  --color-status-information: var(--color-status-information-60);
+}
+
+/* TS 토큰에서만 참조하는 폰트 변수도 빌드에 포함한다. */
+@theme static {
+  --font-primary: 'SUIT Variable', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-title: 'Google Sans Flex Variable', 'Google Sans', 'Roboto', system-ui, sans-serif;
+  --font-code: 'Google Sans Code Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+}
+
+/* Small (XS). TS 토큰에서만 참조하는 변수도 빌드에 포함한다. */
+@theme static {
+  --text-display1: 36px;
+  --text-display1--line-height: 140%;
+  --text-display1--letter-spacing: -0.015em;
+  --text-display2: 32px;
+  --text-display2--line-height: 140%;
+  --text-display2--letter-spacing: -0.015em;
+  --text-display3: 30px;
+  --text-display3--line-height: 140%;
+  --text-display3--letter-spacing: -0.015em;
+
+  --text-title1: 28px;
+  --text-title1--line-height: 140%;
+  --text-title1--letter-spacing: -0.015em;
+  --text-title2: 26px;
+  --text-title2--line-height: 140%;
+  --text-title2--letter-spacing: -0.015em;
+
+  --text-subtitle1: 24px;
+  --text-subtitle1--line-height: 150%;
+  --text-subtitle1--letter-spacing: -0.015em;
+  --text-subtitle2: 22px;
+  --text-subtitle2--line-height: 150%;
+  --text-subtitle2--letter-spacing: -0.015em;
+  --text-subtitle3: 20px;
+  --text-subtitle3--line-height: 150%;
+  --text-subtitle3--letter-spacing: -0.015em;
+  --text-subtitle4: 18px;
+  --text-subtitle4--line-height: 150%;
+  --text-subtitle4--letter-spacing: -0.015em;
+
+  --text-body1: 16px;
+  --text-body1--line-height: 150%;
+  --text-body1--letter-spacing: -0.015em;
+  --text-body2: 14px;
+  --text-body2--line-height: 150%;
+  --text-body2--letter-spacing: -0.015em;
+
+  --text-caption1: 12px;
+  --text-caption1--line-height: 150%;
+  --text-caption1--letter-spacing: -0.015em;
+  --text-caption2: 10px;
+  --text-caption2--line-height: 150%;
+  --text-caption2--letter-spacing: -0.015em;
+}
+
+/* Medium (S·M) */
+@media (min-width: 600px) {
+  :root {
+    --text-display1: 44px;
+    --text-display2: 40px;
+    --text-display3: 36px;
+    --text-title1: 32px;
+    --text-title2: 28px;
+  }
+}
+
+/* Large (L·XL) */
+@media (min-width: 1024px) {
+  :root {
+    --text-display1: 52px;
+    --text-display2: 48px;
+    --text-display3: 44px;
+    --text-title1: 36px;
+    --text-title2: 32px;
+    --text-subtitle1: 28px;
+    --text-subtitle2: 24px;
+    --text-subtitle3: 22px;
+    --text-subtitle4: 20px;
+    --text-body1: 18px;
+    --text-body2: 16px;
+    --text-caption1: 14px;
+    --text-caption2: 12px;
+  }
+}

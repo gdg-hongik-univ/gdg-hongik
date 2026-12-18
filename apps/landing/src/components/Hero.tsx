@@ -1,4 +1,4 @@
-import { ChevronIcon, palette, Typography } from '@gdg/wowds'
+import { ChevronIcon, palette, Typography } from '@gdg/design-system'
 import { type MouseEventHandler, type RefObject, useEffect, useRef } from 'react'
 import { CountUp } from '../hooks/CountUp'
 import { useCommunityStatistics } from '../hooks/useCommunityStatistics'
@@ -47,7 +47,7 @@ export default function Hero({ isRecruiting, onRecruitmentClick, introductionRef
   }
 
   return (
-    <section className="relative w-full pt-50 min-[600px]:pt-61 s:px-5 m:px-6 flex items-center flex-col min-[1024px]:min-h-dvh min-[1024px]:pt-18 min-[1024px]:pb-[min(3rem,5dvh)]">
+    <section className="relative w-full pt-50 min-[600px]:pt-61 s:px-(--grid-s-margin) m:px-(--grid-m-margin) flex items-center flex-col min-[1024px]:min-h-dvh min-[1024px]:pt-18 min-[1024px]:pb-[min(3rem,5dvh)]">
       <div
         aria-hidden="true"
         className="landing-background absolute inset-0 z-0
@@ -112,11 +112,7 @@ export default function Hero({ isRecruiting, onRecruitmentClick, introductionRef
         onClick={scrollToIntroduction}
         className="relative z-10 cursor-pointer text-center [&>p]:mb-3 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
       >
-        <Typography
-          as="p"
-          variant="caption1.3"
-          className="whitespace-nowrap text-[rgba(8,8,8,0.5)]"
-        >
+        <Typography as="p" variant="caption1.3" className="whitespace-nowrap text-text-black/50">
           스크롤해서 더 살펴보세요
         </Typography>
 
@@ -143,7 +139,7 @@ export function HeroIntroduction() {
   const statisticsQuery = useCommunityStatistics()
 
   return (
-    <section className="relative w-full flex items-center justify-center overflow-hidden px-4 s:px-5 m:px-6 flex-col mx-auto text-center pt-30 min-[1024px]:flex-1 min-[1024px]:justify-evenly min-[1024px]:gap-6 min-[1024px]:py-6">
+    <section className="relative w-full flex items-center justify-center overflow-hidden px-(--grid-xs-margin) s:px-(--grid-s-margin) m:px-(--grid-m-margin) flex-col mx-auto text-center pt-30 min-[1024px]:flex-1 min-[1024px]:justify-evenly min-[1024px]:gap-6 min-[1024px]:py-6">
       <section className="pb-11 min-[768px]:pb-15 min-[1024px]:pb-0">
         <h1 className="font-title text-[48px] s:text-[56px] m:text-[80px] l:text-[100px] xl:text-[120px] font-medium bg-gradient-to-r from-blue-700/70 via-blue-400/70 to-blue-700/70 to-[96.29%] bg-clip-text text-transparent leading-[58px] s:leading-[70px] m:leading-[100px] l:leading-[125px] xl:leading-[150px] tracking-[-0.03em] [text-shadow:_0_0_30px_rgb(255_255_255_/_0.1)]">
           GDG <br className="block min-[600px]:hidden" />
@@ -168,7 +164,7 @@ export function HeroIntroduction() {
       </section>
       <section
         aria-busy={statisticsQuery.isPending}
-        className="w-full max-w-124.5 pt-[27px] min-[600px]:pt-[31px] min-[1024px]:pt-3 border-t border-[#4285f4]/30 pb-35 min-[1024px]:pb-0"
+        className="w-full max-w-124.5 pt-[27px] min-[600px]:pt-[31px] min-[1024px]:pt-3 border-t border-primary/30 pb-35 min-[1024px]:pb-0"
       >
         <ol className="flex flex-row justify-center w-full gap-0.5 min-[600px]:gap-18 text-gray-600">
           {STATS.map(({ label, key }) => (

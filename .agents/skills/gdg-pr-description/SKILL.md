@@ -25,7 +25,7 @@ description: GDG Hongik 현재 브랜치의 실제 변경 내용을 확인해 �
 
 - 루트 `AGENTS.md`와 `.github/pull_request_template.md`를 읽어요. 템플릿의 항목과 안내를 따르고,
   관련 이슈와 완료 여부, 별도 리뷰 요청이 없을 때의 표기도 템플릿에 맞춰요.
-- `apps/landing`의 사용자 동작과 `packages/wowds`의 공유 API·디자인 토큰 변경을 구분해요.
+- `apps/landing`·`apps/wowgle`의 사용자 동작과 `packages/ds`의 공유 API·디자인 토큰 변경을 구분해요.
   `packages/config` 변경은 영향을 받는 앱·패키지를 확인해요.
 - 관련 기능 명세가 있으면 현재 구현, 개선 제안, 운영·디자인 확인 항목을
   구분하고 미확정 내용을 구현 완료나 확정 정책처럼 쓰지 않아요.

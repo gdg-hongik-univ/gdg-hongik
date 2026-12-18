@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@gdg/design-system": "workspace:*",
     "@gdg/utils": "workspace:*",
-    "@gdg/wowds": "workspace:*",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },

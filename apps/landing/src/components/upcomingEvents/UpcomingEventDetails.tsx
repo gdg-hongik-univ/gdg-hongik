@@ -1,4 +1,4 @@
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 import type { UpcomingEventCardEmphasis } from '../../types/upcomingEvents'
 
 type UpcomingEventDetailsProps = {

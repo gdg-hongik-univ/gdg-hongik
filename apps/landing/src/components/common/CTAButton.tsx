@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react'
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 
 export type CTAButtonProperty = 'main' | 'sub'
 export type CTAButtonSize = 'auto' | 'sm' | 'md' | 'lg'
@@ -15,7 +15,7 @@ const PROPERTY_BASE_STYLES: Record<
 > = {
   main: {
     border:
-      'bg-[conic-gradient(from_0deg,#CCDFFF_0%_20%,#0D5FE7_25%_25%,#CCDFFF_30%_70%,#0D5FE7_75%_75%,#CCDFFF_80%_100%)]',
+      'bg-[conic-gradient(from_0deg,#CCDFFF_0%_20%,var(--color-blue-700)_25%_25%,#CCDFFF_30%_70%,var(--color-blue-700)_75%_75%,#CCDFFF_80%_100%)]',
     inner: 'bg-gradient-to-r from-blue-700/90 to-[#5897ff]/90 text-white',
     disabledBackground: 'bg-disabled-blue',
   },
@@ -89,7 +89,7 @@ const CTAButton = forwardRef<HTMLButtonElement, CTAButtonProps>(
     const buttonStyle = disabled ? disabledBackground : border
     const innerStyle = disabled
       ? 'text-disabled-text-blue'
-      : `${inner} [text-shadow:_0_0_12px_rgb(33_112_242_/_0.15)]`
+      : `${inner} [text-shadow:_0_0_12px_color-mix(in_srgb,var(--color-blue-600)_15%,transparent)]`
     const sizeStyle = PROPERTY_SIZE_STYLES[property][size]
     const { variant, className: typographyClassName = '' } = PROPERTY_TYPOGRAPHY[property][size]
 

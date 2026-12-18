@@ -1,5 +1,5 @@
 import Hero, { HeroIntroduction } from '../components/Hero'
-import { Tabs, Typography } from '@gdg/wowds'
+import { Tabs, Typography } from '@gdg/design-system'
 import { type MouseEventHandler, useEffect, useRef, useState } from 'react'
 import ActivityInfo from '../components/ActivityInfo'
 import UpcomingEvents from '../components/upcomingEvents/UpcomingEvents'
@@ -16,14 +16,13 @@ import type { eventItems } from '../types/event'
 import BottomBanner from '../components/banner/BottomBanner'
 import { api } from '../api/client'
 import { RecruitmentNoticeModal } from '../components/modal/RecruitmentNoticeModal'
+import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 
 const ACTIVITY_TABS = [
   { value: 'regularStudy', label: '정규 스터디' },
   { value: 'projectTrack', label: '프로젝트 트랙' },
   { value: 'partStudy', label: '파트' },
 ] as const
-
-const CONTENT_LAYOUT_CLASS = 'mx-auto w-full px-4 s:px-5 m:px-6 l:px-7 xl:max-w-320 xl:px-0'
 
 export default function LandingPage() {
   const introductionRef = useRef<HTMLElement>(null)

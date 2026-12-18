@@ -1,6 +1,4 @@
-import type { PartStudy, PartType } from '../../types/partStudy'
-
-export type PartName = 'FRONTEND' | 'BACKEND' | 'AI'
+import type { PartName, PartStudy, PartType } from '../../types/partStudy'
 
 const PART_NAMES: Record<PartType, PartName> = {
   BACKEND: 'BACKEND',

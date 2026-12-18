@@ -20,7 +20,7 @@ const TopBannerArtwork = () => (
       <ArtworkImage className="absolute -left-122.75 -top-30.75 h-auto w-141.25 max-w-none mix-blend-luminosity opacity-50" />
     </div>
     <div className="absolute -right-29 -top-13.75 hidden h-79.5 w-94 items-center justify-center xl:flex">
-      <div className="h-43 w-83.75 rotate-[149.58deg] rounded-full border border-white/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.4),rgba(66,133,244,0.12))] opacity-50 shadow-[inset_0_0_10px_rgba(255,255,255,0.35)]" />
+      <div className="h-43 w-83.75 rotate-[149.58deg] rounded-full border border-white/20 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-white)_40%,transparent),color-mix(in_srgb,var(--color-primary)_12%,transparent))] opacity-50 shadow-[inset_0_0_10px_color-mix(in_srgb,var(--color-white)_35%,transparent)]" />
     </div>
   </div>
 )
