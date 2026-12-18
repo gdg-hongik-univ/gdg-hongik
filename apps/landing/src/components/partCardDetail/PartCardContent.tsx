@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { Typography } from '@gdg/wowds'
-import { StarIcon } from '@gdg/wowds/icon'
+import { LogoIcon, StarIcon } from '@gdg/wowds/icon'
 import type { PartStudy } from '../../types/partStudy'
 import { getPartName, getSemesterLabel, type PartName } from './partType'
 
@@ -30,8 +31,8 @@ interface PartCardContentProps {
 function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardContentProps) {
   const partName = getPartName(part.partType)
   const colors = PART_COLORS[partName]
-  const imageBaseUrl = `${window.location.origin}${import.meta.env.BASE_URL}`
-  const thumbnailUrl = new URL(part.thumbnailUrl, imageBaseUrl).toString()
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
+  const { thumbnailUrl } = part
 
   return (
     <section className="flex flex-col gap-5 xl:max-w-262">
@@ -74,12 +75,18 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
           xs:px-4 xs:pb-5 xs:pt-4 xs:min-h-134 xs:gap-5.5
           ${colors.background}`}
       >
-        <div className="w-full xl:h-78 xl:w-95 l:h-110 m:h-86 s:h-83 xs:h-49.5 shrink-0 overflow-hidden rounded-lg">
-          <img
-            src={thumbnailUrl}
-            alt={`${partName} 파트 대표 이미지`}
-            className="size-full object-cover"
-          />
+        <div className="flex w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-50 xl:h-78 xl:w-95 l:h-110 m:h-86 s:h-83 xs:h-49.5">
+          {thumbnailUrl && thumbnailUrl !== failedImageUrl ? (
+            <img
+              key={thumbnailUrl}
+              src={thumbnailUrl}
+              alt={`${partName} 파트 대표 이미지`}
+              className="size-full object-cover"
+              onError={() => setFailedImageUrl(thumbnailUrl)}
+            />
+          ) : (
+            <LogoIcon aria-hidden="true" className="h-8 w-16 opacity-60" />
+          )}
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-7 xs:gap-5 s:gap-5 m:gap-6 xl:py-2.5 l:px-2.5 m:px-2">
