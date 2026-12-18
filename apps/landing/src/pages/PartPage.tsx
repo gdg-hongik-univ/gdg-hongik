@@ -4,9 +4,9 @@ import { ChevronIcon, Tabs, Typography } from '@gdg/wowds'
 import ActivityInfo from '../components/ActivityInfo'
 import SemesterSelector from '../components/common/SemesterSelector'
 import PartCardContent from '../components/partCardDetail/PartCardContent'
-import { getPartName, type PartName } from '../components/partCardDetail/partType'
+import { getPartName, getSemesterLabel, type PartName } from '../components/partCardDetail/partType'
 import { getPartStudy } from '../api/partStudy'
-import type { PartStudy, PartStudyData } from '../types/partStudy'
+import type { PartStudyData } from '../types/partStudy'
 
 const ACTIVITY_PAGES = [
   { value: 'study', label: '정규 스터디' },
@@ -18,11 +18,6 @@ type PartStudyState =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'success'; data: PartStudyData }
-
-function getSemesterLabel(part: PartStudy) {
-  const semesterNumber = part.semester.semesterType === 'FIRST' ? 1 : 2
-  return `${part.semester.academicYear}-${semesterNumber}`
-}
 
 export default function PartPage() {
   const navigate = useNavigate()
@@ -61,21 +56,9 @@ export default function PartPage() {
   }, [])
 
   const data = partStudyState.status === 'success' ? partStudyState.data : null
-  const semesters = data
-    ? [
-        ...new Set(
-          data
-            .slice()
-            .sort(
-              (a, b) =>
-                b.semester.academicYear - a.semester.academicYear ||
-                (b.semester.semesterType === 'SECOND' ? 2 : 1) -
-                  (a.semester.semesterType === 'SECOND' ? 2 : 1),
-            )
-            .map(getSemesterLabel),
-        ),
-      ]
-    : []
+  const semesters = [...new Set(data?.map(getSemesterLabel))].sort((a, b) =>
+    b.localeCompare(a, 'ko', { numeric: true }),
+  )
   const activeSemester = semesters.includes(selectedSemester)
     ? selectedSemester
     : (semesters[0] ?? '')
@@ -92,24 +75,24 @@ export default function PartPage() {
     null
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 min-[600px]:pt-38 min-[600px]:pb-80 s:gap-15 s:px-5 min-[768px]:gap-13 m:px-6 l:px-7 xl:max-w-7xl xl:px-0">
+    <div
+      className="mx-auto flex w-full flex-col gap-8 px-(--grid-xs-margin) pt-22 pb-30
+        min-[600px]:pt-38 min-[600px]:pb-80 s:gap-15 s:px-(--grid-s-margin)
+        min-[768px]:gap-13 m:px-(--grid-m-margin) l:px-(--grid-l-margin)
+        xl:max-w-(--grid-xl-container-width) xl:px-0"
+    >
       <Link
         to="/"
         className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
       >
         <ChevronIcon direction="left" size="lg" aria-hidden="true" />
-        <Typography variant="body1.2" className="max-[599px]:text-[14px]!">
+        <Typography variant="body1.2" className="xs:text-body2!">
           뒤로 가기
         </Typography>
       </Link>
 
       <Tabs value="part" onValueChange={(value) => navigate(`/${value}`)}>
-        <Typography
-          as="h1"
-          variant="display3.1"
-          isEn
-          className="mb-3 text-[24px]! leading-[1.5]! min-[600px]:mb-4 min-[600px]:text-[36px]! min-[600px]:leading-[1.4]! min-[1024px]:text-[44px]!"
-        >
+        <Typography as="h1" variant="display3.1" isEn className="mb-4 xs:mb-3 xs:text-subtitle1!">
           Learn &amp; Build
         </Typography>
 
@@ -118,7 +101,7 @@ export default function PartPage() {
             <Tabs.Trigger
               key={page.value}
               value={page.value}
-              className="px-3 py-2 font-primary text-[14px] leading-[1.5] whitespace-nowrap min-[600px]:px-4 min-[600px]:py-3.5 min-[600px]:text-[18px] min-[1024px]:text-[20px] aria-selected:font-bold"
+              className="px-3 py-2 font-primary text-(length:--text-body2) whitespace-nowrap min-[600px]:px-4 min-[600px]:py-3.5 min-[600px]:text-(length:--text-subtitle4) aria-selected:font-bold"
             >
               {page.label}
             </Tabs.Trigger>
@@ -155,7 +138,7 @@ export default function PartPage() {
               등록된 파트 스터디 활동이 없어요.
             </Typography>
           ) : (
-            <div className="flex flex-row xs:flex-col s:flex-col xs:gap-6 s:gap-6 m:gap-10 l:gap-18 xl:gap-18">
+            <div className="flex flex-col gap-6 min-[768px]:flex-row min-[768px]:gap-10 min-[1024px]:gap-18">
               <SemesterSelector
                 semesters={semesters}
                 value={activeSemester}
@@ -186,7 +169,7 @@ export default function PartPage() {
             fixed bottom-28 right-4 z-50
             flex size-12 items-center justify-center
             rounded-full
-            bg-white
+            bg-background
             shadow-lg
             s:hidden m:hidden l:hidden xl:hidden
           "
