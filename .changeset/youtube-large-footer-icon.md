@@ -3,4 +3,4 @@
 '@gdg/landing': patch
 ---
 
-`YoutubeIcon`에 Figma의 32px `lg` 변형을 추가하고 랜딩 페이지 푸터의 YouTube 링크에 적용했어요.
+`YoutubeIcon`에 32px `lg` 크기를 추가하고 랜딩 푸터에 적용했어요.
