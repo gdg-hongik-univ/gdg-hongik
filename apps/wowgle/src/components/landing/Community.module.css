@@ -1,0 +1,55 @@
+@media (prefers-reduced-motion: no-preference) {
+  .arrowButton {
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  .link:is(:hover, :focus-visible) .arrow {
+    animation: spin 660ms ease-in;
+  }
+
+  .link:is(:hover, :focus-visible) .shaft {
+    animation: shorten 660ms ease-in;
+  }
+
+  .link[data-launching] .arrow {
+    animation: launch 320ms cubic-bezier(0.6, -0.28, 0.735, 0.045) 300ms forwards;
+  }
+
+  .link[data-launching] .shaft {
+    animation: press 620ms ease-out;
+  }
+}
+
+/* 660ms 중 처음 280ms 동안 반 바퀴 돌며 화살표가 짧아진다. */
+@keyframes spin {
+  42.42% {
+    transform: rotate(180deg);
+    animation-timing-function: ease-out;
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shorten {
+  42.42% {
+    transform: scaleX(0.7);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* 180ms 동안 줄이고 120ms 유지한 다음 320ms 동안 원래 길이로 돌아온다. */
+@keyframes press {
+  29.03%,
+  48.39% {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes launch {
+  to {
+    transform: translateX(54px);
+  }
+}
