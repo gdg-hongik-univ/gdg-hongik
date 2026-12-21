@@ -4,6 +4,7 @@ import { cn, Typography } from '@gdg/design-system'
 import chevronIcon from '../../assets/icons/chevron.svg'
 
 const KNOB_TRAVEL = 144
+const DRAG_THRESHOLD = 5
 const COMPLETE_RATIO = 0.9
 const RESET_DELAY_MS = 600
 
@@ -18,59 +19,74 @@ export interface SlideToStartProps {
 const SlideToStart = ({ label, onComplete, className }: SlideToStartProps) => {
   const [offset, setOffset] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
-  const [isCompleted, setIsCompleted] = useState(false)
-  const dragStartXRef = useRef<number | null>(null)
+  const [completedBy, setCompletedBy] = useState<'click' | 'drag' | null>(null)
+  const pointerStartRef = useRef<{ id: number; x: number; y: number } | null>(null)
+  const didDragRef = useRef(false)
 
   useEffect(() => {
-    if (!isCompleted) return
+    if (!completedBy) return
     const timer = window.setTimeout(() => {
-      setIsCompleted(false)
+      setCompletedBy(null)
       setOffset(0)
     }, RESET_DELAY_MS)
     return () => window.clearTimeout(timer)
-  }, [isCompleted])
+  }, [completedBy])
 
-  const complete = () => {
+  const complete = (source: 'click' | 'drag') => {
     setOffset(KNOB_TRAVEL)
-    setIsCompleted(true)
+    setCompletedBy(source)
     onComplete?.()
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    if (isCompleted || event.button !== 0) return
+    if (completedBy || event.button !== 0 || pointerStartRef.current) return
     event.currentTarget.setPointerCapture(event.pointerId)
-    dragStartXRef.current = event.clientX - offset
-    setIsDragging(true)
+    pointerStartRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    didDragRef.current = false
   }
 
   const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
-    if (dragStartXRef.current === null) return
-    setOffset(clamp(event.clientX - dragStartXRef.current))
+    const start = pointerStartRef.current
+    if (start?.id !== event.pointerId) return
+    const dx = event.clientX - start.x
+    if (!didDragRef.current) {
+      if (Math.hypot(dx, event.clientY - start.y) < DRAG_THRESHOLD) return
+      didDragRef.current = true
+      setIsDragging(true)
+    }
+    setOffset(clamp(dx))
   }
 
   const handlePointerUp = (event: PointerEvent<HTMLButtonElement>) => {
-    if (dragStartXRef.current === null) return
-    const releasedOffset = clamp(event.clientX - dragStartXRef.current)
-    dragStartXRef.current = null
+    const start = pointerStartRef.current
+    if (start?.id !== event.pointerId) return
+    pointerStartRef.current = null
     setIsDragging(false)
 
-    if (releasedOffset >= KNOB_TRAVEL * COMPLETE_RATIO) complete()
+    const releasedOffset = clamp(event.clientX - start.x)
+    if (releasedOffset >= KNOB_TRAVEL * COMPLETE_RATIO) complete('drag')
     else setOffset(0)
   }
 
-  const handlePointerCancel = () => {
-    dragStartXRef.current = null
+  const handlePointerCancel = (event: PointerEvent<HTMLButtonElement>) => {
+    if (pointerStartRef.current?.id !== event.pointerId) return
+    pointerStartRef.current = null
     setIsDragging(false)
     setOffset(0)
   }
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (event.detail === 0 && !isCompleted) complete()
+    // 드래그 직후 발생하는 클릭은 무시하고 키보드 입력은 허용한다.
+    if (completedBy || (event.detail !== 0 && didDragRef.current)) return
+    complete('click')
   }
 
   const motionClass = isDragging
     ? 'transition-none'
-    : 'transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none'
+    : cn(
+        'transition-[transform,opacity] ease-out motion-reduce:transition-none',
+        completedBy === 'click' ? 'duration-400' : 'duration-300',
+      )
 
   return (
     <button
