@@ -14,11 +14,12 @@
   }
 
   .link[data-launching] .arrow {
-    animation: launch 320ms cubic-bezier(0.6, -0.28, 0.735, 0.045) 300ms forwards;
+    animation: launch calc(var(--launch-duration) - 300ms) cubic-bezier(0.6, -0.28, 0.735, 0.045)
+      300ms forwards;
   }
 
   .link[data-launching] .shaft {
-    animation: press 620ms ease-out;
+    animation: press var(--launch-duration) ease-out;
   }
 }
 
