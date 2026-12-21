@@ -19,6 +19,7 @@ GDG Hongik 동아리 서비스 모노레포입니다. 랜딩과 WOWGLE 앱, 공�
 | `packages/config` | `@gdg/config`  | 공유 ESLint·TypeScript 설정     |
 
 랜딩 앱은 `src/pages`, `components`, `hooks`, `api`, `types`, `utils`, `routes`, `layout`으로 구성됩니다.
+WOWGLE은 `src/routes`에서 `/`를 `src/pages/LandingPage.tsx`에 연결합니다. 랜딩 섹션은 `src/components/landing`, 공통 푸터는 `src/components/common`에 둡니다.
 
 ESLint, TypeScript, `@types/node`의 버전 범위는 [pnpm workspace catalog](pnpm-workspace.yaml)에서 관리합니다.
 

@@ -1,5 +1,8 @@
+import { RouterProvider } from 'react-router-dom'
+import { router } from './routes'
+
 function App() {
-  return <div>WOWGLE 와우플랫폼</div>
+  return <RouterProvider router={router} />
 }
 
 export default App

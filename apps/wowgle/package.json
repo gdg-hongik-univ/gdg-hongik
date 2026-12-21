@@ -13,7 +13,8 @@
     "@gdg/utils": "workspace:*",
     "@gdg/wowds": "workspace:*",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
     "@gdg/config": "workspace:*",
