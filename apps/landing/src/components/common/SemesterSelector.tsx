@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronIcon, RadioIcon, Typography, cn } from '@gdg/wowds'
+import { ChevronIcon, RadioIcon, Typography, cn } from '@gdg/design-system'
 
 interface SemesterSelectorProps {
   semesters: string[]
@@ -104,17 +104,17 @@ function SemesterDropdown({ semesters, value, onChange }: SemesterSelectorProps)
           setOpen(!open)
         }}
         onKeyDown={handleKeyDown}
-        className="flex h-[45px] w-full cursor-pointer items-center justify-between rounded-lg border border-outline bg-white px-3.5 text-left text-text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-default"
+        className="flex h-[45px] w-full cursor-pointer items-center justify-between rounded-lg border border-outline bg-background px-3.5 text-left text-text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-default"
       >
         <Typography variant="body2.3">{value}학기</Typography>
-        <ChevronIcon direction="down" size="md" aria-hidden="true" className="text-gray-600" />
+        <ChevronIcon direction="down" size="md" aria-hidden="true" className="text-sub" />
       </button>
       {open && (
         <ul
           id={`${id}-options`}
           role="listbox"
           aria-label="활동 학기"
-          className="absolute top-full left-0 z-20 mt-2 max-h-100 w-full overflow-y-auto rounded-lg bg-white ring-1 ring-outline ring-inset"
+          className="absolute top-full left-0 z-20 mt-2 max-h-100 w-full overflow-y-auto rounded-lg bg-background ring-1 ring-outline ring-inset"
         >
           {semesters.map((semester, index) => (
             <li
@@ -130,7 +130,7 @@ function SemesterDropdown({ semesters, value, onChange }: SemesterSelectorProps)
               }}
               onPointerMove={() => setActiveSemester(semester)}
               className={cn(
-                'flex cursor-pointer items-center px-3.5 py-3 text-[#6b6b6b] hover:bg-gray-50',
+                'flex cursor-pointer items-center px-3.5 py-3 text-sub hover:bg-gray-50',
                 activeSemester === semester && 'group-has-[:focus-visible]:bg-gray-50',
               )}
             >

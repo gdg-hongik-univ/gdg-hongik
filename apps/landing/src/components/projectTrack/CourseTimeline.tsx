@@ -1,4 +1,4 @@
-import { TrackIndicator, Typography } from '@gdg/wowds'
+import { TrackIndicator, Typography } from '@gdg/design-system'
 import type { ProjectTrackCourse } from '../../types/projectTrack'
 import { Tag } from '../common/Tag'
 

@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 
 const DESCRIPTION_LINES = {
   mobile: [
@@ -38,7 +38,7 @@ const DescriptionLines = ({ lines }: DescriptionLinesProps) =>
   ))
 
 const TopBannerContent = () => (
-  <div className="mx-auto flex w-full max-w-7xl flex-col xs:gap-4 xs:px-4 s:items-center s:gap-3 s:px-0 m:w-auto m:items-center m:justify-center m:gap-3 m:px-0 l:flex-row l:items-center l:justify-center l:gap-13 xl:w-auto xl:max-w-none xl:flex-row xl:items-center xl:justify-center xl:gap-32">
+  <div className="mx-auto flex w-full max-w-(--grid-xl-container-width) flex-col xs:gap-4 xs:px-(--grid-xs-margin) s:items-center s:gap-3 s:px-0 m:w-auto m:items-center m:justify-center m:gap-3 m:px-0 l:flex-row l:items-center l:justify-center l:gap-13 xl:w-auto xl:max-w-none xl:flex-row xl:items-center xl:justify-center xl:gap-32">
     <Typography
       variant="display3.2"
       as="h2"
@@ -51,7 +51,7 @@ const TopBannerContent = () => (
     <Typography
       variant="body2.3"
       as="p"
-      className="w-full break-keep [text-shadow:0_0_8px_rgba(8,8,8,0.12)] s:w-full s:max-w-full s:text-center s:whitespace-normal m:w-128 m:max-w-full m:text-center m:whitespace-normal l:w-115.5 l:shrink-0 l:whitespace-nowrap xl:w-150.75 xl:shrink-0 xl:whitespace-nowrap xl:text-(length:--text-body1)!"
+      className="w-full break-keep [text-shadow:0_0_8px_color-mix(in_srgb,var(--color-black)_12%,transparent)] s:w-full s:max-w-full s:text-center s:whitespace-normal m:w-128 m:max-w-full m:text-center m:whitespace-normal l:w-115.5 l:shrink-0 l:whitespace-nowrap xl:w-150.75 xl:shrink-0 xl:whitespace-nowrap xl:text-(length:--text-body1)!"
     >
       <span className="s:hidden m:hidden l:hidden xl:hidden">
         <DescriptionLines lines={DESCRIPTION_LINES.mobile} />

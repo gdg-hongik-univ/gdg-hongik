@@ -1,26 +1,8 @@
 import { useState } from 'react'
-import { Typography } from '@gdg/wowds'
-import { LogoIcon, StarIcon } from '@gdg/wowds/icon'
-import type { PartStudy } from '../../types/partStudy'
-import { getPartName, getSemesterLabel, type PartName } from './partType'
-
-const PART_COLORS: Record<PartName, { title: string; background: string; number: string }> = {
-  FRONTEND: {
-    title: 'text-core-blue-500',
-    background: 'bg-core-blue-25',
-    number: 'text-core-blue-100',
-  },
-  BACKEND: {
-    title: 'text-core-green-500',
-    background: 'bg-core-green-25',
-    number: 'text-core-green-100',
-  },
-  AI: {
-    title: 'text-core-red-500',
-    background: 'bg-core-red-25',
-    number: 'text-core-red-100',
-  },
-}
+import { LogoIcon, StarIcon, Typography } from '@gdg/design-system'
+import { PART_COLORS } from '../../constants/partColors'
+import type { PartName, PartStudy } from '../../types/partStudy'
+import { getPartName, getSemesterLabel } from './partType'
 
 interface PartCardContentProps {
   part: PartStudy
@@ -41,7 +23,7 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
           as="h2"
           variant="title2.2"
           isEn
-          className={`${colors.title} xs:text-(length:--text-subtitle3)!`}
+          className={`${colors.title} xs:text-subtitle3!`}
         >
           {partName}
         </Typography>

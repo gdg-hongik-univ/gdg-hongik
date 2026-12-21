@@ -1,4 +1,4 @@
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 import type { MouseEventHandler } from 'react'
 import { RecruitmentCTA } from '../common/RecruitmentCTA'
 import { Skeleton } from '../common/Skeleton'

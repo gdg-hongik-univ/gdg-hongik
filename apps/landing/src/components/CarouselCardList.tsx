@@ -1,4 +1,4 @@
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { regularStudyType } from '../types/study'
 import type { eventItems } from '../types/event'
@@ -8,7 +8,7 @@ type CarouselCardListProps =
   | { type: 'event'; events: eventItems }
 
 const GRADIENT_CLASS_NAME =
-  'pointer-events-none absolute top-0 bottom-4 w-9 from-white/0 to-white/50 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out s:w-10 m:w-11 l:w-12 xl:w-[calc((100%-1280px)/2+20px)]'
+  'pointer-events-none absolute top-0 bottom-4 w-[calc(var(--carousel-padding)+20px)] from-background/0 to-background/50 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out'
 
 export default function CarouselCardList(props: CarouselCardListProps) {
   const listRef = useRef<HTMLUListElement>(null)
@@ -105,7 +105,12 @@ export default function CarouselCardList(props: CarouselCardListProps) {
         }))
 
   return (
-    <div className="relative min-w-0 w-full">
+    <div
+      className="relative min-w-0 w-full
+        [--carousel-padding:var(--grid-xs-margin)] s:[--carousel-padding:var(--grid-s-margin)]
+        m:[--carousel-padding:var(--grid-m-margin)] l:[--carousel-padding:var(--grid-l-margin)]
+        xl:[--carousel-padding:calc((100%-var(--grid-xl-container-width))/2)]"
+    >
       <ul
         ref={listRef}
         aria-label={props.type === 'study' ? '정규 스터디 활동 카드' : '이벤트 활동 카드'}
@@ -115,7 +120,10 @@ export default function CarouselCardList(props: CarouselCardListProps) {
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
-        className={`flex w-full gap-4 overflow-x-auto overscroll-x-contain px-4 scroll-px-4 s:px-5 s:scroll-px-5 m:px-6 m:scroll-px-6 l:px-7 l:scroll-px-7 xl:px-[calc((100%-1280px)/2)] xl:scroll-px-[calc((100%-1280px)/2)] select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-4 focus-visible:outline-2 focus-visible:outline-blue-600 ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-proximity'}`}
+        className={`flex w-full gap-4 overflow-x-auto overscroll-x-contain
+          px-(--carousel-padding) scroll-px-(--carousel-padding) pb-4
+          select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-blue-600
+          ${isDragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-proximity'}`}
       >
         {cards.map((card) => (
           <li
@@ -136,7 +144,7 @@ export default function CarouselCardList(props: CarouselCardListProps) {
               className="absolute inset-x-0 bottom-0 -z-10 h-1/2"
               style={{
                 background:
-                  'linear-gradient(0deg, rgba(8, 8, 8, 0.60) 60%, rgba(8, 8, 8, 0.00) 100%)',
+                  'linear-gradient(0deg, color-mix(in srgb, var(--color-black) 60%, transparent) 60%, color-mix(in srgb, var(--color-black) 0%, transparent) 100%)',
               }}
             />
             <div className="w-full p-6 text-white">

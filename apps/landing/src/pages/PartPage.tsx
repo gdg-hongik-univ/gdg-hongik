@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronIcon, Tabs, Typography } from '@gdg/wowds'
+import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
 import SemesterSelector from '../components/common/SemesterSelector'
 import PartCardContent from '../components/partCardDetail/PartCardContent'
-import { getPartName, getSemesterLabel, type PartName } from '../components/partCardDetail/partType'
+import { getPartName, getSemesterLabel } from '../components/partCardDetail/partType'
 import { getPartStudy } from '../api/partStudy'
-import type { PartStudyData } from '../types/partStudy'
+import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
+import type { PartName, PartStudyData } from '../types/partStudy'
 
 const ACTIVITY_PAGES = [
   { value: 'study', label: '정규 스터디' },
@@ -76,10 +77,7 @@ export default function PartPage() {
 
   return (
     <div
-      className="mx-auto flex w-full flex-col gap-8 px-(--grid-xs-margin) pt-22 pb-30
-        min-[600px]:pt-38 min-[600px]:pb-80 s:gap-15 s:px-(--grid-s-margin)
-        min-[768px]:gap-13 m:px-(--grid-m-margin) l:px-(--grid-l-margin)
-        xl:max-w-(--grid-xl-container-width) xl:px-0"
+      className={`${CONTENT_LAYOUT_CLASS} flex flex-col gap-8 pt-22 pb-30 min-[600px]:pt-38 min-[600px]:pb-80 s:gap-15 min-[768px]:gap-13`}
     >
       <Link
         to="/"
@@ -101,7 +99,7 @@ export default function PartPage() {
             <Tabs.Trigger
               key={page.value}
               value={page.value}
-              className="px-3 py-2 font-primary text-(length:--text-body2) whitespace-nowrap min-[600px]:px-4 min-[600px]:py-3.5 min-[600px]:text-(length:--text-subtitle4) aria-selected:font-bold"
+              className="px-3 py-2 font-primary text-body2 whitespace-nowrap min-[600px]:px-4 min-[600px]:py-3.5 min-[600px]:text-subtitle4 aria-selected:font-bold"
             >
               {page.label}
             </Tabs.Trigger>
@@ -166,7 +164,7 @@ export default function PartPage() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="맨 위로 이동"
           className="
-            fixed bottom-28 right-4 z-50
+            fixed bottom-28 right-(--grid-xs-margin) z-50
             flex size-12 items-center justify-center
             rounded-full
             bg-background

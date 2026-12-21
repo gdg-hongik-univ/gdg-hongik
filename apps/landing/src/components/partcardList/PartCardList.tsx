@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Typography } from '@gdg/wowds'
-import { Tag, type TagVariant } from '../common/Tag'
+import { Typography, ChevronIcon } from '@gdg/design-system'
+import { PART_COLORS } from '../../constants/partColors'
+import type { PartName } from '../../types/partStudy'
+import { Tag } from '../common/Tag'
 import PartCardBg from './PartCardListBg'
-import { ChevronIcon } from '@gdg/wowds'
 import { Link } from 'react-router-dom'
 
 type Breakpoint = 'xs' | 's' | 'm' | 'l' | 'xl'
@@ -39,15 +40,10 @@ function ResponsiveText({ text }: { text: Responsive }) {
 
 interface PartInfo {
   id: 'frontend' | 'backend' | 'ai'
-  name: string
+  name: PartName
   description: Responsive
   detailDescription: string
   recommendations: string[]
-  titleColor: string
-  descriptionColor: string
-  activeBg: string
-  tagVariant: TagVariant
-  numColor: string
 }
 
 const PART_ITEMS: PartInfo[] = [
@@ -61,11 +57,6 @@ const PART_ITEMS: PartInfo[] = [
       '사용자 경험과 코드의 완성도까지 고민하고 싶은 분',
       '유지보수가 쉬운 프론트엔드를 함께 만들어가고 싶은 분',
     ],
-    titleColor: 'text-core-blue-500',
-    descriptionColor: 'text-gray-700',
-    activeBg: 'bg-core-blue-25',
-    tagVariant: 'blue',
-    numColor: 'text-core-blue-100',
   },
   {
     id: 'backend',
@@ -79,11 +70,6 @@ const PART_ITEMS: PartInfo[] = [
       'Spring의 동작 방식과 대규모 서비스 설계를 깊게 공부해보고 싶은 분',
       '문제를 파고든 경험을 함께 나누고 싶은 분',
     ],
-    titleColor: 'text-core-green-500',
-    descriptionColor: 'text-gray-700',
-    activeBg: 'bg-core-green-25',
-    tagVariant: 'green',
-    numColor: 'text-core-green-100',
   },
   {
     id: 'ai',
@@ -97,11 +83,6 @@ const PART_ITEMS: PartInfo[] = [
       '머신러닝을 직접 구현하고 실험해보고 싶은 분',
       '함께 토론하며 더 나은 결과를 만들어가고 싶은 분',
     ],
-    titleColor: 'text-core-red-500',
-    descriptionColor: 'text-gray-700',
-    activeBg: 'bg-core-red-25',
-    tagVariant: 'red',
-    numColor: 'text-core-red-100',
   },
 ]
 
@@ -112,6 +93,7 @@ export default function PartCardList() {
     <div className="flex xs:flex-col xs:items-start flex-row w-full xs:gap-4 s:gap-3.5 gap-4.5 xl:gap-7 overflow-x-auto xs:overflow-visible [scrollbar:none] [&::-webkit-scrollbar]:hidden">
       {PART_ITEMS.map((part) => {
         const isActive = activeCard === part.id
+        const colors = PART_COLORS[part.name]
 
         return (
           <div
@@ -131,7 +113,7 @@ export default function PartCardList() {
 
             <div
               className={`pointer-events-none absolute inset-0 z-0 rounded-[inherit] transition-opacity duration-300 ${
-                part.activeBg
+                colors.background
               } ${isActive ? 'opacity-100' : 'opacity-0'}`}
             />
 
@@ -145,14 +127,14 @@ export default function PartCardList() {
               <Typography
                 variant="subtitle4.1"
                 isEn
-                className={`${part.titleColor} max-[1024px]:text-subtitle3!`}
+                className={`${colors.title} max-[1024px]:text-subtitle3!`}
               >
                 {part.name}
               </Typography>
 
               <Typography
                 variant="body1.3"
-                className={`${part.descriptionColor} whitespace-pre-line max-[1024px]:text-subtitle4!`}
+                className="text-gray-700 whitespace-pre-line max-[1024px]:text-subtitle4!"
               >
                 <ResponsiveText text={part.description} />
               </Typography>
@@ -165,12 +147,12 @@ export default function PartCardList() {
                   : 'opacity-0 translate-y-2 pointer-events-none'
               }`}
             >
-              <Typography variant="body2.1" className={`${part.titleColor} xl:text-subtitle4!`}>
+              <Typography variant="body2.1" className={`${colors.title} xl:text-subtitle4!`}>
                 파트 소개
               </Typography>
 
               <div className="mt-2.5 flex items-start gap-2">
-                <Typography variant="caption2.2" className={part.numColor}>
+                <Typography variant="caption2.2" className={colors.number}>
                   01
                 </Typography>
 
@@ -180,14 +162,14 @@ export default function PartCardList() {
               </div>
 
               <div className="xs:mt-5 s:mt-7 mt-8">
-                <Tag size="md" variant={part.tagVariant}>
+                <Tag size="md" variant={colors.tagVariant}>
                   이런 사람에게 추천해요
                 </Tag>
 
                 <div className="xs:mt-2.5 mt-3 flex flex-col xs:gap-2 gap-2.5">
                   {part.recommendations.map((recommendation, index) => (
                     <div key={index} className="flex items-start gap-2">
-                      <Typography variant="caption2.2" className={part.numColor}>
+                      <Typography variant="caption2.2" className={colors.number}>
                         0{index + 1}
                       </Typography>
 
@@ -203,7 +185,10 @@ export default function PartCardList() {
         )
       })}
       <div className="hidden xs:block mt-2 w-full">
-        <Link to="/part" className="flex w-full h-10.5 justify-center items-center border border-gray-200 rounded-sm cursor-pointer">
+        <Link
+          to="/part"
+          className="flex w-full h-10.5 justify-center items-center border border-gray-200 rounded-sm cursor-pointer"
+        >
           <Typography variant="caption1.3">파트 더보기</Typography>
           <ChevronIcon size="sm" className="p-0.75" />
         </Link>

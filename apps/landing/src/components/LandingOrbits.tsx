@@ -1,4 +1,4 @@
-import { palette, Typography } from '@gdg/wowds'
+import { palette, Typography } from '@gdg/design-system'
 import OrbitStar from './endlessConnections/OrbitStar'
 import OrbitLine from './endlessConnections/OrbitLine'
 import OrbitProfile from './endlessConnections/OrbitProfile'
