@@ -307,7 +307,7 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 `cn`은 `text-body2` 같은 타이포그래피 토큰을 글자 크기로 분류한다.
 예를 들어 `cn('text-gray-300', 'text-body2')`는 글자색과 크기를 모두 유지한다.
 
-## 아이콘 색상
+## 아이콘
 
 `@gdg/design-system`에서 가져온 `GithubIcon`과 `PortfolioIcon`은 `color`로 색상을 지정할 수 있다.
 기본값은 각각 `color.textBlack`과 `palette.gray[300]`이다.
@@ -317,6 +317,9 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 <GithubIcon color={color.primary} />
 <PortfolioIcon color="currentColor" />
 ```
+
+GDG 브랜드의 `YoutubeIcon`은 `@gdg/design-system`에서 가져온다. `size="lg"`는 푸터에 사용하는 32px 검정 윤곽 아이콘이고,
+`xs`(44px)와 `xl`(56px)은 빨간 원형 아이콘이다. 기본 크기는 `xl`이다.
 
 ## 구조
 
