@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
+import { ActivityDetailLayout } from '../components/common/ActivityDetailLayout'
 import SemesterSelector from '../components/common/SemesterSelector'
 import PartCardContent from '../components/partCardDetail/PartCardContent'
 import { getPartName, getSemesterLabel } from '../components/partCardDetail/partType'
 import { getPartStudy } from '../api/partStudy'
-import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 import type { PartName, PartStudyData } from '../types/partStudy'
 
 const ACTIVITY_PAGES = [
@@ -76,24 +76,8 @@ export default function PartPage() {
     null
 
   return (
-    <div
-      className={`${CONTENT_LAYOUT_CLASS} flex flex-col gap-8 pt-22 pb-30 min-[600px]:pt-38 min-[600px]:pb-80 s:gap-15 min-[768px]:gap-13`}
-    >
-      <Link
-        to="/"
-        className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-      >
-        <ChevronIcon direction="left" size="lg" aria-hidden="true" />
-        <Typography variant="body1.2" className="xs:text-body2!">
-          뒤로 가기
-        </Typography>
-      </Link>
-
+    <ActivityDetailLayout>
       <Tabs value="part" onValueChange={(value) => navigate(`/${value}`)}>
-        <Typography as="h1" variant="display3.1" isEn className="mb-4 xs:mb-3 xs:text-subtitle1!">
-          Learn &amp; Build
-        </Typography>
-
         <Tabs.List aria-label="학습 활동 종류">
           {ACTIVITY_PAGES.map((page) => (
             <Tabs.Trigger
@@ -175,6 +159,6 @@ export default function PartPage() {
           <ChevronIcon direction="up" size="lg" aria-hidden="true" className="text-gray-400" />
         </button>
       )}
-    </div>
+    </ActivityDetailLayout>
   )
 }

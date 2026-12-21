@@ -62,6 +62,7 @@ TypeScript·TSX 파일에는 ESLint도 실행합니다.
 
 홈(`/`)의 Learn & Build에서 정규 스터디, 프로젝트 트랙, 파트 탭을 선택하면 해당 상세 페이지(`/study`, `/project-track`, `/part`)로 이동할 수 있습니다.
 600px 이상에서는 탭 오른쪽에 ‘자세히 보기’를, 600px 미만에서는 탭 콘텐츠 아래에 활동 이름이 붙은 ‘더보기’를 표시합니다.
+세 상세 페이지의 ‘뒤로 가기’와 Learn & Build 제목은 [공통 레이아웃](apps/landing/src/components/common/ActivityDetailLayout.tsx)에서 관리합니다.
 
 ## 프로젝트 트랙 데이터
 
