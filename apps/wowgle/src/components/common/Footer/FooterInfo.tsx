@@ -22,26 +22,34 @@ const FooterInfo = () => (
       GDG Hongik Univ. 멤버 활동 플랫폼
     </Typography>
 
-    <Typography as="address" variant="caption2.3" className="text-gray-500 not-italic">
-      <p>
-        {name}
-        <Separator />
-        {`대표자 ${representativeName}`}
-        <Separator />
-        {`고유번호 ${registrationNumber}`}
-      </p>
-      <p>{address}</p>
-      <p>
-        {`${name} 문의 `}
-        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-        <Separator />
-        <a href={EXTERNAL_URLS.kakaoSupportChannel} {...NEW_TAB_PROPS}>
-          GDG 문의 카카오톡 채널 ↗
-        </a>
-      </p>
+    <Typography as="div" variant="caption2.3" className="text-gray-500">
+      <p className="inline">{name}</p>
+      <dl className="inline [&>*]:inline">
+        <dt>
+          <Separator />
+          대표자
+        </dt>{' '}
+        <dd>{representativeName}</dd>
+        <dt>
+          <Separator />
+          고유번호
+        </dt>{' '}
+        <dd>{registrationNumber}</dd>
+      </dl>
+      <address className="not-italic">
+        <p>{address}</p>
+        <p>
+          {`${name} 문의 `}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <Separator />
+          <a href={EXTERNAL_URLS.kakaoSupportChannel} {...NEW_TAB_PROPS}>
+            GDG 문의 카카오톡 채널 ↗
+          </a>
+        </p>
+      </address>
     </Typography>
 
-    <Typography as="p" variant="caption2.3" className="text-gray-500">
+    <Typography as="small" variant="caption2.3" className="text-gray-500">
       {`© 2026 ${name}`}
     </Typography>
   </div>
