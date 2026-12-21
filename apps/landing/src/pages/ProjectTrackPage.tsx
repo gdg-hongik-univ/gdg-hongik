@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
+import { useNavigate } from 'react-router-dom'
+import { Tabs, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
+import { ActivityDetailLayout } from '../components/common/ActivityDetailLayout'
 import SemesterSelector from '../components/common/SemesterSelector'
 import CourseTimeline from '../components/projectTrack/CourseTimeline'
 import ProjectCard from '../components/projectTrack/ProjectCard'
-import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 import { useProjectTracks } from '../hooks/useProjectTracks'
 
 const ACTIVITY_PAGES = [
@@ -22,27 +22,8 @@ export default function ProjectTrackPage() {
   const track = tracks.find((item) => item.semester === selectedSemester) ?? tracks[0]
 
   return (
-    <div
-      className={`${CONTENT_LAYOUT_CLASS} flex flex-col gap-8 pt-22 pb-30 s:gap-13 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80`}
-    >
-      <Link
-        to="/"
-        className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-      >
-        <ChevronIcon direction="left" size="lg" aria-hidden="true" />
-        <Typography variant="body1.2" className="max-[599px]:text-[14px]!">
-          뒤로 가기
-        </Typography>
-      </Link>
+    <ActivityDetailLayout>
       <Tabs value="project-track" onValueChange={(value) => navigate(`/${value}`)}>
-        <Typography
-          as="h1"
-          variant="display3.1"
-          isEn
-          className="mb-3 text-[24px]! leading-[1.5]! min-[600px]:mb-4 min-[600px]:text-[36px]! min-[600px]:leading-[1.4]! min-[1024px]:text-[44px]!"
-        >
-          Learn &amp; Build
-        </Typography>
         <Tabs.List aria-label="학습 활동 종류">
           {ACTIVITY_PAGES.map((page) => (
             <Tabs.Trigger
@@ -139,6 +120,6 @@ export default function ProjectTrackPage() {
           )}
         </Tabs.Content>
       </Tabs>
-    </div>
+    </ActivityDetailLayout>
   )
 }
