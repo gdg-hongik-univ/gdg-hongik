@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react'
 import { cn, Typography } from '@gdg/design-system'
-import { COMMUNITY_LINKS } from '../../constants/communityLinks'
+import { COMMUNITY_LINKS } from '../../../constants/communityLinks'
 import CommunityLink from './CommunityLink'
 
 const LAUNCH_DURATION_MS = 620
