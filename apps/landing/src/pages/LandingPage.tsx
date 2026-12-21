@@ -1,6 +1,7 @@
 import Hero, { HeroIntroduction } from '../components/Hero'
-import { Tabs, Typography } from '@gdg/design-system'
+import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
 import { type MouseEventHandler, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import ActivityInfo from '../components/ActivityInfo'
 import UpcomingEvents from '../components/upcomingEvents/UpcomingEvents'
 import LandingOrbits from '../components/LandingOrbits'
@@ -19,15 +20,19 @@ import { RecruitmentNoticeModal } from '../components/modal/RecruitmentNoticeMod
 import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 
 const ACTIVITY_TABS = [
-  { value: 'regularStudy', label: '정규 스터디' },
-  { value: 'projectTrack', label: '프로젝트 트랙' },
-  { value: 'partStudy', label: '파트' },
+  { value: 'regularStudy', label: '정규 스터디', detailPath: '/study' },
+  { value: 'projectTrack', label: '프로젝트 트랙', detailPath: '/project-track' },
+  { value: 'partStudy', label: '파트', detailPath: '/part' },
 ] as const
+
+const DETAIL_LINK_CLASS =
+  'items-center justify-center gap-1 whitespace-nowrap text-body2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
 
 export default function LandingPage() {
   const introductionRef = useRef<HTMLElement>(null)
   const recruitmentNoticeRef = useRef<HTMLDialogElement>(null)
   const [activeActivity, setActiveActivity] = useState<string>(ACTIVITY_TABS[0].value)
+  const activeTab = ACTIVITY_TABS.find((tab) => tab.value === activeActivity) ?? ACTIVITY_TABS[0]
 
   const [studies, setStudies] = useState<regularStudyType | null>(null)
   const [studiesError, setStudiesError] = useState(false)
@@ -149,8 +154,8 @@ export default function LandingPage() {
           </Typography>
         </div>
         <Tabs value={activeActivity} onValueChange={setActiveActivity}>
-          <div className={CONTENT_LAYOUT_CLASS}>
-            <Tabs.List aria-label="스터디 종류">
+          <div className={`${CONTENT_LAYOUT_CLASS} flex`}>
+            <Tabs.List aria-label="스터디 종류" className="min-w-0 flex-1">
               {ACTIVITY_TABS.map((tab) => (
                 <Tabs.Trigger
                   key={tab.value}
@@ -161,6 +166,14 @@ export default function LandingPage() {
                 </Tabs.Trigger>
               ))}
             </Tabs.List>
+            <Link
+              to={activeTab.detailPath}
+              aria-label={`${activeTab.label} 자세히 보기`}
+              className={`${DETAIL_LINK_CLASS} hidden shrink-0 border-b-2 border-gray-100 px-4 text-gray-500 hover:text-text-black min-[600px]:flex`}
+            >
+              자세히 보기
+              <ChevronIcon size="sm" aria-hidden="true" />
+            </Link>
           </div>
 
           {ACTIVITY_TABS.map((tab) => (
@@ -177,6 +190,15 @@ export default function LandingPage() {
               {tab.value === 'regularStudy' && studyCards}
             </Tabs.Content>
           ))}
+          <div className={`${CONTENT_LAYOUT_CLASS} mt-6 min-[600px]:hidden`}>
+            <Link
+              to={activeTab.detailPath}
+              className={`${DETAIL_LINK_CLASS} flex min-h-11 w-full rounded-sm border border-gray-200 px-3 text-text-black`}
+            >
+              {activeTab.label} 더보기
+              <ChevronIcon size="sm" aria-hidden="true" />
+            </Link>
+          </div>
         </Tabs>
       </section>
       <section

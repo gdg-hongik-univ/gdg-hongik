@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
+import { useNavigate } from 'react-router-dom'
+import { Tabs, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
+import { ActivityDetailLayout } from '../components/common/ActivityDetailLayout'
 import SemesterSelector from '../components/common/SemesterSelector'
 import StudyList from '../components/study/StudyList'
-import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 import { useStudyDetail } from '../hooks/useStudyDetail'
 
 const ACTIVITY_PAGES = [
@@ -22,28 +22,8 @@ export default function StudyPage() {
   const isEmpty = state.status === 'success' && !semester
 
   return (
-    <div
-      className={`${CONTENT_LAYOUT_CLASS} flex flex-col gap-8 pt-22 pb-30 s:gap-12 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 min-[1024px]:pt-20`}
-    >
-      <Link
-        to="/"
-        className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-      >
-        <ChevronIcon direction="left" size="lg" aria-hidden="true" />
-        <Typography variant="body1.2" className="xs:text-body2!">
-          뒤로 가기
-        </Typography>
-      </Link>
-
+    <ActivityDetailLayout>
       <Tabs value="study" onValueChange={(value) => navigate(`/${value}`)}>
-        <Typography
-          as="h1"
-          variant="display3.1"
-          isEn
-          className="mb-3 xs:text-subtitle1! min-[600px]:mb-4"
-        >
-          Learn &amp; Build
-        </Typography>
         <div className="flex items-center border-b-2 border-gray-100">
           <Tabs.List aria-label="학습 활동 종류" className="min-w-0 flex-1 border-b-0">
             {ACTIVITY_PAGES.map((page) => (
@@ -120,6 +100,6 @@ export default function StudyPage() {
           ) : null}
         </Tabs.Content>
       </Tabs>
-    </div>
+    </ActivityDetailLayout>
   )
 }
