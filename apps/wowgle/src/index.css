@@ -2,6 +2,10 @@
 @import '@gdg/design-system/fonts.css';
 @import '@gdg/design-system/theme.css';
 
+@theme {
+  --color-landing: #fafafb;
+}
+
 @layer base {
   body {
     font-family: var(--font-primary);
