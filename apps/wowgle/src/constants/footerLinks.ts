@@ -1,3 +1,5 @@
+import { GDG_HOMEPAGE_URL } from './communityLinks'
+
 interface FooterLink {
   label: string
   href: string
@@ -9,7 +11,7 @@ export const FOOTER_LINK_GROUPS: { title: string; links: FooterLink[] }[] = [
     title: '사이트맵',
     links: [
       { label: '내 정보', href: '/my' },
-      { label: 'GDG Hongik Univ.', href: 'https://gdghongik.com', isExternal: true },
+      { label: 'GDG Hongik Univ.', href: GDG_HOMEPAGE_URL, isExternal: true },
       { label: '와우디벨로퍼스', href: 'https://wowdevelopers.or.kr', isExternal: true },
     ],
   },
