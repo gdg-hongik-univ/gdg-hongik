@@ -1,14 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import type { MouseEvent, PointerEvent } from 'react'
 import { cn, Typography } from '@gdg/design-system'
 import chevronIcon from '../../assets/icons/chevron.svg'
-
-const KNOB_TRAVEL = 144
-const DRAG_THRESHOLD = 5
-const COMPLETE_RATIO = 0.9
-const RESET_DELAY_MS = 600
-
-const clamp = (value: number) => Math.min(Math.max(value, 0), KNOB_TRAVEL)
+import { useSlideToStart } from '../../hooks/useSlideToStart'
 
 export interface SlideToStartProps {
   label: string
@@ -17,70 +9,7 @@ export interface SlideToStartProps {
 }
 
 const SlideToStart = ({ label, onComplete, className }: SlideToStartProps) => {
-  const [offset, setOffset] = useState(0)
-  const [isDragging, setIsDragging] = useState(false)
-  const [completedBy, setCompletedBy] = useState<'click' | 'drag' | null>(null)
-  const pointerStartRef = useRef<{ id: number; x: number; y: number } | null>(null)
-  const didDragRef = useRef(false)
-
-  useEffect(() => {
-    if (!completedBy) return
-    const timer = window.setTimeout(() => {
-      setCompletedBy(null)
-      setOffset(0)
-    }, RESET_DELAY_MS)
-    return () => window.clearTimeout(timer)
-  }, [completedBy])
-
-  const complete = (source: 'click' | 'drag') => {
-    setOffset(KNOB_TRAVEL)
-    setCompletedBy(source)
-    onComplete?.()
-  }
-
-  const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    if (completedBy || event.button !== 0 || pointerStartRef.current) return
-    event.currentTarget.setPointerCapture(event.pointerId)
-    pointerStartRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
-    didDragRef.current = false
-  }
-
-  const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
-    const start = pointerStartRef.current
-    if (start?.id !== event.pointerId) return
-    const dx = event.clientX - start.x
-    if (!didDragRef.current) {
-      if (Math.hypot(dx, event.clientY - start.y) < DRAG_THRESHOLD) return
-      didDragRef.current = true
-      setIsDragging(true)
-    }
-    setOffset(clamp(dx))
-  }
-
-  const handlePointerUp = (event: PointerEvent<HTMLButtonElement>) => {
-    const start = pointerStartRef.current
-    if (start?.id !== event.pointerId) return
-    pointerStartRef.current = null
-    setIsDragging(false)
-
-    const releasedOffset = clamp(event.clientX - start.x)
-    if (releasedOffset >= KNOB_TRAVEL * COMPLETE_RATIO) complete('drag')
-    else setOffset(0)
-  }
-
-  const handlePointerCancel = (event: PointerEvent<HTMLButtonElement>) => {
-    if (pointerStartRef.current?.id !== event.pointerId) return
-    pointerStartRef.current = null
-    setIsDragging(false)
-    setOffset(0)
-  }
-
-  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    // 드래그 직후 발생하는 클릭은 무시하고 키보드 입력은 허용한다.
-    if (completedBy || (event.detail !== 0 && didDragRef.current)) return
-    complete('click')
-  }
-
+  const { trackRef, progress, isDragging, completedBy, buttonProps } = useSlideToStart(onComplete)
   const motionClass = isDragging
     ? 'transition-none'
     : cn(
@@ -97,32 +26,31 @@ const SlideToStart = ({ label, onComplete, className }: SlideToStartProps) => {
         isDragging && 'cursor-grabbing',
         className,
       )}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
-      onClick={handleClick}
+      {...buttonProps}
     >
+      {/* 양쪽 여백과 손잡이 너비를 뺀 트랙의 100%가 실제 이동 거리다. */}
       <span
-        aria-hidden="true"
-        className={cn(
-          'absolute top-2 left-2 flex size-12 items-center justify-center rounded-full bg-white',
-          motionClass,
-        )}
-        style={{ transform: `translateX(${offset}px)` }}
+        ref={trackRef}
+        className={cn('absolute inset-2 mr-(--knob-size) [--knob-size:--spacing(12)]', motionClass)}
+        style={{ transform: `translateX(${progress * 100}%)` }}
       >
-        <span className="size-8 bg-primary" style={{ maskImage: `url("${chevronIcon}")` }} />
+        <span
+          aria-hidden="true"
+          className="flex size-(--knob-size) items-center justify-center rounded-full bg-white"
+        >
+          <span className="size-8 bg-primary" style={{ maskImage: `url("${chevronIcon}")` }} />
+        </span>
+        <Typography
+          variant="subtitle4.2"
+          className={cn(
+            'absolute top-1/2 left-16 -translate-y-1/2 whitespace-nowrap text-text-white',
+            motionClass,
+          )}
+          style={{ opacity: 1 - progress }}
+        >
+          {label}
+        </Typography>
       </span>
-      <Typography
-        variant="subtitle4.2"
-        className={cn('absolute top-1/2 left-18 whitespace-nowrap text-text-white', motionClass)}
-        style={{
-          opacity: 1 - offset / KNOB_TRAVEL,
-          transform: `translate(${offset}px, -50%)`,
-        }}
-      >
-        {label}
-      </Typography>
     </button>
   )
 }
