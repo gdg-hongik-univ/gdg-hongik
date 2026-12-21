@@ -6,7 +6,7 @@ GDG Hongik과 WOWGLE에서 쓰는 디자인 시스템이다. 공통 기능은 `c
 ## UI 변경 기준
 
 - 클래스 병합은 기존 `cn`, 아이콘·UI는 `@gdg/design-system`의 공개 export를 우선 사용한다.
-- 브랜드 테마와 팔레트는 `brands/`, 공통 CSS와 TS 토큰은 `core/`에서 관리한다.
+- 브랜드별 테마와 전용 팔레트는 `brands/`, 공통 CSS와 TS 토큰은 `core/`에서 관리한다.
 - `Typography`의 크기를 재정의하기 전에 반응형 variant와 기존 예외를 확인한다.
   시각적 크기와 HTML 의미를 구분하고, 제목에는 적절한 `as`를 사용한다.
 - 클릭 동작은 키보드로 사용할 수 있는 요소로 구현한다.
@@ -36,7 +36,8 @@ Vite 별칭으로 연결한다. [랜딩 Vite 설정](../../apps/landing/vite.con
 이 설정은 디자인 시스템 소스 경로를 직접 가리키는 정적 import와 동적 `import()`를 검사한다.
 Vite에서도 `packages/ds/brands/`나 `node_modules/@gdg/design-system/brands/`로 향하는
 상대 경로에 패키지의 `exports`를 적용해 내부 브랜드 파일의 직접 import를 차단한다.
-`core/`의 TS 파일은 브랜드 모듈에 의존할 수 없다.
+`core/`의 TS·TSX 파일에는 `designSystemCoreRules`를 적용한다.
+브랜드 의존성을 막기 위해 `brands/` 경로와 `@gdg/design-system` 자체를 정적 import나 동적 `import()`로 가져올 수 없다.
 
 기존 `@gdg/wowds` 및 `/tokens`, `/ui`, `/icon` import는 `@gdg/design-system`으로 전환한다.
 
@@ -45,6 +46,7 @@ Vite에서도 `packages/ds/brands/`나 `node_modules/@gdg/design-system/brands/`
 각 사례를 독립적으로 확인하고 다음 사례를 실행하기 전에 원래 설정과 코드를 복원한다.
 
 - `apps/wowgle/tsconfig.app.json`의 `customConditions`를 `[]` 또는 `["brand-wow", "brand-gdg"]`로 바꾸면 `pnpm typecheck`와 Vite 시작이 실패한다.
+- `packages/ds/core/index.ts`에 `void import('../brands/gdg')` 또는 ``void import(`@gdg/design-system`)``를 추가하면 `pnpm lint`가 실패한다.
 - `apps/wowgle/src/main.tsx`에 `void import('../../../packages/ds/brands/gdg')`를 추가하면 `pnpm lint`와 `pnpm build`가 실패한다.
 - `apps/wowgle/src/index.css` 맨 위에 `@import '../../../packages/ds/brands/gdg/theme.css';`를 추가하면 `pnpm build`가 실패한다.
 
@@ -124,8 +126,6 @@ color.status.danger // 'var(--color-status-danger)'
 
 GDG의 `palette`와 `color`는 기존 키를 유지하며 CSS 변수 참조를 반환한다.
 앱에서 `theme.css`를 반드시 로드해야 하며, HEX가 필요한 색상 계산이나 외부 API에 그대로 전달할 수는 없다.
-GDG 색상 값은 브랜드 테마에서, 공통 상태 색상 값은 `core/base.css`에서 변경한다.
-TS 변수 참조는 브랜드의 `palette.ts`와 공통 `core/tokens/color.ts`에 둔다.
 
 ### WOW 컬러 토큰
 
@@ -142,6 +142,12 @@ palette.blue[800] // WOW Main Blue 800
 color.primary // WOW Main Blue 500
 color.disabled.textBlue // WOW Main Blue 200
 ```
+
+### 공통 팔레트
+
+두 브랜드는 `palette.gray`의 11단계(50~950), `palette.white`, `palette.black`, `palette.status`를 공유한다.
+색상 값은 `core/base.css`에서, CSS 변수 참조는 `core/tokens/color.ts`의 `sharedPalette`에서 관리한다.
+각 브랜드의 `palette.ts`는 이 공통 팔레트를 포함하고, 의미 토큰의 매핑은 브랜드별 `theme.css`에 둔다.
 
 ### 공통 상태 색상
 
@@ -317,7 +323,7 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 ```
 packages/ds/
 ├── core/
-│   ├── base.css            # 반응형 구간·그리드·타이포그래피·상태 색상
+│   ├── base.css            # 반응형 구간·그리드·타이포그래피·공통 팔레트
 │   ├── fonts.css           # 공통 @font-face
 │   ├── fonts/
 │   ├── tokens/

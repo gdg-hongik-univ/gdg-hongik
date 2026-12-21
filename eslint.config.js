@@ -1,5 +1,5 @@
 import baseConfig from '@gdg/config/eslint/base'
-import { designSystemAppRules, reactRules } from '@gdg/config/eslint/react'
+import { designSystemAppRules, designSystemCoreRules, reactRules } from '@gdg/config/eslint/react'
 import { defineConfig } from 'eslint/config'
 
 export default defineConfig([
@@ -14,18 +14,6 @@ export default defineConfig([
   },
   {
     files: ['packages/ds/core/**/*.{ts,tsx}'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              regex: '^@gdg/design-system(?:/|$)|(?:^|/)brands(?:/|$)',
-              message: '디자인 시스템 core에서는 공통 모듈만 가져오세요.',
-            },
-          ],
-        },
-      ],
-    },
+    ...designSystemCoreRules,
   },
 ])

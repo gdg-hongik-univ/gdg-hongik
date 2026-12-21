@@ -1,4 +1,4 @@
-import { color } from '../../core/tokens/color'
+import { sharedPalette } from '../../core/tokens/color'
 
 /** 원시 색상 팔레트. 컴포넌트에서는 가급적 의미 토큰(color)을 사용. */
 export const palette = {
@@ -41,23 +41,5 @@ export const palette = {
     700: 'var(--color-blue-700)',
   },
 
-  // Grayscale
-  gray: {
-    50: 'var(--color-gray-50)',
-    100: 'var(--color-gray-100)',
-    200: 'var(--color-gray-200)',
-    300: 'var(--color-gray-300)',
-    400: 'var(--color-gray-400)',
-    500: 'var(--color-gray-500)',
-    600: 'var(--color-gray-600)',
-    700: 'var(--color-gray-700)',
-    800: 'var(--color-gray-800)',
-    900: 'var(--color-gray-900)',
-    950: 'var(--color-gray-950)',
-  },
-
-  white: 'var(--color-white)',
-  black: 'var(--color-black)',
-
-  status: color.status,
+  ...sharedPalette,
 } as const
