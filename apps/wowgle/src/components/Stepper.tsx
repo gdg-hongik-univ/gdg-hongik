@@ -38,10 +38,13 @@ export function StepIndicator({ state, className }: StepIndicatorProps) {
       {state === 'current' && <img src={currentIcon} alt="" />}
       {/* {state === 'pending' && <img src={pendingIcon} alt="" />} */}
       {state === 'pending' && (
-        <span aria-hidden="true" className={styles.dots}>
-          <span />
-          <span />
-          <span />
+        <span
+          aria-hidden="true"
+          className="flex gap-[1.667px] *:size-[3.333px] *:rounded-full *:bg-white"
+        >
+          <span className="motion-safe:animate-stepper-wave" />
+          <span className="motion-safe:animate-stepper-wave motion-safe:[animation-delay:120ms]" />
+          <span className="motion-safe:animate-stepper-wave motion-safe:[animation-delay:240ms]" />
         </span>
       )}
       {state === 'skipped' && <span className="h-0.5 w-2.5 rounded-full bg-gray-400" />}
