@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { useNavigate, type To } from 'react-router-dom'
 
 const DRAG_THRESHOLD = 5
 const COMPLETE_RATIO = 0.9
@@ -16,7 +17,8 @@ interface PointerStart {
 const getProgress = (x: number, start: PointerStart) =>
   Math.min(1, Math.max(0, (x - start.x) / start.travel))
 
-export const useSlideToStart = (onComplete?: () => void) => {
+export const useSlideToStart = (to: To) => {
+  const navigate = useNavigate()
   const trackRef = useRef<HTMLSpanElement>(null)
   const pointerStartRef = useRef<PointerStart | null>(null)
   const didDragRef = useRef(false)
@@ -36,10 +38,9 @@ export const useSlideToStart = (onComplete?: () => void) => {
   const complete = (source: CompletionSource) => {
     setProgress(1)
     setCompletedBy(source)
-    onComplete?.()
   }
 
-  const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+  const onPointerDown = (event: PointerEvent<HTMLAnchorElement>) => {
     if (completedBy || event.button !== 0 || pointerStartRef.current) return
     const travel = trackRef.current?.getBoundingClientRect().width
     if (!travel) return
@@ -49,7 +50,7 @@ export const useSlideToStart = (onComplete?: () => void) => {
     didDragRef.current = false
   }
 
-  const onPointerMove = (event: PointerEvent<HTMLButtonElement>) => {
+  const onPointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
     const start = pointerStartRef.current
     if (start?.id !== event.pointerId) return
     if (!didDragRef.current) {
@@ -60,25 +61,32 @@ export const useSlideToStart = (onComplete?: () => void) => {
     setProgress(getProgress(event.clientX, start))
   }
 
-  const onPointerUp = (event: PointerEvent<HTMLButtonElement>) => {
+  const onPointerUp = (event: PointerEvent<HTMLAnchorElement>) => {
     const start = pointerStartRef.current
     if (start?.id !== event.pointerId) return
     pointerStartRef.current = null
     setIsDragging(false)
-    if (getProgress(event.clientX, start) >= COMPLETE_RATIO) complete('drag')
-    else setProgress(0)
+    if (getProgress(event.clientX, start) < COMPLETE_RATIO) {
+      setProgress(0)
+      return
+    }
+    complete('drag')
+    void navigate(to)
   }
 
-  const cancelDrag = (event: PointerEvent<HTMLButtonElement>) => {
+  const cancelDrag = (event: PointerEvent<HTMLAnchorElement>) => {
     if (pointerStartRef.current?.id !== event.pointerId) return
     pointerStartRef.current = null
     setIsDragging(false)
     setProgress(0)
   }
 
-  const onClick = (event: MouseEvent<HTMLButtonElement>) => {
-    // 드래그 직후 발생하는 클릭은 무시하고 키보드 입력은 허용한다.
-    if (completedBy || (event.detail !== 0 && didDragRef.current)) return
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    // 드래그 직후의 클릭으로 링크가 열리지 않도록 하고 키보드 입력은 허용한다.
+    if (completedBy || (event.detail !== 0 && didDragRef.current)) {
+      event.preventDefault()
+      return
+    }
     complete('click')
   }
 
@@ -87,7 +95,7 @@ export const useSlideToStart = (onComplete?: () => void) => {
     progress,
     isDragging,
     completedBy,
-    buttonProps: {
+    linkProps: {
       onPointerDown,
       onPointerMove,
       onPointerUp,

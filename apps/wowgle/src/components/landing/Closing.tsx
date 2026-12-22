@@ -3,11 +3,7 @@ import symbol from '../../assets/landing/symbol.svg'
 import wordmark from '../../assets/landing/wordmark.svg'
 import SlideToStart from '../common/SlideToStart'
 
-export interface ClosingProps {
-  onStart?: () => void
-}
-
-const Closing = ({ onStart }: ClosingProps) => {
+const Closing = () => {
   return (
     <section className="flex w-full flex-col items-center gap-10 py-15 xl:bg-landing">
       <div className="flex flex-col items-center gap-9">
@@ -28,7 +24,7 @@ const Closing = ({ onStart }: ClosingProps) => {
             함께 이어가요
           </Typography>
 
-          <SlideToStart label="와글 시작하기" onComplete={onStart} />
+          <SlideToStart label="와글 시작하기" to="/" />
         </div>
       </div>
 
