@@ -10,7 +10,7 @@ const PARTNERS = [
 
 const Partners = () => {
   return (
-    <section className="flex w-full flex-col items-center gap-8 px-(--grid-xs-margin) pt-5 pb-35 xl:bg-landing">
+    <section className="flex w-full flex-col items-center gap-8 px-4 pt-5 pb-35 xl:bg-landing xl:px-0">
       <Typography as="h2" variant="subtitle1.3" className="text-gray-500">
         함께하는 곳
       </Typography>

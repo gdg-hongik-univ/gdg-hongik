@@ -1,4 +1,4 @@
-import { cn, Typography } from '@gdg/design-system'
+import { Typography } from '@gdg/design-system'
 import symbol from '../../assets/landing/symbol.svg'
 import wordmark from '../../assets/landing/wordmark.svg'
 import SlideToStart from '../common/SlideToStart'
@@ -13,11 +13,7 @@ const Closing = () => {
           <Typography
             as="h2"
             variant="display1.1"
-            className={cn(
-              'text-center text-gray-950 tracking-[-0.02em]!',
-              'text-[40px]! s:text-[56px]! m:text-[64px]! l:text-[80px]! xl:text-[80px]!',
-              'xl:leading-[1.35]!',
-            )}
+            className="text-center text-gray-950 xl:text-[80px]! xl:leading-[1.35]! xl:tracking-[-0.02em]!"
           >
             와글에서
             <br />
@@ -30,10 +26,7 @@ const Closing = () => {
 
       <div
         aria-hidden="true"
-        className={cn(
-          'w-full overflow-hidden pt-5 xl:h-[378px] xl:max-w-[1440px]',
-          'px-(--grid-xs-margin) s:px-(--grid-s-margin) m:px-(--grid-m-margin) l:px-10 xl:px-10',
-        )}
+        className="w-full overflow-hidden px-4 pt-5 xl:h-[378px] xl:max-w-[1440px] xl:px-10"
       >
         <img src={wordmark} alt="" width={1360} height={358} className="h-auto w-full" />
       </div>

@@ -39,8 +39,8 @@ const CommunityLink = ({ link, isLaunching, onClick }: CommunityLinkProps) => {
       />
       <span
         className={cn(
-          'grid min-w-0 flex-1 items-center gap-x-6 gap-y-1 break-keep',
-          'm:grid-cols-[34%_1fr] l:grid-cols-[34%_1fr] xl:mr-1.5 xl:grid-cols-[370px_1fr]',
+          'grid min-w-0 flex-1 items-center gap-y-1 break-keep',
+          'xl:mr-1.5 xl:grid-cols-[370px_1fr] xl:gap-x-(--grid-xl-gutter)',
         )}
       >
         <Typography variant="subtitle3.3">{name}</Typography>

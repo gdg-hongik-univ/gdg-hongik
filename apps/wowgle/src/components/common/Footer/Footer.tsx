@@ -10,8 +10,8 @@ const Footer = ({ className, ...props }: FooterProps) => {
     <footer className={cn('w-full bg-gray-50 pt-16 pb-18', className)} {...props}>
       <div
         className={cn(
-          'mx-auto flex w-full items-start justify-between gap-10',
-          'px-grid xs:flex-col s:flex-col xl:max-w-[1120px]',
+          'mx-auto flex w-full flex-col items-start justify-between gap-10 px-4',
+          'xl:max-w-[1120px] xl:flex-row xl:px-0',
         )}
       >
         <FooterInfo />

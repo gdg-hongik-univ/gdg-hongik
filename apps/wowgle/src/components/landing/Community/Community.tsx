@@ -33,7 +33,7 @@ const Community = () => {
       <div
         className={cn(
           'mx-auto flex w-full flex-col gap-10 pt-15 pb-35 text-gray-950',
-          'px-grid xl:max-w-(--grid-xl-container-width)',
+          'px-4 xl:max-w-(--grid-xl-container-width) xl:px-0',
         )}
       >
         <Typography
