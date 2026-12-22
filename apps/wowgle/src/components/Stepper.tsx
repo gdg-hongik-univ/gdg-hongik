@@ -1,4 +1,4 @@
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 import checkIcon from '../assets/stepper/check.svg'
 import currentIcon from '../assets/stepper/current.svg'
 // import pendingIcon from '../assets/stepper/pending.svg'

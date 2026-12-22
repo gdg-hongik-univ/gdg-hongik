@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef } from 'react'
-import { cn, Typography } from '@gdg/wowds'
+import { cn, Typography } from '@gdg/design-system'
 
 interface ButtonProps extends ComponentPropsWithRef<'button'> {
   variant?: 'primary' | 'secondary'
