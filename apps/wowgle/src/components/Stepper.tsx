@@ -59,9 +59,9 @@ interface StepperProps {
 export function Stepper({ steps, className }: StepperProps) {
   return (
     <ol aria-label="진행 단계" className={cn('flex w-full max-w-[520px]', className)}>
-      {steps.map(({ label, state }) => (
+      {steps.map(({ label, state }, index) => (
         <li
-          key={label}
+          key={index}
           aria-current={state === 'current' ? 'step' : undefined}
           className={cn(
             'relative flex min-w-0 flex-1 flex-col items-start gap-2 last:w-14 last:flex-none',
@@ -72,7 +72,11 @@ export function Stepper({ steps, className }: StepperProps) {
           <Typography
             variant={state === 'current' ? 'caption1.2' : 'caption1.3'}
             className={cn(
-              'relative left-7 max-w-full -translate-x-1/2 text-center break-keep wrap-anywhere',
+              'text-center',
+              index === 0 || index === steps.length - 1
+                ? 'min-w-14 whitespace-nowrap'
+                : 'relative left-7 max-w-full -translate-x-1/2 break-keep wrap-anywhere',
+              index > 0 && index === steps.length - 1 && 'self-end',
               states[state].text,
             )}
           >
