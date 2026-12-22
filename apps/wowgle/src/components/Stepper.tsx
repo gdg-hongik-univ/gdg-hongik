@@ -2,7 +2,6 @@ import { cn, Typography } from '@gdg/wowds'
 import checkIcon from '../assets/stepper/check.svg'
 import currentIcon from '../assets/stepper/current.svg'
 // import pendingIcon from '../assets/stepper/pending.svg'
-import styles from '../styles/Stepper.module.css'
 
 const states = {
   done: { label: '완료', icon: 'bg-[#005efa]', text: 'text-sub' },
@@ -65,8 +64,8 @@ export function Stepper({ steps, className }: StepperProps) {
           key={label}
           aria-current={state === 'current' ? 'step' : undefined}
           className={cn(
-            styles.step,
             'relative flex min-w-0 flex-1 flex-col items-start gap-2 last:w-14 last:flex-none',
+            'after:absolute after:top-[11px] after:-right-4 after:left-10 after:h-0.5 after:rounded-full after:bg-outline last:after:hidden',
           )}
         >
           <StepIndicator state={state} className="ml-4" />
