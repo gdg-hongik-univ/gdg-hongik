@@ -1,15 +1,16 @@
 import { cn, Typography } from '@gdg/design-system'
+import { Link, type To } from 'react-router-dom'
 import chevronIcon from '../../assets/icons/chevron.svg'
 import { useSlideToStart } from '../../hooks/useSlideToStart'
 
 export interface SlideToStartProps {
   label: string
-  onComplete?: () => void
+  to: To
   className?: string
 }
 
-const SlideToStart = ({ label, onComplete, className }: SlideToStartProps) => {
-  const { trackRef, progress, isDragging, completedBy, buttonProps } = useSlideToStart(onComplete)
+const SlideToStart = ({ label, to, className }: SlideToStartProps) => {
+  const { trackRef, progress, isDragging, completedBy, linkProps } = useSlideToStart(to)
   const motionClass = isDragging
     ? 'transition-none'
     : cn(
@@ -18,15 +19,16 @@ const SlideToStart = ({ label, onComplete, className }: SlideToStartProps) => {
       )
 
   return (
-    <button
-      type="button"
+    <Link
+      to={to}
+      draggable={false}
       className={cn(
-        'relative h-16 w-52 shrink-0 cursor-grab touch-none select-none overflow-hidden rounded-full',
+        'relative block h-16 w-52 shrink-0 cursor-grab touch-none select-none overflow-hidden rounded-full',
         'bg-primary outline-primary focus-visible:outline-2 focus-visible:outline-offset-2',
         isDragging && 'cursor-grabbing',
         className,
       )}
-      {...buttonProps}
+      {...linkProps}
     >
       {/* 양쪽 여백과 손잡이 너비를 뺀 트랙의 100%가 실제 이동 거리다. */}
       <span
@@ -51,7 +53,7 @@ const SlideToStart = ({ label, onComplete, className }: SlideToStartProps) => {
           {label}
         </Typography>
       </span>
-    </button>
+    </Link>
   )
 }
 
