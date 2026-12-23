@@ -13,7 +13,8 @@ export const FOOTER_LINK_GROUPS: { title: string; links: FooterLink[] }[] = [
   {
     title: '사이트맵',
     links: [
-      { label: '내 정보', href: '/my' },
+      // TODO: 내 정보 페이지 구현 후 실제 경로로 변경
+      { label: '내 정보', href: '/' },
       { label: 'GDG Hongik Univ.', href: EXTERNAL_URLS.gdgHomepage, openInNewTab: true },
       { label: ORGANIZATION_INFO.name, href: EXTERNAL_URLS.wowDevelopers, openInNewTab: true },
     ],
