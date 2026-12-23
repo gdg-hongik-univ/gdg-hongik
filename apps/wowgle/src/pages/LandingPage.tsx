@@ -9,12 +9,14 @@ import Statement from '../components/landing/Statement'
 const LandingPage = () => {
   return (
     <>
-      <Hero />
-      <MemberStatus />
-      <Statement />
-      <Community />
-      <Partners />
-      <Closing />
+      <main>
+        <Hero />
+        <MemberStatus />
+        <Statement />
+        <Community />
+        <Partners />
+        <Closing />
+      </main>
       <Footer />
     </>
   )
