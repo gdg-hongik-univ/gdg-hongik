@@ -20,6 +20,7 @@ const Closing = () => {
             함께 이어가요
           </Typography>
 
+          {/* TODO: 와글 시작하기의 이동 경로가 확정되면 변경 */}
           <SlideToStart label="와글 시작하기" to="/" />
         </div>
       </div>
