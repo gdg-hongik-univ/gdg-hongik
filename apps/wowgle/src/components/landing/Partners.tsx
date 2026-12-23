@@ -34,7 +34,7 @@ const Partners = () => {
           <span aria-hidden="true" className="relative size-12 shrink-0 rounded-xl bg-gray-50">
             <img
               src={loadingDots}
-              alt=""
+              alt="파트너 모집 중"
               width={17.33}
               height={8.67}
               className="absolute top-[20.65px] left-[16.34px]"

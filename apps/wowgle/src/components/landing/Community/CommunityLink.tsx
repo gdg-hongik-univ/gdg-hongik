@@ -21,7 +21,7 @@ interface CommunityLinkProps {
 }
 
 const CommunityLink = ({ link, isLaunching, onClick }: CommunityLinkProps) => {
-  const { icon, name, description, href, animated } = link
+  const { icon, name, description, href } = link
 
   return (
     <a
@@ -31,7 +31,7 @@ const CommunityLink = ({ link, isLaunching, onClick }: CommunityLinkProps) => {
         styles.link,
         'group flex items-center gap-4.5 px-2 py-6 focus-visible:outline-2 focus-visible:outline-primary',
       )}
-      onClick={animated ? onClick : undefined}
+      onClick={onClick}
     >
       <span
         aria-hidden="true"
@@ -48,17 +48,7 @@ const CommunityLink = ({ link, isLaunching, onClick }: CommunityLinkProps) => {
           {description}
         </Typography>
       </span>
-      {animated ? (
-        <CommunityArrow isLaunching={isLaunching} />
-      ) : (
-        <Typography
-          aria-hidden="true"
-          variant="body1.2"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-text-white"
-        >
-          ↗
-        </Typography>
-      )}
+      <CommunityArrow isLaunching={isLaunching} />
     </a>
   )
 }
