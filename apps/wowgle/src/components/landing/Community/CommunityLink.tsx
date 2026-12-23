@@ -26,6 +26,8 @@ const CommunityLink = ({ link, isLaunching, onClick }: CommunityLinkProps) => {
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noreferrer"
       data-launching={isLaunching || undefined}
       className={cn(
         styles.link,
@@ -48,6 +50,7 @@ const CommunityLink = ({ link, isLaunching, onClick }: CommunityLinkProps) => {
           {description}
         </Typography>
       </span>
+      <span className="sr-only">(새 탭)</span>
       <CommunityArrow isLaunching={isLaunching} />
     </a>
   )

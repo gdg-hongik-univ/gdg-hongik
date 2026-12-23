@@ -4,19 +4,15 @@ import { COMMUNITY_LINKS } from '../../../constants/communityLinks'
 import CommunityLink from './CommunityLink'
 
 const LAUNCH_DURATION_MS = 620
-const NAVIGATION_DELAY_MS = LAUNCH_DURATION_MS + 80
 
 const Community = () => {
-  const [pendingHref, setPendingHref] = useState<string | null>(null)
+  const [launchingHref, setLaunchingHref] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!pendingHref) return
-    const timer = window.setTimeout(() => {
-      setPendingHref(null)
-      window.location.assign(pendingHref)
-    }, NAVIGATION_DELAY_MS)
+    if (!launchingHref) return
+    const timer = window.setTimeout(() => setLaunchingHref(null), LAUNCH_DURATION_MS)
     return () => window.clearTimeout(timer)
-  }, [pendingHref])
+  }, [launchingHref])
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -24,8 +20,7 @@ const Community = () => {
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    event.preventDefault()
-    setPendingHref(href)
+    setLaunchingHref(href)
   }
 
   return (
@@ -53,7 +48,7 @@ const Community = () => {
             <li key={link.href}>
               <CommunityLink
                 link={link}
-                isLaunching={pendingHref === link.href}
+                isLaunching={launchingHref === link.href}
                 onClick={(event) => handleClick(event, link.href)}
               />
             </li>
