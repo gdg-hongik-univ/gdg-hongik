@@ -1,4 +1,4 @@
-import { Typography } from '@gdg/wowds'
+import { Typography } from '@gdg/design-system'
 import type { CSSProperties } from 'react'
 // import { Link } from 'react-router-dom'
 

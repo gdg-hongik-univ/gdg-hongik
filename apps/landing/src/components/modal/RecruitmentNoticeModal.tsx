@@ -1,5 +1,4 @@
-import { KakaotalkIcon, InstagramIcon, YoutubeIcon } from '@gdg/wowds/icon'
-import { Typography } from '@gdg/wowds'
+import { KakaotalkIcon, InstagramIcon, YoutubeIcon, palette, Typography } from '@gdg/design-system'
 import { type RefObject, useId, useRef } from 'react'
 import { CalendarGraphic } from './CalendarGraphic'
 import { CalendarGraphicMobile } from './CalendarGraphicMobile'
@@ -45,7 +44,7 @@ export const RecruitmentNoticeModal = ({ dialogRef }: ModalProps) => {
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <path
               d="M8.53366 25.3307L6.66699 23.4641L14.1337 15.9974L6.66699 8.53073L8.53366 6.66406L16.0003 14.1307L23.467 6.66406L25.3337 8.53073L17.867 15.9974L25.3337 23.4641L23.467 25.3307L16.0003 17.8641L8.53366 25.3307Z"
-              fill="#8A949E"
+              fill={palette.gray[400]}
             />
           </svg>
         </button>

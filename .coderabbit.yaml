@@ -26,7 +26,7 @@ reviews:
     - path: '**/*'
       instructions: |
         이 저장소는 pnpm workspace 기반의 React·TypeScript 모노레포입니다.
-        apps/landing은 React 19·Vite 앱, packages/wowds는 공유 UI·디자인 토큰,
+        apps/landing은 React 19·Vite 앱, packages/ds는 공통 UI·디자인 토큰과 브랜드별 테마,
         packages/config는 공유 ESLint·TypeScript 설정입니다.
         실제 버전과 사용 방식은 변경된 브랜치의 package.json과 코드를 확인해주세요.
 

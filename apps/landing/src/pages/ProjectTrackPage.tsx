@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronIcon, Tabs, Typography } from '@gdg/wowds'
+import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
 import SemesterSelector from '../components/common/SemesterSelector'
 import CourseTimeline from '../components/projectTrack/CourseTimeline'
 import ProjectCard from '../components/projectTrack/ProjectCard'
+import { CONTENT_LAYOUT_CLASS } from '../constants/layout'
 import { useProjectTracks } from '../hooks/useProjectTracks'
 
 const ACTIVITY_PAGES = [
@@ -21,7 +22,9 @@ export default function ProjectTrackPage() {
   const track = tracks.find((item) => item.semester === selectedSemester) ?? tracks[0]
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-8 px-4 pt-22 pb-30 s:gap-13 s:px-5 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80 m:px-6 l:px-7 xl:max-w-320 xl:px-0">
+    <div
+      className={`${CONTENT_LAYOUT_CLASS} flex flex-col gap-8 pt-22 pb-30 s:gap-13 s:pt-26 s:pb-80 min-[768px]:gap-13 min-[768px]:pt-38 min-[768px]:pb-80`}
+    >
       <Link
         to="/"
         className="flex w-fit items-center py-1 text-gray-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"

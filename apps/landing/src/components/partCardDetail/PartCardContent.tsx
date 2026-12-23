@@ -1,0 +1,212 @@
+import { useState } from 'react'
+import { LogoIcon, StarIcon, Typography } from '@gdg/design-system'
+import { PART_COLORS } from '../../constants/partColors'
+import type { PartName, PartStudy } from '../../types/partStudy'
+import { getPartName, getSemesterLabel } from './partType'
+
+interface PartCardContentProps {
+  part: PartStudy
+  availableParts: PartStudy[]
+  onSelectPart: (part: PartName) => void
+}
+
+function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardContentProps) {
+  const partName = getPartName(part.partType)
+  const colors = PART_COLORS[partName]
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
+  const { thumbnailUrl } = part
+
+  return (
+    <section className="flex flex-col gap-5 xl:max-w-262">
+      <div className="flex items-center justify-between xs:flex-col xs:gap-3">
+        <Typography
+          as="h2"
+          variant="title2.2"
+          isEn
+          className={`${colors.title} xs:text-subtitle3!`}
+        >
+          {partName}
+        </Typography>
+
+        <div className="flex items-center rounded-full border border-outline p-1.5">
+          {availableParts.map((availablePart) => {
+            const availablePartName = getPartName(availablePart.partType)
+            const isSelected = part.partId === availablePart.partId
+
+            return (
+              <button
+                key={availablePart.partId}
+                type="button"
+                onClick={() => onSelectPart(availablePartName)}
+                aria-pressed={isSelected}
+                className="cursor-pointer rounded-full px-3 py-1.5 text-gray-500 aria-pressed:bg-primary aria-pressed:text-text-white"
+              >
+                <Typography variant="body2.3">{availablePartName}</Typography>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div
+        className={`flex flex-col gap-8 rounded-xl p-8 w-full
+          xl:flex-row xl:min-h-94
+          l:px-9 l:pb-10 l:pt-9 l:min-h-210
+          m:px-7 m:pb-8 m:pt-7 m:min-h-173 m:gap-6
+          s:px-5 s:pb-6 s:pt-5 s:min-h-165 s:gap-6
+          xs:px-4 xs:pb-5 xs:pt-4 xs:min-h-134 xs:gap-5.5
+          ${colors.background}`}
+      >
+        <div className="flex w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-50 xl:h-78 xl:w-95 l:h-110 m:h-86 s:h-83 xs:h-49.5">
+          {thumbnailUrl && thumbnailUrl !== failedImageUrl ? (
+            <img
+              key={thumbnailUrl}
+              src={thumbnailUrl}
+              alt={`${partName} 파트 대표 이미지`}
+              className="size-full object-cover"
+              onError={() => setFailedImageUrl(thumbnailUrl)}
+            />
+          ) : (
+            <LogoIcon aria-hidden="true" className="h-8 w-16 opacity-60" />
+          )}
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col gap-7 xs:gap-5 s:gap-5 m:gap-6 xl:py-2.5 l:px-2.5 m:px-2">
+          {[
+            { title: '파트 소개', items: part.introductions },
+            { title: '이런 사람에게 추천해요', items: part.recommendations },
+          ].map(({ title, items }) => (
+            <div key={title} className="flex flex-col gap-3">
+              <Typography as="h3" variant="body1.2" className={`${colors.title} xs:text-body2!`}>
+                {title}
+              </Typography>
+              <div className="flex flex-col gap-2">
+                {items.map((text, index) => (
+                  <div key={`${index}-${text}`} className="flex items-start gap-2">
+                    <Typography variant="caption1.2" className={`shrink-0 py-0.5 ${colors.number}`}>
+                      {String(index + 1).padStart(2, '0')}
+                    </Typography>
+                    <Typography as="p" variant="body1.3" className="wrap-anywhere xs:text-body2!">
+                      {text}
+                    </Typography>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SemesterActivityCard({ part }: { part: PartStudy }) {
+  const semester = getSemesterLabel(part)
+  const sessions = [...part.partSessions].sort((a, b) => a.position - b.position)
+
+  return (
+    <section
+      className="
+        w-full rounded-xl border border-gray-100 bg-background
+        xs:px-3 xs:py-5
+        s:px-5 s:pt-8 s:pb-10
+        m:px-5 m:pt-8 m:pb-10
+        l:px-7 l:pt-10 l:pb-11
+        xl:px-8 xl:pt-10 xl:pb-13
+      "
+    >
+      <div
+        className="
+          flex flex-col rounded-xl
+          xs:gap-5
+          s:gap-7
+          m:gap-7
+          l:gap-7
+          xl:gap-8
+        "
+      >
+        <Typography
+          as="div"
+          variant="body1.3"
+          className="
+            flex items-center gap-1
+            xs:pl-2 xs:text-body2!
+            s:pl-2.5
+            m:px-2.5
+            l:pl-3 l:pr-2
+            xl:px-3
+          "
+        >
+          <span className="text-sub">{semester}학기 파트장</span>
+          <span className="text-gray-400">|</span>
+          <span className="text-text-black xs:pl-0.5">{part.leadName}</span>
+        </Typography>
+
+        <div className="flex w-full flex-col">
+          {sessions.length === 0 ? (
+            <Typography as="p" variant="body2.3" className="px-3 text-sub">
+              등록된 파트 활동이 없어요.
+            </Typography>
+          ) : (
+            sessions.map((session, index) => (
+              <div key={session.partSessionId}>
+                <div
+                  className="
+                    flex flex-col gap-3.5
+                    xs:px-2.5
+                    s:px-3
+                    m:px-3
+                    l:px-3.5
+                    xl:px-3.5
+                  "
+                >
+                  <Typography as="h3" variant="body1.2" className="text-blue-400 xs:text-body2!">
+                    {session.position}주차
+                  </Typography>
+
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-1">
+                      {session.isHighlighted && <StarIcon className="size-6 shrink-0 xs:size-5" />}
+                      <Typography
+                        as="h4"
+                        variant="body1.2"
+                        className="text-text-black xs:text-body2!"
+                      >
+                        {session.title}
+                      </Typography>
+                    </div>
+
+                    <Typography as="p" variant="body2.3" className="text-sub">
+                      {session.description}
+                    </Typography>
+                  </div>
+                </div>
+
+                {index !== sessions.length - 1 && (
+                  <div
+                    className="h-px w-full bg-gray-100
+                  xs:my-5
+                  s:my-8
+                  m:my-8
+                  l:my-8
+                  xl:my-8
+                  "
+                  />
+                )}
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function PartCardContent(props: PartCardContentProps) {
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-6 xs:gap-3 s:gap-4 xl:gap-7">
+      <PartIntroductionCard {...props} />
+      <SemesterActivityCard part={props.part} />
+    </div>
+  )
+}

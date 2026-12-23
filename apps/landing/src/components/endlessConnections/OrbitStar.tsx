@@ -1,4 +1,4 @@
-import { cn } from '@gdg/wowds'
+import { cn } from '@gdg/design-system'
 
 interface OrbitStarProps {
   color?: string

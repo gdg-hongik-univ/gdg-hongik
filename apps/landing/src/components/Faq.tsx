@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Typography } from '@gdg/wowds/ui'
-import { ChevronIcon, KakaotalkBarIcon } from '@gdg/wowds/icon'
+import { Typography, ChevronIcon, KakaotalkBarIcon } from '@gdg/design-system'
 import { FAQ_DATA } from '../constants/faqData'
 
 export const Faq = () => {
@@ -21,8 +20,8 @@ export const Faq = () => {
   return (
     <section
       className="mx-auto flex w-full flex-row pt-30 pb-40 gap-13
-                        xs:flex-col xs:px-4 xs:pt-18 xs:pb-30 xs:gap-6 s:flex-col s:px-5 s:pt-23 s:pb-30 s:gap-10
-                        m:px-6 l:px-7 xl:px-20 xl:pt-35"
+                        xs:flex-col xs:px-(--grid-xs-margin) xs:pt-18 xs:pb-30 xs:gap-6 s:flex-col s:px-(--grid-s-margin) s:pt-23 s:pb-30 s:gap-10
+                        m:px-(--grid-m-margin) l:px-(--grid-l-margin) xl:px-20 xl:pt-35"
     >
       <div
         className="flex flex-col justify-start items-start gap-6
