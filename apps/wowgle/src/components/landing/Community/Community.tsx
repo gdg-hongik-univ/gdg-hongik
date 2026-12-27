@@ -24,7 +24,7 @@ const Community = () => {
   }
 
   return (
-    <section aria-labelledby="community-title" className="xl:bg-landing">
+    <section aria-labelledby="community-title">
       <div
         className={cn(
           'mx-auto flex w-full flex-col gap-10 pt-15 pb-35 text-gray-950',

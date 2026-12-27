@@ -9,7 +9,7 @@ import Statement from '../components/landing/Statement'
 const LandingPage = () => {
   return (
     <>
-      <main>
+      <main className="bg-landing">
         <Hero />
         <MemberStatus />
         <Statement />

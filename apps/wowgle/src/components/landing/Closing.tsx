@@ -5,7 +5,7 @@ import SlideToStart from '../common/SlideToStart'
 
 const Closing = () => {
   return (
-    <section className="flex w-full flex-col items-center gap-10 py-15 xl:bg-landing">
+    <section className="flex w-full flex-col items-center gap-10 py-15">
       <div className="flex flex-col items-center gap-9">
         <img src={symbol} alt="" width={56} height={56} />
 
