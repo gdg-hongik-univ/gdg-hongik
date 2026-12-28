@@ -3,6 +3,7 @@
 @import '@gdg/design-system/theme.css';
 
 @theme {
+  --color-landing: #fafafb;
   --animate-stepper-wave: stepper-wave 1.2s ease-in-out infinite;
 
   @keyframes stepper-wave {
