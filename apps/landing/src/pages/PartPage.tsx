@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ChevronIcon, Tabs, Typography } from '@gdg/design-system'
+import { ChevronIcon, Typography } from '@gdg/design-system'
 import ActivityInfo from '../components/ActivityInfo'
 import { ActivityDetailLayout } from '../components/common/ActivityDetailLayout'
 import SemesterSelector from '../components/common/SemesterSelector'
@@ -9,19 +8,12 @@ import { getPartName, getSemesterLabel } from '../components/partCardDetail/part
 import { getPartStudy } from '../api/partStudy'
 import type { PartName, PartStudyData } from '../types/partStudy'
 
-const ACTIVITY_PAGES = [
-  { value: 'study', label: '정규 스터디' },
-  { value: 'project-track', label: '프로젝트 트랙' },
-  { value: 'part', label: '파트' },
-]
-
 type PartStudyState =
   | { status: 'loading' }
   | { status: 'error' }
   | { status: 'success'; data: PartStudyData }
 
 export default function PartPage() {
-  const navigate = useNavigate()
   const [partStudyState, setPartStudyState] = useState<PartStudyState>({ status: 'loading' })
   const [retryCount, setRetryCount] = useState(0)
   const [selectedSemester, setSelectedSemester] = useState('')
@@ -76,88 +68,74 @@ export default function PartPage() {
     null
 
   return (
-    <ActivityDetailLayout>
-      <Tabs value="part" onValueChange={(value) => navigate(`/${value}`)}>
-        <Tabs.List aria-label="학습 활동 종류">
-          {ACTIVITY_PAGES.map((page) => (
-            <Tabs.Trigger
-              key={page.value}
-              value={page.value}
-              className="px-3 py-2 font-primary text-body2 whitespace-nowrap min-[600px]:px-4 min-[600px]:py-3.5 min-[600px]:text-subtitle4 aria-selected:font-bold"
-            >
-              {page.label}
-            </Tabs.Trigger>
-          ))}
-        </Tabs.List>
+    <ActivityDetailLayout
+      activePage="part"
+      contentClassName="flex flex-col gap-7 pt-7 min-[600px]:gap-8 min-[600px]:pt-9 min-[768px]:gap-13"
+      floatingAction={
+        showFloatingButton && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="맨 위로 이동"
+            className="
+              fixed bottom-28 right-(--grid-xs-margin) z-50
+              flex size-12 items-center justify-center
+              rounded-full
+              bg-background
+              shadow-lg
+              s:hidden m:hidden l:hidden xl:hidden
+            "
+          >
+            <ChevronIcon direction="up" size="lg" aria-hidden="true" className="text-gray-400" />
+          </button>
+        )
+      }
+    >
+      <ActivityInfo activityType="partStudy" />
+      {partStudyState.status === 'loading' ? (
+        <Typography as="p" variant="body2.3" role="status" aria-busy="true">
+          파트 스터디 정보를 불러오는 중이에요.
+        </Typography>
+      ) : partStudyState.status === 'error' ? (
+        <div className="flex flex-col items-start gap-3">
+          <Typography as="p" variant="body2.3" role="alert">
+            파트 스터디 정보를 불러오지 못했어요.
+          </Typography>
+          <button
+            type="button"
+            onClick={() => {
+              setPartStudyState({ status: 'loading' })
+              setRetryCount((count) => count + 1)
+            }}
+            className="rounded-lg border border-outline px-4 py-2 text-body2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            다시 시도
+          </button>
+        </div>
+      ) : !data || semesters.length === 0 ? (
+        <Typography as="p" variant="body2.3" role="status">
+          등록된 파트 스터디 활동이 없어요.
+        </Typography>
+      ) : (
+        <div className="flex flex-col gap-6 min-[768px]:flex-row min-[768px]:gap-10 min-[1024px]:gap-18">
+          <SemesterSelector
+            semesters={semesters}
+            value={activeSemester}
+            onChange={setSelectedSemester}
+          />
 
-        <Tabs.Content
-          value="part"
-          className="flex flex-col gap-7 pt-7 min-[600px]:gap-8 min-[600px]:pt-9 min-[768px]:gap-13"
-        >
-          <ActivityInfo activityType="partStudy" />
-          {partStudyState.status === 'loading' ? (
-            <Typography as="p" variant="body2.3" role="status" aria-busy="true">
-              파트 스터디 정보를 불러오는 중이에요.
-            </Typography>
-          ) : partStudyState.status === 'error' ? (
-            <div className="flex flex-col items-start gap-3">
-              <Typography as="p" variant="body2.3" role="alert">
-                파트 스터디 정보를 불러오지 못했어요.
-              </Typography>
-              <button
-                type="button"
-                onClick={() => {
-                  setPartStudyState({ status: 'loading' })
-                  setRetryCount((count) => count + 1)
-                }}
-                className="rounded-lg border border-outline px-4 py-2 text-body2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-              >
-                다시 시도
-              </button>
-            </div>
-          ) : !data || semesters.length === 0 ? (
-            <Typography as="p" variant="body2.3" role="status">
-              등록된 파트 스터디 활동이 없어요.
-            </Typography>
+          {activePart ? (
+            <PartCardContent
+              part={activePart}
+              availableParts={availableParts}
+              onSelectPart={setSelectedPart}
+            />
           ) : (
-            <div className="flex flex-col gap-6 min-[768px]:flex-row min-[768px]:gap-10 min-[1024px]:gap-18">
-              <SemesterSelector
-                semesters={semesters}
-                value={activeSemester}
-                onChange={setSelectedSemester}
-              />
-
-              {activePart ? (
-                <PartCardContent
-                  part={activePart}
-                  availableParts={availableParts}
-                  onSelectPart={setSelectedPart}
-                />
-              ) : (
-                <Typography as="p" variant="body2.3" role="status">
-                  선택한 학기에 등록된 파트가 없어요.
-                </Typography>
-              )}
-            </div>
+            <Typography as="p" variant="body2.3" role="status">
+              선택한 학기에 등록된 파트가 없어요.
+            </Typography>
           )}
-        </Tabs.Content>
-      </Tabs>
-      {showFloatingButton && (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="맨 위로 이동"
-          className="
-            fixed bottom-28 right-(--grid-xs-margin) z-50
-            flex size-12 items-center justify-center
-            rounded-full
-            bg-background
-            shadow-lg
-            s:hidden m:hidden l:hidden xl:hidden
-          "
-        >
-          <ChevronIcon direction="up" size="lg" aria-hidden="true" className="text-gray-400" />
-        </button>
+        </div>
       )}
     </ActivityDetailLayout>
   )
