@@ -17,7 +17,7 @@ function PartIntroductionCard({ part, availableParts, onSelectPart }: PartCardCo
   const { thumbnailUrl } = part
 
   return (
-    <section className="flex flex-col gap-5 xl:max-w-262">
+    <section className="flex flex-col gap-5">
       <div className="flex items-center justify-between xs:flex-col xs:gap-3">
         <Typography
           as="h2"

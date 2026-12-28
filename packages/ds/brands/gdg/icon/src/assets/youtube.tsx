@@ -1,9 +1,10 @@
-import { type ComponentPropsWithRef, type ReactNode } from 'react'
+import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
 
-export type YoutubeSize = 'xs' | 'xl'
+export type YoutubeSize = 'xs' | 'lg' | 'xl'
 
 const SIZE_MAP: Record<YoutubeSize, number> = {
   xs: 44,
+  lg: 32,
   xl: 56,
 } as const
 
@@ -11,7 +12,17 @@ export interface YoutubeIconProps extends ComponentPropsWithRef<'svg'> {
   size?: YoutubeSize
 }
 
-const VARIANTS: Record<YoutubeSize, { viewBox: string; renderContent: () => ReactNode }> = {
+const LARGE_OUTLINE_PATH =
+  'M0 6.87476C0 5.05146 0.724303 3.30284 2.01357 2.01357C3.30284 0.724303 5.05146 0 6.87476 0H20.6243C22.4476 0 24.1962 0.724303 25.4855 2.01357C26.7747 3.30284 27.499 5.05146 27.499 6.87476V15.1245C27.4992 16.0273 27.3215 16.9214 26.9761 17.7556C26.6308 18.5898 26.1244 19.3478 25.4861 19.9863C24.8476 20.6246 24.0896 21.1309 23.2554 21.4763C22.4212 21.8217 21.5271 21.9994 20.6243 21.9992H6.87476C5.05146 21.9992 3.30284 21.2749 2.01357 19.9856C0.724303 18.6964 0 16.9478 0 15.1245V6.87476Z'
+const LARGE_PLAY_PATH =
+  'M9.62512 6.87456C9.62531 6.63141 9.68998 6.39265 9.81254 6.18264C9.9351 5.97263 10.1112 5.79888 10.3228 5.6791C10.5344 5.55932 10.774 5.49779 11.0171 5.5008C11.2602 5.50382 11.4982 5.57125 11.7068 5.69623L18.5816 9.82108C18.7858 9.94253 18.9551 10.115 19.0726 10.3216C19.1901 10.5282 19.2519 10.7618 19.2519 10.9994C19.2519 11.2371 19.1901 11.4707 19.0726 11.6772C18.9551 11.8838 18.7858 12.0563 18.5816 12.1778L11.7068 16.3026C11.4985 16.429 11.2602 16.4975 11.0166 16.5012C10.7729 16.5048 10.5327 16.4435 10.3207 16.3235C10.1086 16.2034 9.93238 16.029 9.81013 15.8183C9.68787 15.6075 9.62401 15.3679 9.62512 15.1243V6.87456Z'
+
+type IconVariant = {
+  viewBox: string
+  renderContent: (id: string) => ReactNode
+}
+
+const VARIANTS: Record<YoutubeSize, IconVariant> = {
   xs: {
     viewBox: '0 0 44 44',
     renderContent: () => (
@@ -26,6 +37,28 @@ const VARIANTS: Record<YoutubeSize, { viewBox: string; renderContent: () => Reac
           fill="#FF0000"
         />
       </>
+    ),
+  },
+  lg: {
+    viewBox: '0 0 32 32',
+    renderContent: (id) => (
+      <g transform="translate(2.2505 5.0004)" fill="none" stroke="none">
+        <defs>
+          <mask id={`${id}-outline`}>
+            <path d={LARGE_OUTLINE_PATH} fill="white" />
+          </mask>
+          <mask id={`${id}-play`}>
+            <path d={LARGE_PLAY_PATH} fill="white" />
+          </mask>
+        </defs>
+        <path
+          d={LARGE_OUTLINE_PATH}
+          stroke="black"
+          strokeWidth="5.2"
+          mask={`url(#${id}-outline)`}
+        />
+        <path d={LARGE_PLAY_PATH} stroke="black" strokeWidth="5.2" mask={`url(#${id}-play)`} />
+      </g>
     ),
   },
   xl: {
@@ -47,6 +80,7 @@ const VARIANTS: Record<YoutubeSize, { viewBox: string; renderContent: () => Reac
 }
 
 export const YoutubeIcon = ({ size = 'xl', className = '', ...props }: YoutubeIconProps) => {
+  const id = useId()
   const pixelSize = SIZE_MAP[size]
   const variant = VARIANTS[size]
 
@@ -60,7 +94,7 @@ export const YoutubeIcon = ({ size = 'xl', className = '', ...props }: YoutubeIc
       className={className}
       {...props}
     >
-      {variant.renderContent()}
+      {variant.renderContent(id)}
     </svg>
   )
 }

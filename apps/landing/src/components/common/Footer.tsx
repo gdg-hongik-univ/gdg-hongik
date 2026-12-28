@@ -104,7 +104,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
               rel="noreferrer"
               aria-label="YouTube"
             >
-              <YoutubeIcon size="xl" width={32} height={32} aria-hidden="true" />
+              <YoutubeIcon size="lg" aria-hidden="true" />
             </a>
           </div>
 
