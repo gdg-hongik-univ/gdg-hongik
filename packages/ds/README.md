@@ -250,12 +250,12 @@ Tailwind에서는 같은 CSS 변수와 구간 variant를 조합한다. 예를 �
 </div>
 ```
 
-### typography — 반응형 스케일
+### typography — 공통 반응형 스케일과 WOW Hero 1
 
 공통 스케일은 `display1~3`, `title1~2`, `subtitle1~4`, `body1~2`, `caption1~2`다.
 각 스타일은 크기·행간·자간을 정의하며, 공통 스케일의 자간은 `-0.015em`이다.
 
-전역 CSS에서 Tailwind와 함께 테마를 import 한다. TS 토큰은 테마의 CSS 변수를 참조하므로
+전역 CSS에서 Tailwind와 함께 테마를 import 한다. 공통 스케일은 테마의 CSS 변수를 참조하므로
 `Typography`, 인라인 `typography` 스타일, Tailwind `text-*` 클래스 모두 화면 너비에 따라 자동 전환된다.
 
 ```css
@@ -272,7 +272,7 @@ Tailwind에서는 같은 CSS 변수와 구간 variant를 조합한다. 예를 �
 | Caption 1 / 2          | 14 / 12                   | 12 / 10                  | 12 / 10                |
 
 크기 단위는 px. 360px 미만에서도 Small을 유지한다.
-Display·Title의 행간은 140%, 나머지는 150%다.
+공통 스케일에서 Display·Title의 행간은 140%, 나머지는 150%다.
 명시적인 `style.fontSize`나 `text-[…]!` 등 크기 재정의는 자동 스케일보다 우선한다.
 
 인라인 스타일은 스케일과 `fontWeight`를 따로 조합한다. (`bold` 700 / `semibold` 600 / `medium` 500)
@@ -333,8 +333,8 @@ GDG에서는 `text-hero1`이 문자열에 남아도 대응하는 CSS가 생성�
 `brand-wow`에서만 `Typography`의 `hero1.1`(Bold 700)과 `hero1.2`(SemiBold 600),
 `typography.hero1`, `text-hero1`을 사용할 수 있다.
 [Figma의 하단 제목](https://www.figma.com/design/SfMObu78y4DwtLwBM7MfvN/5.1-Wow-Platform?node-id=506-5761)은
-`hero1.1`을 사용한다. 두 스타일 모두 XL에서 80px, 행간 135%, 자간 `-0.02em`을 적용하고
-1440px 미만에서는 Display 1의 크기·행간·자간을 따른다.
+`hero1.1`을 사용한다. 두 스타일 모두 1440px 시안 기준으로 글자 크기 80px, 행간 135%, 자간 `-0.02em`을 사용한다.
+Hero 1에는 화면 너비에 따른 별도 규칙이 없다.
 
 ## 아이콘
 

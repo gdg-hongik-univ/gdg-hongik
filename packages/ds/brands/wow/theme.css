@@ -2,19 +2,10 @@
 
 @source '../../core/ui';
 
-/* Hero 1은 XL 미만에서 기존 Display 1의 반응형 스케일을 따른다. */
 @theme static {
-  --text-hero1: var(--text-display1);
-  --text-hero1--line-height: var(--text-display1--line-height);
-  --text-hero1--letter-spacing: var(--text-display1--letter-spacing);
-}
-
-:root {
-  @variant xl {
-    --text-hero1: 80px;
-    --text-hero1--line-height: 135%;
-    --text-hero1--letter-spacing: -0.02em;
-  }
+  --text-hero1: 80px;
+  --text-hero1--line-height: 135%;
+  --text-hero1--letter-spacing: -0.02em;
 }
 
 /* TS와 SVG에서 직접 참조하는 팔레트도 최종 CSS에 포함한다. */
