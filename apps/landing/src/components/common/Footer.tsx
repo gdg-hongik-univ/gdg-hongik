@@ -42,7 +42,7 @@ export const Footer = ({ className, ...props }: FooterProps) => {
                 GDG
               </Typography>
               <Typography
-                variant="body2.3"
+                variant="body2.2"
                 isEn
                 className="leading-wordmark! max-[1024px]:text-(length:--text-body1)!"
                 style={{

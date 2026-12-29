@@ -1,6 +1,6 @@
 import { useContext, type ComponentPropsWithRef, type KeyboardEvent, type MouseEvent } from 'react'
 import { TabsContext } from './context/Context'
-import { cn } from '../../../../core/ui/utils/cn'
+import { cn } from '../../cn'
 
 export interface TabsTriggerProps extends ComponentPropsWithRef<'button'> {
   value: string
