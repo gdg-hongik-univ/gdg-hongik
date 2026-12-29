@@ -2,6 +2,12 @@
 
 @source '../../core/ui';
 
+@theme static {
+  --text-hero1: 80px;
+  --text-hero1--line-height: 135%;
+  --text-hero1--letter-spacing: -0.02em;
+}
+
 /* TS와 SVG에서 직접 참조하는 팔레트도 최종 CSS에 포함한다. */
 @theme static {
   --color-core-lime-25: #fafeec;

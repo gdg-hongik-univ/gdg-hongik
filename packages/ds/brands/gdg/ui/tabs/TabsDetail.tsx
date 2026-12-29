@@ -1,6 +1,6 @@
 import { useContext, type ComponentPropsWithRef, type ReactNode } from 'react'
 import { TabsContext } from './context/Context'
-import { cn } from '../../../../core/ui/utils/cn'
+import { cn } from '../../cn'
 
 export interface TabsDetailProps extends Omit<ComponentPropsWithRef<'button'>, 'onClick'> {
   endIcon?: ReactNode

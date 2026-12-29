@@ -1,5 +1,5 @@
 import { type ComponentPropsWithRef } from 'react'
-import { cn } from '../../../../core/ui/utils/cn'
+import { cn } from '../../cn'
 
 export type TabsListProps = ComponentPropsWithRef<'div'>
 

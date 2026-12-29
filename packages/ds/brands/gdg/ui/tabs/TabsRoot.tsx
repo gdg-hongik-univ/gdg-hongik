@@ -1,6 +1,6 @@
 import { useState, useId, type ComponentPropsWithRef } from 'react'
 import { TabsContext } from './context/Context'
-import { cn } from '../../../../core/ui/utils/cn'
+import { cn } from '../../cn'
 
 export interface TabsProps extends ComponentPropsWithRef<'div'> {
   defaultValue?: string

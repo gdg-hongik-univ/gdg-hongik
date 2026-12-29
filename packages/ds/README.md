@@ -6,7 +6,7 @@ GDG Hongik과 WOWGLE에서 쓰는 디자인 시스템이다. 공통 기능은 `c
 ## UI 변경 기준
 
 - 클래스 병합은 기존 `cn`, 아이콘·UI는 `@gdg/design-system`의 공개 export를 우선 사용한다.
-- 브랜드별 테마와 전용 팔레트는 `brands/`, 공통 CSS와 TS 토큰은 `core/`에서 관리한다.
+- 브랜드별 테마와 전용 팔레트·타이포는 `brands/`, 공통 CSS와 TS 토큰은 `core/`에서 관리한다.
 - `Typography`의 크기를 재정의하기 전에 반응형 variant와 기존 예외를 확인한다.
   시각적 크기와 HTML 의미를 구분하고, 제목에는 적절한 `as`를 사용한다.
 - 클릭 동작은 키보드로 사용할 수 있는 요소로 구현한다.
@@ -25,7 +25,7 @@ GDG Hongik과 WOWGLE에서 쓰는 디자인 시스템이다. 공통 기능은 `c
 | 앱             | 조건        | 제공 범위                                              |
 | -------------- | ----------- | ------------------------------------------------------ |
 | `apps/landing` | `brand-gdg` | 공통 기능, GDG 팔레트와 의미 컬러, Tabs, 브랜드 아이콘 |
-| `apps/wowgle`  | `brand-wow` | 공통 기능, WOW 팔레트와 의미 컬러                      |
+| `apps/wowgle`  | `brand-wow` | 공통 기능, WOW 팔레트와 의미 컬러, Hero 타이포그래피   |
 
 두 앱 모두 TS에서 `@gdg/design-system`, CSS에서 `@gdg/design-system/theme.css`와 `@gdg/design-system/fonts.css`를 사용한다.
 앱의 Vite 설정에서는 `@gdg/design-system/vite`의 `designSystemResolve`에 Vite 기본 조건과
@@ -84,7 +84,10 @@ Vite에서도 `packages/ds/brands/`나 `node_modules/@gdg/design-system/brands/`
 
 ## 토큰
 
-각 앱은 공통 토큰과 앱 설정에서 선택한 브랜드의 컬러 토큰을 함께 사용할 수 있다.
+각 앱은 공통 토큰과 선택한 브랜드의 컬러·타이포 토큰을 함께 사용한다.
+브랜드별 `palette.ts`와 `typography.ts`에서 공통 토큰을 가져와 필요한 항목만 확장한다.
+각 브랜드의 `index.ts`가 최종 토큰과 그 토큰에 맞는 `Typography`, `cn`을 공개한다.
+전용 값은 해당 브랜드의 `theme.css`에 두고 공통 그리드와 폰트는 `core/`에서 그대로 제공한다.
 
 ```ts
 import {
@@ -247,12 +250,12 @@ Tailwind에서는 같은 CSS 변수와 구간 variant를 조합한다. 예를 �
 </div>
 ```
 
-### typography — 반응형 스케일
+### typography — 공통 반응형 스케일과 WOW Hero 1
 
-스케일: `display1~3`, `title1~2`, `subtitle1~4`, `body1~2`, `caption1~2`.
-각 스타일은 크기·모양만 정의한다 — `fontSize / lineHeight / letterSpacing` (letter-spacing 은 전 스타일 `-0.015em`).
+공통 스케일은 `display1~3`, `title1~2`, `subtitle1~4`, `body1~2`, `caption1~2`다.
+각 스타일은 크기·행간·자간을 정의하며, 공통 스케일의 자간은 `-0.015em`이다.
 
-전역 CSS에서 Tailwind와 함께 테마를 import 한다. TS 토큰은 테마의 CSS 변수를 참조하므로
+전역 CSS에서 Tailwind와 함께 테마를 import 한다. 공통 스케일은 테마의 CSS 변수를 참조하므로
 `Typography`, 인라인 `typography` 스타일, Tailwind `text-*` 클래스 모두 화면 너비에 따라 자동 전환된다.
 
 ```css
@@ -269,10 +272,10 @@ Tailwind에서는 같은 CSS 변수와 구간 variant를 조합한다. 예를 �
 | Caption 1 / 2          | 14 / 12                   | 12 / 10                  | 12 / 10                |
 
 크기 단위는 px. 360px 미만에서도 Small을 유지한다.
-Display·Title의 행간은 140%, 나머지는 150%다.
+공통 스케일에서 Display·Title의 행간은 140%, 나머지는 150%다.
 명시적인 `style.fontSize`나 `text-[…]!` 등 크기 재정의는 자동 스케일보다 우선한다.
 
-**굵기(fontWeight)는 스케일과 독립된 축**이라 따로 조합한다. (`bold` 700 / `semibold` 600 / `medium` 500)
+인라인 스타일은 스케일과 `fontWeight`를 따로 조합한다. (`bold` 700 / `semibold` 600 / `medium` 500)
 `fontFamily`와 `fontWeight` 토큰은 `theme.css`의 CSS 변수를 참조하는 문자열이며, 값은 테마에서 관리한다.
 Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 
@@ -296,16 +299,42 @@ Figma 의 `body2.2`(body2 + SemiBold) 같은 변형은 이렇게 표현된다:
 
 스타일별 사용 가능 굵기 (Figma `.1/.2/.3`):
 
-| 스케일                    | bold(.1) | semibold(.2) | medium(.3) |
-| ------------------------- | :------: | :----------: | :--------: |
-| Display / Title           |    ✓     |      ✓       |     —      |
-| Subtitle / Body / Caption |    ✓     |      ✓       |     ✓      |
+| 스케일                     | bold(.1) | semibold(.2) | medium(.3) |
+| -------------------------- | :------: | :----------: | :--------: |
+| Display / Title / WOW Hero |    ✓     |      ✓       |     —      |
+| Subtitle / Body / Caption  |    ✓     |      ✓       |     ✓      |
 
 > 위 굵기 표는 한글 기준이다. 영문(`isEn`)은 `.1`이 600, `.2`가 500이며, 피그마의 Caption은 1만 정의되어 있다.
-> KO/EN의 크기·행간은 동일하게 통합하고, 폰트 family와 굵기로 구분한다.
+> `isEn`이 참이면 모든 스케일에서 `.1`과 `.2`만 허용한다. KO/EN은 같은 크기와 행간을 사용한다.
 
-`cn`은 `text-body2` 같은 타이포그래피 토큰을 글자 크기로 분류한다.
-예를 들어 `cn('text-gray-300', 'text-body2')`는 글자색과 크기를 모두 유지한다.
+[GDG](./brands/gdg/typography.ts)는 [공통 스케일과 굵기](./core/tokens/typography.ts)를 그대로 사용하고,
+[WOW](./brands/wow/typography.ts)는 여기에 `hero1`을 추가한다.
+스케일을 추가할 때는 `typography`와 `typographyWeights`에 같은 키를 등록한다.
+[createTypography](./core/ui/createTypography.tsx)는 이 목록에서 허용할 `variant` 타입과 실제 굵기를 결정한다.
+예를 들어 `body2.3`은 한글에서만 유효하고, `display1.3`, `title1.3`, `hero1.3`은 타입 오류다.
+
+#### 브랜드별 클래스 병합
+
+[GDG cn](./brands/gdg/cn.ts)과 [WOW cn](./brands/wow/cn.ts)은
+[createCn](./core/ui/createCn.ts)에 각 브랜드의 `typography`를 전달한다.
+등록된 스케일만 Tailwind의 글자 크기에 추가한다. 미등록 단계형 이름은 기존 크기와 색을 지우지 않는다.
+
+| 입력                               | GDG 결과                  | WOW 결과                  |
+| ---------------------------------- | ------------------------- | ------------------------- |
+| `cn('text-primary', 'text-body2')` | `text-primary text-body2` | `text-primary text-body2` |
+| `cn('text-body2', 'text-hero1')`   | `text-body2 text-hero1`   | `text-hero1`              |
+
+GDG에서는 `text-hero1`이 문자열에 남아도 대응하는 CSS가 생성되지 않는다.
+루트에서 `pnpm typecheck`로 [브랜드별 타입](./tests/typography.test.tsx)을,
+`node --test packages/ds/tests/cn.test.mjs`로 [클래스 병합](./tests/cn.test.mjs)을 확인한다.
+
+#### WOW 전용 Hero 1
+
+`brand-wow`에서만 `Typography`의 `hero1.1`(Bold 700)과 `hero1.2`(SemiBold 600),
+`typography.hero1`, `text-hero1`을 사용할 수 있다.
+[Figma의 하단 제목](https://www.figma.com/design/SfMObu78y4DwtLwBM7MfvN/5.1-Wow-Platform?node-id=506-5761)은
+`hero1.1`을 사용한다. 두 스타일 모두 1440px 시안 기준으로 글자 크기 80px, 행간 135%, 자간 `-0.02em`을 사용한다.
+Hero 1에는 화면 너비에 따른 별도 규칙이 없다.
 
 ## 아이콘
 
@@ -330,18 +359,22 @@ packages/ds/
 │   ├── fonts.css           # 공통 @font-face
 │   ├── fonts/
 │   ├── tokens/
-│   ├── ui/                 # Typography, cn
+│   ├── ui/                 # createTypography, createCn
 │   ├── icon/               # ChevronIcon
 │   └── index.ts
 └── brands/
     ├── gdg/
     │   ├── theme.css       # 공통 테마 + GDG 팔레트와 의미 컬러 매핑
     │   ├── palette.ts
+    │   ├── typography.ts   # 공통 스케일과 굵기
+    │   ├── cn.ts
     │   ├── ui/             # GDG 팔레트에 의존하는 Tabs
     │   ├── icon/
     │   └── index.ts
     └── wow/
-        ├── theme.css       # 공통 테마 + WOW 팔레트와 의미 컬러 매핑
+        ├── theme.css       # 공통 테마 + WOW 팔레트·의미 컬러·Hero
         ├── palette.ts
+        ├── typography.ts   # 공통 스케일 + WOW 전용 Hero 1
+        ├── cn.ts
         └── index.ts
 ```

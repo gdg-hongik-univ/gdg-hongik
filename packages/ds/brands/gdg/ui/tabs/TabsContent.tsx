@@ -1,6 +1,6 @@
 import { useContext, type ComponentPropsWithRef } from 'react'
 import { TabsContext } from './context/Context'
-import { cn } from '../../../../core/ui/utils/cn'
+import { cn } from '../../cn'
 
 export interface TabsContentProps extends ComponentPropsWithRef<'div'> {
   value: string
