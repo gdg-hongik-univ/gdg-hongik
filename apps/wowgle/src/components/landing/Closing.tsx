@@ -10,11 +10,7 @@ const Closing = () => {
         <img src={symbol} alt="" width={56} height={56} />
 
         <div className="flex flex-col items-center gap-8">
-          <Typography
-            as="h2"
-            variant="display1.1"
-            className="text-center text-gray-950 xl:text-[80px]! xl:leading-[1.35]! xl:tracking-[-0.02em]!"
-          >
+          <Typography as="h2" variant="hero1.1" className="text-center text-gray-950">
             와글에서
             <br />
             함께 이어가요
