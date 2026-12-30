@@ -25,7 +25,32 @@ jobs:
           fetch-depth: 0
 
       - uses: ./.github/actions/verify-workspace
+        id: verify-workspace
         with:
           changeset-base-sha: >-
             ${{ github.base_ref == 'develop' && github.head_ref != 'main' &&
                 !startsWith(github.head_ref, 'changeset-release/') && github.event.pull_request.base.sha || '' }}
+
+      - name: Build base revision for bundle comparison
+        id: bundle-base
+        continue-on-error: true
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HUSKY: '0'
+        run: |
+          base_dir="$(mktemp -d "$RUNNER_TEMP/bundle-base.XXXXXX")"
+          pnpm_store="$(pnpm store path)"
+          git archive "$BASE_SHA" | tar -x -C "$base_dir"
+          cd "$base_dir"
+          pnpm install --frozen-lockfile --store-dir "$pnpm_store"
+          pnpm build
+          printf 'directory=%s\n' "$base_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Report bundle sizes and build time
+        env:
+          BUNDLE_BASE_DIR: ${{ steps.bundle-base.outputs.directory }}
+          BUILD_DURATION_SECONDS: ${{ steps.verify-workspace.outputs.build-duration-seconds }}
+        run: |
+          node scripts/report-bundle-size.mjs >> "$GITHUB_STEP_SUMMARY"
+          printf '\n**Production build time** %s s (`pnpm build`)\n' "$BUILD_DURATION_SECONDS" >> "$GITHUB_STEP_SUMMARY"
