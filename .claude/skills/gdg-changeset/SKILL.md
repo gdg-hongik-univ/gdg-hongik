@@ -1,6 +1,6 @@
 ---
 name: gdg-changeset
-description: GDG Hongik의 변경을 보고 릴리스 대상과 버전 증가 종류를 판단해요. changeset 작성·갱신을 요청하면 파일에 반영해요.
+description: GDG Hongik 작성자의 PR 최종 검증이나 명시적인 changeset 요청에 사용해요. PR 전체 변경을 한 번에 정리하고 릴리스 대상과 버전 증가 종류를 판단해요. 개별 커밋 준비에는 자동으로 실행하지 않아요.
 ---
 
 # GDG Changeset 작성 연결
