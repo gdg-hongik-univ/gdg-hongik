@@ -17,6 +17,8 @@ jobs:
   quality-assurance:
     name: QA & Build Verification
     runs-on: ubuntu-latest
+    outputs:
+      bundle-report: ${{ steps.bundle-report.outputs.markdown }}
 
     steps:
       - name: Checkout repository
@@ -25,7 +27,79 @@ jobs:
           fetch-depth: 0
 
       - uses: ./.github/actions/verify-workspace
+        id: verify-workspace
         with:
           changeset-base-sha: >-
             ${{ github.base_ref == 'develop' && github.head_ref != 'main' &&
                 !startsWith(github.head_ref, 'changeset-release/') && github.event.pull_request.base.sha || '' }}
+
+      - name: Build base revision for bundle comparison
+        id: bundle-base
+        continue-on-error: true
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HUSKY: '0'
+        run: |
+          base_dir="$(mktemp -d "$RUNNER_TEMP/bundle-base.XXXXXX")"
+          pnpm_store="$(pnpm store path)"
+          git archive "$BASE_SHA" | tar -x -C "$base_dir"
+          cd "$base_dir"
+          pnpm install --frozen-lockfile --store-dir "$pnpm_store"
+          pnpm build
+          printf 'directory=%s\n' "$base_dir" >> "$GITHUB_OUTPUT"
+
+      - name: Report bundle sizes and build time
+        id: bundle-report
+        env:
+          BUNDLE_BASE_DIR: ${{ steps.bundle-base.outputs.directory }}
+          BUILD_DURATION_SECONDS: ${{ steps.verify-workspace.outputs.build-duration-seconds }}
+        run: |
+          node scripts/report-bundle-size.mjs >> "$GITHUB_STEP_SUMMARY"
+          printf '\n**Production build time** %s s (`pnpm build`)\n' "$BUILD_DURATION_SECONDS" >> "$GITHUB_STEP_SUMMARY"
+          {
+            printf 'markdown<<BUNDLE_REPORT_EOF\n'
+            cat "$GITHUB_STEP_SUMMARY"
+            printf 'BUNDLE_REPORT_EOF\n'
+          } >> "$GITHUB_OUTPUT"
+
+  bundle-report-comment:
+    name: Update bundle report comment
+    needs: quality-assurance
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.quality-assurance.outputs.bundle-report != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Publish bundle report
+        uses: actions/github-script@v9
+        env:
+          BUNDLE_REPORT: ${{ needs.quality-assurance.outputs.bundle-report }}
+        with:
+          script: |
+            const pull = context.payload.pull_request;
+            const { data: current } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: pull.number,
+            });
+            if (current.state !== 'open' || current.head.sha !== pull.head.sha || current.base.ref !== pull.base.ref) {
+              core.info('Skipping the bundle report for a closed or outdated pull request.');
+              return;
+            }
+
+            const marker = '<!-- gdg-bundle-report -->';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `${marker}\n${process.env.BUNDLE_REPORT.trimEnd()}\n\n[Pull Request CI](${runUrl})`;
+            const issue = { ...context.repo, issue_number: pull.number };
+            const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });
+            const existing = comments.find((comment) =>
+              comment.user?.login === 'github-actions[bot]' && comment.body?.startsWith(marker),
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+              return;
+            }
+            await github.rest.issues.createComment({ ...issue, body });

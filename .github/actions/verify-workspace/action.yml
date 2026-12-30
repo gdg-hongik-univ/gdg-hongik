@@ -7,6 +7,11 @@ inputs:
     required: false
     default: ''
 
+outputs:
+  build-duration-seconds:
+    description: Elapsed time of pnpm build in seconds.
+    value: ${{ steps.production-build.outputs.build-duration-seconds }}
+
 runs:
   using: composite
   steps:
@@ -42,5 +47,11 @@ runs:
       run: pnpm changeset:check "$BASE_SHA"
 
     - name: Verify Production Build
+      id: production-build
       shell: bash
-      run: pnpm build
+      run: |
+        TIMEFORMAT='build-duration-seconds=%3R'
+        # Keep build diagnostics in the step log and write only the timing to the output file.
+        {
+          time pnpm build 2>&3
+        } 3>&2 2>> "$GITHUB_OUTPUT"

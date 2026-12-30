@@ -1,4 +1,4 @@
 interface:
   display_name: 'GDG Changeset 작성'
-  short_description: '패키지별 버전 증가 종류를 판단하고 요청에 따라 changeset을 작성해요'
-  default_prompt: '$gdg-changeset 현재 브랜치의 PR 대상과 비교 기준을 확인하고 changeset을 작성해줘.'
+  short_description: 'PR 최종 검증에서 전체 변경을 한 번에 changeset으로 정리해요'
+  default_prompt: '$gdg-changeset 이번 PR 전체 변경을 기준으로 기존 changeset을 확인하고 필요한 내용만 정리해줘.'
