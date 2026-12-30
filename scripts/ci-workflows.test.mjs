@@ -118,7 +118,7 @@ test('publishes one bundle comment, updates it on rerun, and skips old PR heads'
   ])
 })
 
-test('bundle summaries compare file totals and distinguish new apps from unavailable baselines', () => {
+test('bundle summaries compare file totals and JS chunks across available builds', () => {
   const fixture = mkdtempSync(join(tmpdir(), 'gdg-bundle-summary-'))
   const base = join(fixture, 'base')
   const pr = join(fixture, 'pr')
@@ -167,7 +167,24 @@ test('bundle summaries compare file totals and distinguish new apps from unavail
     assert.ok(
       unavailable.includes(`| WOWGLE | CSS | — | 1.00 KiB | — | — | ${compressedKiB} KiB | — |`),
     )
+    assert.ok(unavailable.includes('| WOWGLE | — | 1.02 kB | — | — | 0 |'))
     assert.match(unavailable, /Base build unavailable/)
+
+    const prLanding = join(pr, 'apps', 'landing')
+    const baseAssets = join(base, 'apps', 'landing', 'dist', 'assets')
+    const prAssets = join(prLanding, 'dist', 'assets')
+    writeFileSync(join(baseAssets, 'a.js'), Buffer.alloc(600_000))
+    writeFileSync(join(prAssets, 'a.js'), Buffer.alloc(500_000))
+    writeFileSync(join(prAssets, 'b.js'), Buffer.alloc(100_000))
+    writeFileSync(join(prAssets, 'a.css'), Buffer.alloc(700_000))
+    mkdirSync(join(prLanding, 'public'))
+    const publicScript = Buffer.alloc(800_000)
+    writeFileSync(join(prLanding, 'public', 'copied.js'), publicScript)
+    writeFileSync(join(prLanding, 'dist', 'copied.js'), publicScript)
+
+    const split = run(base)
+    assert.ok(split.includes('| Landing | 600.00 kB | 500.00 kB | -100.00 kB | 1 | 0 |'))
+    assert.ok(split.includes('| WOWGLE | 0.00 kB | 1.02 kB | +1.02 kB | 0 | 0 |'))
   } finally {
     rmSync(fixture, { recursive: true, force: true })
   }
