@@ -47,6 +47,7 @@
 ## PR과 릴리스
 
 - 개인 스킬 유무와 관계없이 [PR 준비 절차](docs/pr-workflow.md#작성자)를 따른다.
+- 작업 브랜치와 squash merge의 커밋 제목은 [커밋 제목 규칙](docs/pr-workflow.md#커밋-제목)을 따른다.
 - 개별 구현·리뷰 반영·커밋 전 검증에서는 별도 요청이 없으면 changeset 작성과 검사를 건너뛴다.
   작성자의 PR 최종 검증 때 [릴리스 워크플로](docs/release-workflow.md#changeset-작성)에 따라
   전체 변경을 한 번에 정리해 같은 PR에 changeset 또는 구체적인 생략 사유를 포함한다.

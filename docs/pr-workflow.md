@@ -33,6 +33,15 @@ PR 생성·재오픈, 커밋 추가, 리뷰 준비 완료, 제목 변경 또는 
 `good first issue`와 `question`은 필요할 때 수동으로 추가해요.
 자동화는 워크플로가 기본 브랜치에 반영된 뒤 발생하는 PR 이벤트부터 적용돼요.
 
+## 커밋 제목
+
+작업 브랜치의 개별 커밋에는 `chore:`, `docs:`, `feat:`, `fix:`, `refactor:`처럼 소문자 유형과
+콜론을 사용해요. 예시는 `chore: PR CI 리포트 추가`, `docs: changeset 절차 정리`예요.
+
+`develop` 대상 일반 작업 PR을 **Squash and merge**할 때는 PR 제목의 `[CHORE]`, `[DOCS]` 같은
+대괄호 접두어를 최종 커밋 제목에 유지해요. 예시는 `[CHORE] PR CI 리포트 추가 (#123)`이에요.
+GitHub가 붙인 PR 번호는 그대로 둬도 돼요.
+
 ## PR 번들 크기와 빌드 시간
 
 `main`·`develop` 대상 PR의 빌드가 성공하면 **Checks → QA & Build Verification → Summary**에서
